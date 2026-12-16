@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lisan ul Quran — Study Hub</title>
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <!-- 56px Header: App Title + Arabic on Left, Icon Buttons ONLY on Right -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1 class="brand-title">Lisan ul Quran</h1>
+        <span class="brand-ar" lang="ar" dir="rtl">لِسَانُ الْقُرْآن</span>
+      </div>
+      <div class="header-actions">
+        <button id="guideBtn" class="icon-btn" type="button" title="How to Study" aria-label="How to Study">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+        <button id="themeBtn" class="icon-btn" type="button" title="Toggle Dark Mode" aria-label="Toggle Dark Mode"></button>
+        <button id="backupBtn" class="icon-btn" type="button" title="Backup &amp; Share Progress" aria-label="Backup and Share Progress">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </button>
+        <a class="icon-btn" href="https://www.youtube.com/playlist?list=PLmcMQH9TZ96Dq_XSUiMY_xKlmeo1FM9JI" target="_blank" rel="noopener" title="Open YouTube Playlist" aria-label="Open YouTube Playlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- 220px Left Sidebar (Horizontal Tab Bar below 768px) -->
+    <aside class="sidebar" aria-label="Course Navigation">
+      <div class="sidebar-scroll">
+        <div class="nav-section-label">Modules</div>
+        <nav id="moduleNav" class="nav-list"></nav>
+        <div class="nav-divider"></div>
+        <div id="quickNav" class="nav-list"></div>
+      </div>
+    </aside>
+
+    <!-- Main Column: max-width 880px, centered -->
+    <main class="main-col">
+      <section id="heroCard" class="hero-card" aria-live="polite"></section>
+
+      <div class="progress-line" aria-label="Overall Course Progress">
+        <span id="progressText" class="progress-text">0 of 60 lessons &middot; 45.1 hrs left</span>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="list-head">
+        <h2 id="listTitle" class="list-title">Module 1</h2>
+        <input id="searchInput" class="search-input" type="search" placeholder="Search lessons 1–60..." style="display:none" />
+      </div>
+
+      <section id="lessonsList" class="lessons-stack"></section>
+    </main>
+  </div>
+
+  <!-- Study / Quiz / Guide / Backup Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Study</h3>
+        <button id="modalCloseBtn" class="icon-btn" type="button" title="Close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="modalTabs" class="modal-tabs hidden"></div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Data Modules (works offline via file:// and online via https://) -->
+  <script src="./data/course.js"></script>
+  <script src="./data/module-1.js"></script>
+  <script src="./data/module-2.js"></script>
+  <script src="./data/module-3.js"></script>
+  <script src="./data/module-4.js"></script>
+  <script src="./data/module-5.js"></script>
+  <script src="./data/module-6.js"></script>
+
+  <!-- App & Quiz Engine -->
+  <script src="./assets/js/quiz-engine.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
