@@ -4,5 +4,6 @@ __pycache__/
 dev/dist/
 dev/archive/
 dev/transcripts/
+dev/books/
 .DS_Store
 Thumbs.db
