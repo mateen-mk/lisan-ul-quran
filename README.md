@@ -1,39 +1,156 @@
-# Lisan ul Quran — Study Hub (Roman Urdu)
+<div align="center">
 
-Yeh workspace **Ustad Amir Sohail** ke 60-lesson course (*Lisan ul Quran Nov-Dec 2025 at MILE Rawalpindi*) ke liye banaya gaya hai.
+# Lisan ul Quran Study Hub
 
-- **Playlist:** [YouTube Playlist (60 Lessons)](https://youtube.com/playlist?list=PLmcMQH9TZ96Dq_XSUiMY_xKlmeo1FM9JI)
-- **Channel:** [Lisan ul Quran by Ustad Amir Sohail](https://www.youtube.com/@lisanulquran)
-- **Zaban:** Roman Urdu + Arabic Script
+<p dir="rtl" lang="ar"><strong>لِسَانُ الْقُرْآن</strong></p>
 
----
+<p>A study companion for Ustad Amir Sohail's 60-lesson Quranic Arabic course (MILE Rawalpindi, 2025).</p>
 
-## Course Roadmap (6 Modules)
+<p>
+  <a href="https://mateen-mk.github.io/lisan-ul-quran/"><img src="https://img.shields.io/badge/Live_App-Open_Study_Hub-0f5132?style=for-the-badge" alt="Live App" /></a>
+  <a href="https://www.youtube.com/playlist?list=PLmcMQH9TZ96Dq_XSUiMY_xKlmeo1FM9JI"><img src="https://img.shields.io/badge/YouTube-60_Lessons-cc0000?style=for-the-badge&amp;logo=youtube&amp;logoColor=white" alt="YouTube Playlist" /></a>
+</p>
 
-| Module | Asbaaq | Buniyadi Mauzoo |
-| --- | --- | --- |
-| **1. Huroof aur Harakaat** | 1–2 | Arabi huroof-e-tahajji, zabar/zer/pesh aur alamaat |
-| **2. Ism ke Buniyadi Qawaid** | 3–13 | Kalima ki aqsam, jins, wahid/tasniya/jama, nakra/ma'arfa aur a'raab |
-| **3. Jumla Ismiyah & Murakkabaat** | 14–27 | Mubtada/khabar, zamair, tauseefi, ishaari, izafi aur jaari murakkabaat |
-| **4. Zor, Nafi, Nida & Istifham** | 28–33 | *Inna*, manfi jumle, nida, sawaliya alfaaz aur Surah Al-Asr |
-| **5. Feil Mazi & Jumla Feiliyah** | 34–42 | Feil mazi ki gardaan, fa'il, maf'ool, zamair aur takeed |
-| **6. Feil Muzarey, Amar/Nahy & Majhool** | 43–60 | Muzarey ki gardaan, abwaab, mansoob/majzoom, amar/nahy, majhool aur *Kaana/Yakunu* |
+<p>
+  <img src="https://img.shields.io/badge/Lessons-60-1f6f50?style=flat-square" alt="60 Lessons" />
+  <img src="https://img.shields.io/badge/MCQs-759-b8860b?style=flat-square" alt="759 MCQs" />
+  <img src="https://img.shields.io/badge/Runtime-45.1_hrs-2d3748?style=flat-square" alt="45.1 hrs" />
+  <img src="https://img.shields.io/badge/No_Backend-Static_Site-4a5568?style=flat-square" alt="No Backend" />
+</p>
 
----
+<br />
 
-## Files (Step-by-Step Build)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-dark-m6.png" />
+  <img src="docs/screenshots/dashboard-light-m6.png" alt="Lisan ul Quran Study Hub dashboard with Module 6 selected" width="900" />
+</picture>
 
-- `lessons.json` — Tamam 60 videos ke titles, YouTube links, durations aur Roman Urdu summaries.
-- `README.md` — Course ka mukhtasar naqsha aur mutala'ah guide.
-- `index.html` *(Step 2)* — Offline dashboard (progress, notes aur +1d/+3d/+7d/+21d review reminders).
-- `notes/` *(Step 3)* — Lesson-by-lesson Roman Urdu cheat sheets aur drills.
+</div>
 
----
+## Why this exists
 
-## Mukammal Syllabus (60 Asbaaq)
+Keeping track of 60 lectures, notes, and revision dates across playlists and notebooks gets messy. This hub puts lesson links, Roman Urdu notes, and practice quizzes in one calm page. It is a companion to the lectures, not a replacement for watching them.
 
-| # | Mauzoo | Muddat | Video Link |
-| --- | --- | --- | --- |
+## Features
+
+| Study & Practice | Progress & Usability |
+| :--- | :--- |
+| 60 lessons across 6 modules with YouTube links | Completion tracking saved locally in your browser |
+| Roman Urdu notes with RTL Arabic grammar tables | Spaced review queue (+1, +3, +7, +21 days) |
+| Personal notes box inside every lesson modal | JSON backup download, restore, and reset options |
+| 604 lesson MCQs (10–12 each) with shuffled options | Light and dark themes with mobile tab layout |
+| 6 module capstone exams (155 MCQs, 70% pass) | Inline SVG icons and bundled Arabic/Urdu fonts |
+
+## Screenshots
+
+### Dashboard (1366×650)
+
+<table>
+  <tr>
+    <th width="50%">Light Mode</th>
+    <th width="50%">Dark Mode</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/dashboard-light-m6.png" alt="Dashboard in light mode showing Module 6" /></td>
+    <td><img src="docs/screenshots/dashboard-dark-m6.png" alt="Dashboard in dark mode showing Module 6" /></td>
+  </tr>
+</table>
+
+### Notes & Quiz
+
+<table>
+  <tr>
+    <th width="34%">Study Notes</th>
+    <th width="33%">Quiz Question</th>
+    <th width="33%">Result &amp; Mistakes Review</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/lesson-notes.png" alt="Lesson 30 notes drawer in dark mode" /></td>
+    <td><img src="docs/screenshots/quiz-question.png" alt="Lesson 24 quiz question answered" /></td>
+    <td><img src="docs/screenshots/quiz-result.png" alt="Lesson 24 quiz result screen with mistake review" /></td>
+  </tr>
+</table>
+
+### Mobile (390×844)
+
+<table>
+  <tr>
+    <th width="50%">Light Mode</th>
+    <th width="50%">Dark Mode</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/mobile-light.png" alt="Mobile view in light mode" width="260" /></td>
+    <td align="center"><img src="docs/screenshots/mobile-dark.png" alt="Mobile view in dark mode" width="260" /></td>
+  </tr>
+</table>
+
+## How to study
+
+| Step | Action | What to do |
+| :---: | :--- | :--- |
+| 1 | **Watch** | Open the next YouTube lecture (~40–45 min) |
+| 2 | **Notes** | Read the Roman Urdu notes and save personal reminders |
+| 3 | **Quiz** | Take the lesson quiz, then mark the lesson Done |
+| 4 | **Review** | Clear *Reviews Due* (+1, +3, +7, +21 days) and capstones |
+
+## Course modules
+
+| Module | Lessons | Focus | Lesson MCQs | Capstone |
+| :--- | :---: | :--- | :---: | :---: |
+| **1. Huroof aur Harakaat** | 1–2 (2) | Arabic alphabet, zabar/zer/pesh, and basic marks | 24 | 20 |
+| **2. Ism ke Buniyadi Qawaid** | 3–13 (11) | Kalima types, gender, number, definiteness, and i'raab | 110 | 25 |
+| **3. Jumla Ismiyah aur Murakkabaat-e-Naqisa** | 14–27 (14) | Nominal sentences, pronouns, and naqis phrases | 140 | 30 |
+| **4. Zor, Nafi, Nida aur Istifham** | 28–33 (6) | Emphasis (inna), negation, vocative, and questions | 60 | 25 |
+| **5. Feil Mazi aur Jumla Feiliyah** | 34–42 (9) | Past tense conjugation, subject, object, and emphasis | 90 | 25 |
+| **6. Feil Muzarey, Amar/Nahy aur Majhool** | 43–60 (18) | Present/future verbs, abwaab, moods, amar/nahy, passive, kaana | 180 | 30 |
+| **Total** | **1–60 (60)** | **60 lessons · 45.1 hrs total** | **604** | **155** |
+
+*Every lesson has 10–12 MCQs (Lesson 1 and 2 have 12; Lessons 3–60 have 10). All 6 capstones require 70% to pass.*
+
+## Using it on your phone & other devices
+
+- **Live link:** Open [mateen-mk.github.io/lisan-ul-quran](https://mateen-mk.github.io/lisan-ul-quran/) in your phone browser.
+- **Add to Home screen:**
+  - **Android (Chrome):** Menu (⋮) → *Add to Home screen* / *Install app*.
+  - **iPhone (Safari):** Share button → *Add to Home Screen*.
+- **Progress storage:** All progress, scores, and personal notes are saved **per browser** in `localStorage`. They do **not** sync automatically across devices.
+- **Move progress manually:** Click the download icon in the top bar → **Download Backup** (saves a `.json` file), then open the same icon on the other device → **Restore Backup**.
+- **Internet notes:** Notes, quizzes, progress, inline SVG icons, and Arabic/Urdu fonts (`hafs`, `lateef`) work from local files. UI fonts (`Inter`, `Amiri`) load from Google Fonts with system fallbacks when offline. Lecture videos always require internet (YouTube).
+
+## Run locally
+
+Double-click `Launch Lisan ul Quran.bat` on Windows, or open `app/index.html` directly in any modern browser.
+
+## Project structure
+
+```text
+lisan-ul-quran/
+├── app/
+│   ├── index.html
+│   ├── assets/
+│   │   ├── css/styles.css
+│   │   ├── fonts/          # Bundled Arabic (hafs) & Urdu (lateef) TTF fonts
+│   │   └── js/
+│   │       ├── app.js
+│   │       └── quiz-engine.js
+│   └── data/
+│       ├── course.js       # Modules, 60 lesson topics, durations & YouTube URLs
+│       └── module-1..6.js  # Notes, lesson quizzes & capstone exams
+├── docs/screenshots/       # README images
+├── .github/                # GitHub Pages workflow
+├── Launch Lisan ul Quran.bat
+└── README.md
+```
+
+## Full syllabus (60 lessons)
+
+<details>
+<summary><strong>Show all 60 lessons (45.1 hrs)</strong></summary>
+
+<br />
+
+| # | Topic | Duration | Video |
+| :---: | :--- | :---: | :---: |
 | 1 | Arabic Alphabets ka Ta'aruf | 42:59 | [Watch](https://www.youtube.com/watch?v=aHRTa5FCVJk) |
 | 2 | Harakaat aur Alamaat | 43:19 | [Watch](https://www.youtube.com/watch?v=_PANuZ8sXSc) |
 | 3 | Kalima ki Aqsam (Ism, Feil, Harf) | 44:27 | [Watch](https://www.youtube.com/watch?v=Dljb-QVn78c) |
@@ -43,7 +160,7 @@ Yeh workspace **Ustad Amir Sohail** ke 60-lesson course (*Lisan ul Quran Nov-Dec
 | 7 | Jama ki Aqsam | 43:39 | [Watch](https://www.youtube.com/watch?v=jvHIT478ADY) |
 | 8 | Jama Salim Muzakkar aur Mo'nas | 47:35 | [Watch](https://www.youtube.com/watch?v=GVHHx22GRqw) |
 | 9 | Ism ki Wus'at (Nakra aur Ma'arfa) | 45:39 | [Watch](https://www.youtube.com/watch?v=aGbHtIHa-zg) |
-| 10 | Tilawat-e-Quran aur Qawaid ki Mashq | 40:58 | [Watch](https://www.youtube.com/watch?v=ulhuNeUOZwc) |
+| 10 | Mu'arraf bil-Laam (ال) aur Huroof-e-Qamari/Shamsi | 40:58 | [Watch](https://www.youtube.com/watch?v=ulhuNeUOZwc) |
 | 11 | A'raab (Rafa, Nasab, Jarr) | 42:25 | [Watch](https://www.youtube.com/watch?v=x1WUfzrT-ck) |
 | 12 | Jama Mukassar aur Gair-Munsarif ka A'raab | 43:55 | [Watch](https://www.youtube.com/watch?v=uvh3dlwfDXk) |
 | 13 | Musanna aur Jama Salim ka A'raab | 43:48 | [Watch](https://www.youtube.com/watch?v=6PaGmiqixFQ) |
@@ -94,3 +211,16 @@ Yeh workspace **Ustad Amir Sohail** ke 60-lesson course (*Lisan ul Quran Nov-Dec
 | 58 | Marfu'aat: Kaana / Yakunu ka Istimaal | 43:20 | [Watch](https://www.youtube.com/watch?v=lyx31PISgKQ) |
 | 59 | Mansuba'at (Part 1) | 47:33 | [Watch](https://www.youtube.com/watch?v=thNDxVIWbBU) |
 | 60 | Mansuba'at (Part 2) | 42:35 | [Watch](https://www.youtube.com/watch?v=nlvAYq0nRAY) |
+
+</details>
+
+## Credits & disclaimer
+
+- **Course owner:** All lectures and course content belong to **Ustad Amir Sohail** / **MILE Rawalpindi** ([YouTube Channel](https://www.youtube.com/@lisanulquran) · [Playlist](https://www.youtube.com/playlist?list=PLmcMQH9TZ96Dq_XSUiMY_xKlmeo1FM9JI)). This repository is an unofficial companion and is not affiliated with them.
+- **Study aids:** Notes and quizzes are AI-assisted study aids written from the lectures. If anything differs from the lecture, follow Ustad's lecture.
+- **Use:** Free to use for personal study. Raw lecture transcripts are not included or linked in this repository.
+
+<div align="center">
+  <br />
+  <p dir="rtl" lang="ar">رَبِّ يَسِّرْ وَلَا تُعَسِّرْ وَتَمِّمْ بِالْخَيْرِ</p>
+</div>
