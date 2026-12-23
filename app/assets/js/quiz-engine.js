@@ -44,7 +44,19 @@
     }
 
     var state = {
-      items: config.shuffle ? shuffleCopy(questions) : questions.slice(),
+      items: (config.shuffle ? shuffleCopy(questions) : questions.slice()).map(function (q) {
+        var order = shuffleCopy([0, 1, 2, 3].slice(0, (q.options || []).length));
+        return {
+          id: q.id,
+          tag: q.tag,
+          prompt: q.prompt,
+          arabic: q.arabic,
+          arabicOptions: q.arabicOptions,
+          explanation: q.explanation,
+          options: order.map(function (i) { return q.options[i]; }),
+          answer: order.indexOf(q.answer)
+        };
+      }),
       index: 0,
       selected: null,
       score: 0,
@@ -59,7 +71,7 @@
       var html = '<div class="quiz-box">';
       html += '<div class="quiz-progress-row">';
       html += '<span>Question ' + (state.index + 1) + ' of ' + state.items.length + '</span>';
-      html += '<span>Score: <strong>' + state.score + ' / ' + state.index + '</strong></span>';
+      html += '<span>Score: <strong>' + state.score + ' / ' + state.answers.length + '</strong></span>';
       html += '</div>';
       html += '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
 
