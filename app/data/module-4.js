@@ -39,12 +39,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 28 · Translation Order',
           prompt: "Jumle 'فَاطِمَةُ جَالِسَةٌ فِي الْبَيْتِ' ka sahi grammatical analysis aur Urdu tarjuma tarteeb kya hai?",
           arabic: 'فَاطِمَةُ جَالِسَةٌ فِي الْبَيْتِ',
-          options: [
-            'Arabi mein Muta\'alliq shuru mein aur Urdu mein aakhir mein aata hai',
-            'Arabi mein Muta\'alliq (فِي الْبَيْتِ) aakhir mein aata hai; Urdu tarjuma mein pehle Mubtada, phir Muta\'alliq, phir Khabar ("Fatima ghar mein baithi hai")',
-            'فِي الْبَيْتِ Mubtada hai',
-            'جَالِسَةٌ Muta\'alliq hai'
-          ],
+          options: ["Pehle Muta'alliq, phir Mubtada, phir Khabar", "Pehle Mubtada, phir Muta'alliq, phir Khabar", "Pehle Khabar, phir Mubtada, phir Muta'alliq", "Pehle Muta'alliq, phir Khabar, phir Mubtada"],
           answer: 1,
           explanation: 'Arabi mein Murakkab-e-Jaari (Muta\'alliq) aakhir mein rakhte hain, jabke Urdu tarjume mein Mubtada ke baad aur Khabar se pehle laate hain.'
         },
@@ -53,12 +48,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 28 · Qa\'im Maqam Khabar',
           prompt: "Surah Fatiha ki aayat 'اَلْحَمْدُ لِلّٰهِ' mein 'لِلّٰهِ' ko grammar mein kya kaha jata hai?",
           arabic: 'اَلْحَمْدُ لِلّٰهِ',
-          options: [
-            'Mubtada',
-            'Murakkab-e-Jaari (Muta\'alliq) jo asli Khabar chhupne ki wajah se Qa\'im Maqam Khabar bana hai',
-            'Murakkab-e-Tauseefi',
-            'Murakkab-e-Izaafi'
-          ],
+          options: ["Mubtada ka badal", "Qa'im Maqam Khabar", "Murakkab-e-Tauseefi", "Murakkab-e-Izaafi"],
           answer: 1,
           explanation: 'Jab asli Khabar ke baghair baat poori ho jaye to Arab usay hide kar deta hai aur Muta\'alliq (لِلّٰهِ) Qa\'im Maqam Khabar kehlata hai.'
         },
@@ -67,12 +57,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 28 · Hidden Khabar Limit',
           prompt: "Hum 'زَيْدٌ جَالِسٌ فِي الْمَسْجِدِ' mein 'جَالِسٌ' hide kar sakte hain, magar 'اَلصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ' mein 'خَيْرٌ' kyun hide nahi kar sakte?",
           arabic: 'اَلصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ',
-          options: [
-            'Kyunki خَيْرٌ Ma\'rifa hai',
-            'Kyunki خَيْرٌ hide karne se jumla "Namaz neend se hai" adhoora aur be-ma\'ani ho jayega',
-            'Kyunki مِنَ النَّوْمِ Mubtada hai',
-            'Kyunki اَلصَّلَاةُ Mo\'nas hai'
-          ],
+          options: ["خَيْرٌ Ma'rifa hai", "Jumla adhoora hoga", "مِنَ النَّوْمِ Mubtada hai", "اَلصَّلَاةُ Mo'nas hai"],
           answer: 1,
           explanation: 'Khabar sirf tab hide hoti hai jab uske baghair jumle ka mafhoom mukammal rahe ("Zaid masjid mein hai").'
         },
@@ -80,12 +65,7 @@ window.MODULE_CONTENT[4] = {
           id: 'l28_q4',
           tag: 'Lesson 28 · Position of Murakkabaat',
           prompt: "Chaaron Murakkabaat-e-Naaqisa mein se kaun sa murakkab Jumla Ismiyah mein SIRF Mubtada ban sakta hai (Khabar nahi)?",
-          options: [
-            'Murakkab-e-Tauseefi',
-            'Murakkab-e-Izaafi',
-            'Murakkab-e-Ishaari — kyunki woh hamesha Ma\'rifa hota hai',
-            'Murakkab-e-Jaari'
-          ],
+          options: ["Murakkab-e-Tauseefi", "Murakkab-e-Izaafi", "Murakkab-e-Ishaari", "Murakkab-e-Jaari"],
           answer: 2,
           explanation: 'Khabar aam taur par Nakira hoti hai; Murakkab-e-Ishaari (هٰذَا الْوَلَدُ) hamesha Ma\'rifa hota hai is liye sirf Mubtada banta hai.'
         },
@@ -94,12 +74,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 28 · Izaafi as Mubtada & Khabar',
           prompt: "'كَلَامُ اللّٰهِ حَقٌّ' aur 'مُحَمَّدٌ رَسُولُ اللّٰهِ' mein Murakkab-e-Izaafi kin positions par istemal hua hai?",
           arabic: 'كَلَامُ اللّٰهِ حَقٌّ   مُحَمَّدٌ رَسُولُ اللّٰهِ',
-          options: [
-            'Dono mein sirf Khabar',
-            'Pehle mein Mubtada (كَلَامُ اللّٰهِ — Ma\'rifa bil-Idhafah) aur doosre mein Khabar (رَسُولُ اللّٰهِ)',
-            'Dono mein Muta\'alliq',
-            'Dono Murakkab-e-Tauseefi hain'
-          ],
+          options: ["Dono mein Mubtada", "Mubtada · Khabar", "Khabar · Mubtada", "Dono mein Khabar"],
           answer: 1,
           explanation: 'Murakkab-e-Izaafi Mubtada (Ma\'rifa bil-Idhafah ki wajah se) aur Khabar dono ki jagah istemal ho jata hai.'
         },
@@ -108,14 +83,59 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 28 · Two Naaqis Make One Taam',
           prompt: "Jumle 'هٰذَا الْوَلَدُ ابْنُ زَيْدٍ' (" + "Yeh larka Zaid ka beta hai" + ") mein Mubtada aur Khabar kis tarah ke murakkab hain?",
           arabic: 'هٰذَا الْوَلَدُ ابْنُ زَيْدٍ',
-          options: [
-            'Mubtada = Tauseefi, Khabar = Jaari',
-            'Mubtada = Murakkab-e-Ishaari (هٰذَا الْوَلَدُ), Khabar = Murakkab-e-Izaafi (ابْنُ زَيْدٍ)',
-            'Mubtada = Izaafi, Khabar = Ishaari',
-            'Yeh poora Murakkab-e-Naaqis hai'
-          ],
+          options: ["Tauseefi · Jaari", "Ishaari · Izaafi", "Izaafi · Ishaari", "Jaari · Tauseefi"],
           answer: 1,
           explanation: 'Do Murakkab-e-Naaqis (Ishaari + Izaafi) mil kar ek mukammal Jumla Ismiyah (Murakkab-e-Taam) bana rahe hain.'
+        },
+        {
+          id: 'l28_q7',
+          tag: 'Lesson 28 · Identify Muta\'alliq Bil-Khabar',
+          prompt: "Jumle 'اَلْكِتَابُ عَلَى الْمَكْتَبِ' mein 'عَلَى الْمَكْتَبِ' ki nahwi haisiyat kya hai?",
+          arabic: 'اَلْكِتَابُ عَلَى الْمَكْتَبِ',
+          options: ["Mubtada Sani", "Muzaf Ilaih", "Muta'alliq Khabar", "Murakkab Ishaari"],
+          answer: 2,
+          explanation: 'Asal Khabar (مَوْجُودٌ — chhupi hui) hoti hai; عَلَى الْمَكْتَبِ (Murakkab-e-Jaari) us ka Muta\'alliq bil-Khabar (qa\'im maqam khabar) hai!'
+        },
+        {
+          id: 'l28_q8',
+          tag: 'Lesson 28 · Khabar Muqaddam (Preposition First)',
+          prompt: "'لِلّٰهِ الْحَمْدُ' aur 'فِي الْبَيْتِ رَجُلٌ' mein 'رَجُلٌ' (Nakira) ko peeche kyun rakha gaya?",
+          arabic: 'فِي الْبَيْتِ رَجُلٌ',
+          options: [
+            'Yeh Maf\'ool bihi hai',
+            'Mubtada Mu\'akhkhar hai',
+            'Yeh Sifat-e-Mausoof hai',
+            'Yeh Majroor Ism hai'
+          ],
+          answer: 1,
+          explanation: 'Jab Mubtada Nakira ho aur Khabar Shabh-e-Jumla (Jaar-Majroor) ho, to Shabh-e-Jumla pehle (Khabar Muqaddam) aur Mubtada baad mein (Mubtada Mu\'akhkhar) aata hai!'
+        },
+        {
+          id: 'l28_q9',
+          tag: 'Lesson 28 · Spot Structure of هٰذَا الْوَلَدُ ابْنُ زَيْدٍ',
+          prompt: "Jumle 'هٰذَا الْوَلَدُ ابْنُ زَيْدٍ' mein Mubtada aur Khabar ka sahi jora chunein:",
+          arabic: 'هٰذَا الْوَلَدُ ابْنُ زَيْدٍ',
+          options: [
+            'هٰذَا  |  الْوَلَدُ ابْنُ زَيْدٍ',
+            'هٰذَا الْوَلَدُ  |  ابْنُ زَيْدٍ',
+            'هٰذَا الْوَلَدُ ابْنُ  |  زَيْدٍ',
+            'هٰذَا  |  الْوَلَدُ'
+          ],
+          answer: 1,
+          explanation: 'Mubtada = هٰذَا الْوَلَدُ (Murakkab Ishaari) aur Khabar = ابْنُ زَيْدٍ (Murakkab Izaafi)!'
+        },
+        {
+          id: 'l28_q10',
+          tag: 'Lesson 28 · Two-Noun vs Preposition Hidden Khabar',
+          prompt: "Kis jumle mein chhupi hui Khabar (مَوْجُودٌ / كَائِنٌ) maanni lazmi hai?",
+          options: [
+            'اَلْوَلَدُ الطَّوِيلُ صَالِحٌ',
+            'كِتَابُ زَيْدٍ جَدِيدٌ',
+            'مُحَمَّدٌ فِي الْمَسْجِدِ',
+            'هٰذَا الْبَيْتُ كَبِيرٌ'
+          ],
+          answer: 2,
+          explanation: 'Sirf Murakkab-e-Jaari (فِي الْمَسْجِدِ) ya Zarf (عِنْدَ / أَمَامَ) wale jumle mein mahzoof Khabar (مَوْجُودٌ) maani jati hai!'
         }
       ]
     },
@@ -157,12 +177,7 @@ window.MODULE_CONTENT[4] = {
           id: 'l29_q1',
           tag: 'Lesson 29 · Three Laams Review',
           prompt: "Course mein aaye hue teeno Laam (لَامِ تَعْرِيف، لَامِ جَارَّہ، لَامِ تَأْكِيد) ki harakaat ka sahi farq kya hai?",
-          options: [
-            'Teeno par hamesha zabar hoti hai',
-            'Ta\'reef par Sukoon (الْـ); Jaarah par Zer/Zabar (لِزَيْدٍ / لَهُ); Ta\'keed par hamesha Zabar (لَزَيْدٌ)',
-            'Ta\'keed par Sukoon aur Ta\'reef par Zabar',
-            'Teeno Ism ko Majroor karte hain'
-          ],
+          options: ["Teeno par Zabar hoti hai", "Sukun · Zer/Zabar · Zabar", "Zabar · Sukun · Zer", "Teeno Ism ko Majroor karte"],
           answer: 1,
           explanation: 'لَامِ تَعْرِيف (سُكُون), لَامِ جَارَّہ (اسم پر زِیر، ضمیر پر زَبَر), aur لَامِ تَأْكِيد (ہمیشہ زَبَر، کوئی اعراب نہیں بدلتا).'
         },
@@ -171,12 +186,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 29 · Effect of Inna',
           prompt: "Jumle 'زَيْدٌ صَالِحٌ' ke shuru mein 'إِنَّ' lagane se kya tabdeeli aati hai?",
           arabic: 'إِنَّ + زَيْدٌ صَالِحٌ',
-          options: [
-            'Koi tabdeeli nahi aati (إِنَّ زَيْدٌ صَالِحٌ)',
-            'Mubtada Mansoob ho kar "إِنَّ کا اِسْم" ban jata hai: إِنَّ زَيْدًا صَالِحٌ',
-            'Dono Mansoob ho jate hain',
-            'Khabar Majroor ho jati hai'
-          ],
+          options: ["إِنَّ زَيْدٌ صَالِحٌ", "إِنَّ زَيْدًا صَالِحٌ", "إِنَّ زَيْدًا صَالِحًا", "إِنَّ زَيْدٌ صَالِحٍ"],
           answer: 1,
           explanation: 'إِنَّ Mubtada ko مَنْصُوب (إِنَّ زَيْدًا) kar deta hai aur Khabar (صَالِحٌ) Marfoo\' hi rehti hai.'
         },
@@ -185,12 +195,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 29 · Double Emphasis Placement',
           prompt: "Agar 'إِنَّ' aur 'لَـ' dono ko ek hi jumle mein istemal karna ho to 'لَـ' kahan lagaya jata hai?",
           arabic: 'إِنَّ زَيْدًا لَصَالِحٌ',
-          options: [
-            'إِنَّ se pehle (لَإِنَّ)',
-            'إِنَّ shuru mein aur لَـ Khabar (ya Muta\'alliq) ke shuru mein lagta hai',
-            'Lafz ke aakhir mein',
-            'Dono ek saath nahi aa sakte'
-          ],
+          options: ["إِنَّ se pehle (لَإِنَّ)", "Khabar ke shuru mein", "Lafz ke bilkul aakhir", "Dono ek saath nahi aate"],
           answer: 1,
           explanation: 'إِنَّ I\'raab badalta hai aur لَـ nahi badalta, is liye dono shuru mein saath nahi aate; لَـ agay Khabar/Muta\'alliq par lagta hai.'
         },
@@ -199,12 +204,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 29 · Four Emphases in Surah Asr',
           prompt: "'وَالْعَصْرِ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ' mein kul kitne aur kaun se 4 zor maujood hain?",
           arabic: 'وَالْعَصْرِ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ',
-          options: [
-            'Sirf 2 zor: إِنَّ aur لَـ',
-            '4 zor: (1) كَلَامُ اللّٰهِ, (2) Qasam وَالْعَصْرِ, (3) إِنَّ, (4) لَامِ تَأْكِيد (لَفِي)',
-            'Sirf 1 zor: Qasam',
-            '3 zor'
-          ],
+          options: ["Sirf 2 zor", "4 zor", "Sirf 1 zor", "3 zor"],
           answer: 1,
           explanation: 'Surah Al-Asr ke pehle hisse mein 4 zor ikhatte hain: Kahne wale ka maqam (Allah), Qasam, إِنَّ, aur لَامِ تَأْكِيد (لَفِي).'
         },
@@ -226,14 +226,63 @@ window.MODULE_CONTENT[4] = {
           id: 'l29_q6',
           tag: 'Lesson 29 · First Reason for Nasb',
           prompt: "Course ke hisab se kisi Ism ke MANSOOB hone ki jo pehli wajah samne aayi, woh kya hai?",
-          options: [
-            'Muzaf Ilaih hona',
-            'إِنَّ ka Ism hona (jumle ke shuru mein إِنَّ aana)',
-            'Mubtada hona',
-            'Harf-e-Jarr ke baad aana'
-          ],
+          options: ["Muzaf Ilaih hona", "إِنَّ ka Ism hona", "Mubtada hona", "Harf-e-Jarr ke baad"],
           answer: 1,
           explanation: 'Muzaf Ilaih aur Harf-e-Jarr Majroor ki wajuhaat hain; Mubtada aur Khabar Marfoo\' ki; aur إِنَّ ka Ism Mansoob ki pehli wajah hai.'
+        },
+        {
+          id: 'l29_q7',
+          tag: 'Lesson 29 · Effect of إِنَّ on Dual & Sound Plural',
+          prompt: "'اَلْمُسْلِمُونَ صَادِقُونَ' par 'إِنَّ' dakhil hone ke baad durust jumla kya hoga?",
+          options: [
+            'إِنَّ الْمُسْلِمُونَ صَادِقِينَ',
+            'إِنَّ الْمُسْلِمِينَ صَادِقِينَ',
+            'إِنَّ الْمُسْلِمُونَ صَادِقُونَ',
+            'إِنَّ الْمُسْلِمِينَ صَادِقُونَ'
+          ],
+          answer: 3,
+          explanation: 'إِنَّ apne Ism ko Mansoob (ـِينَ) karta hai aur apni Khabar ko Marfoo\' (ـُونَ) hi rakhta hai!'
+        },
+        {
+          id: 'l29_q8',
+          tag: 'Lesson 29 · Placement of لَامِ تَأْكِيد (لَـ)',
+          prompt: "Jab jumle mein 'إِنَّ' ke saath 'لَامِ تَأْكِيد (لَـ)' bhi lagana ho to yeh aam taur par kahan aata hai?",
+          options: [
+            'إِنَّ se bilkul pehle',
+            'إِنَّ ki Khabar par',
+            'إِنَّ ke Ism par',
+            'Dono par ek saath'
+          ],
+          answer: 1,
+          explanation: 'Double emphasis ke liye لَامِ مُزَحْلَقَة (لَـ) إِنَّ ki Khabar par aata hai: إِنَّ اللّٰهَ لَغَفُورٌ رَّحِيمٌ!'
+        },
+        {
+          id: 'l29_q9',
+          tag: 'Lesson 29 · Hidden Khabar + إِنَّ',
+          prompt: "'إِنَّ مَعَ الْعُسْرِ يُسْرًا' mein 'يُسْرًا' Mansoob kyun aaya hai?",
+          arabic: 'إِنَّ مَعَ الْعُسْرِ يُسْرًا',
+          options: [
+            'Yeh إِنَّ ki Khabar hai',
+            'Yeh إِنَّ ka Ism hai',
+            'Yeh Muzaf Ilaih hai',
+            'Yeh Majroor Sifat hai'
+          ],
+          answer: 1,
+          explanation: 'مَعَ الْعُسْرِ (Zarf = Khabar Muqaddam) pehle aa gaya, is liye يُسْرًا (Mansoob) إِنَّ ka Ism Mu\'akhkhar hai!'
+        },
+        {
+          id: 'l29_q10',
+          tag: 'Lesson 29 · Contrast لَـ (Ta\'keed) vs لِـ (Jarr)',
+          prompt: "'لَزَيْدٌ قَائِمٌ' aur 'لِزَيْدٍ قَلَمٌ' mein dono Laam ki harakat aur amal ka sahi farq kya hai?",
+          arabic: 'لَزَيْدٌ  ·  لِزَيْدٍ',
+          options: [
+            'لَـ Majroor, لِـ Marfoo\'',
+            'Dono Majroor karte hain',
+            'لَـ Marfoo\', لِـ Majroor',
+            'Dono Mansoob karte hain'
+          ],
+          answer: 2,
+          explanation: 'لَـ (Zabar = Ta\'keed) I\'raab nahi badalta (لَزَيْدٌ Marfoo\'); لِـ (Zer = Jarr) Ism ko Majroor (لِزَيْدٍ) karta hai!'
         }
       ]
     },
@@ -276,12 +325,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 30 · Surah Asr Nakira',
           prompt: "Surah Al-Asr mein 'فِي الْخُسْرِ' ke bajaye Nakira 'فِي خُسْرٍ' kyun laya gaya hai?",
           arabic: 'لَفِي خُسْرٍ',
-          options: [
-            'Kyunki خُسْر Muzaf hai',
-            'Arabi balaghat mein Nakira se cheez ki BARAI ("bohot bara nuqsan") ya chhotai zahir ki jati hai',
-            'Kyunki خُسْر Ism \'Alam hai',
-            'Kyunki بِina ال ke I\'raab nahi lagta'
-          ],
+          options: ["خُسْر Muzaf hai", "Baraai / shiddat", "خُسْر Ism 'Alam hai", "Tanween zaroori thi"],
           answer: 1,
           explanation: 'Jahan ال lag sakta ho wahan Nakira lana barai ya chhotai dikhata hai; yahan 4 zor ki wajah se "bohot bara nuqsan" murad hai.'
         },
@@ -290,12 +334,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 30 · Inna + Jama Mo\'nas',
           prompt: "Jumle 'اَلْمُسْلِمَاتُ صَادِقَاتٌ' ke shuru mein 'إِنَّ' lagane par kya sahih Arabi jumla banega?",
           arabic: 'إِنَّ + اَلْمُسْلِمَاتُ صَادِقَاتٌ',
-          options: [
-            'إِنَّ الْمُسْلِمَاتَ صَادِقَاتٌ (Zabar lagane se — GHALAT!)',
-            'إِنَّ الْمُسْلِمَاتِ صَادِقَاتٌ (ـَاتِ Jama Salim Mo\'nas ki Mansoob shakl hai)',
-            'إِنَّ الْمُسْلِمَاتُ صَادِقَاتٍ',
-            'إِنَّ الْمُسْلِمَاتِ صَادِقَاتٍ'
-          ],
+          options: ["إِنَّ الْمُسْلِمَاتَ صَادِقَاتٌ", "إِنَّ الْمُسْلِمَاتِ صَادِقَاتٌ", "إِنَّ الْمُسْلِمَاتُ صَادِقَاتٍ", "إِنَّ الْمُسْلِمَاتِ صَادِقَاتٍ"],
           answer: 1,
           explanation: 'Jama Salim Mo\'nas mein ـَاتِ Mansoob aur Majroor dono ke liye aata hai (zabar kabhi nahi aati!): إِنَّ الْمُسْلِمَاتِ صَادِقَاتٌ.'
         },
@@ -303,12 +342,7 @@ window.MODULE_CONTENT[4] = {
           id: 'l30_q3',
           tag: 'Lesson 30 · Mansoob vs Majroor Twins',
           prompt: "Mansoob zamaair (ـهُ... ـنَا) likhne mein Majroor zamaair jaisi hi hain — dono ki jagah ka farq kya hai?",
-          options: [
-            'Koi farq nahi',
-            'Majroor: Ism & Harf-e-Jarr ke saath; Mansoob: SIRF (1) إِنَّ aur uski family ke saath, (2) Feil ke saath',
-            'Mansoob sirf Mubtada ke saath aati hain',
-            'Majroor sirf Feil ke saath aati hain'
-          ],
+          options: ["Dono ek hi jagah aati hain", "Majroor: Ism/Jarr · Mansoob: إِنَّ/Feil", "Mansoob: Mubtada · Majroor: Feil", "Majroor: Feil · Mansoob: Mubtada"],
           answer: 1,
           explanation: 'Dono hum-shakl twins hain: Ism/Harf-e-Jarr ke saath Majroor kehlati hain, aur إِنَّ/Feil ke saath Mansoob!'
         },
@@ -317,12 +351,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 30 · Inni vs Innani',
           prompt: "Quran mein 'إِنَّ + ـي' aur 'إِنَّ + ـنَا' kin shaklon mein milte hain?",
           arabic: 'إِنِّي / إِنَّنِي   إِنَّنَا / إِنَّا',
-          options: [
-            'Sirf إِنَّي aur إِنَّنَا',
-            'إِنِّي aur إِنَّنِي dono sahih hain; isi tarah إِنَّنَا aur إِنَّا dono Quran mein aate hain',
-            'Sirf إِنَّنِي sahih hai',
-            'إِنَّ ke saath ـي nahi aata'
-          ],
+          options: ["Sirf إِنَّي aur إِنَّنَا", "إِنِّي aur إِنَّنِي dono", "Sirf إِنَّنِي durust hai", "Sirf إِنِّي durust hai"],
           answer: 1,
           explanation: 'إِنَّ kabhi direct ـي (إِنِّي) aur kabhi Noon-e-Wiqayah (إِنَّنِي) leta hai; aur إِنَّنَا ko ikhtisar se إِنَّا bhi likhte hain.'
         },
@@ -331,12 +360,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 30 · Inna vs Anna',
           prompt: "Kalima-e-Shahadat 'أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللّٰهِ' mein 'إِنَّ' ke bajaye 'أَنَّ' kyun parha jata hai?",
           arabic: 'أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللّٰهِ',
-          options: [
-            'أَنَّ alag ma\'ani deta hai',
-            'Jab إِنَّ jumle ke DARMIYAN mein aaye to woh أَنَّ ban jata hai (kaam wahi: مُحَمَّدًا Mansoob)',
-            'أَنَّ Mubtada ko Marfoo\' rakhta hai',
-            'Sirf Muhammaddan par lagta hai'
-          ],
+          options: ["أَنَّ alag ma'ani deta hai", "Jumle ke beech أَنَّ banta hai", "أَنَّ Mubtada ko Marfoo' rakhta", "Sirf مُحَمَّدًا par lagta hai"],
           answer: 1,
           explanation: 'Jumle ke shuru mein إِنَّ aur jumle ke darmiyan mein أَنَّ aata hai — dono ka ma\'ani ("beshak/ke") aur Ism ko Mansoob karne ka amal ek hai.'
         },
@@ -345,14 +369,58 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 30 · Full Muhammad Cycle',
           prompt: "Lessons 11, 28, 30 ke baad 'مُحَمَّدٌ / مُحَمَّدًا / مُحَمَّدٍ' ke teeno I'raab ki sahi wajuhaat kya hain?",
           arabic: 'مُحَمَّدٌ   مُحَمَّدًا   مُحَمَّدٍ',
-          options: [
-            'مُحَمَّدٌ = Marfoo\' (Mubtada), مُحَمَّدًا = Mansoob (أَنَّ ka Ism), مُحَمَّدٍ = Majroor (Harf-e-Jarr عَلٰى)',
-            'Teeno Harf-e-Jarr ki wajah se hain',
-            'مُحَمَّدًا = Mubtada aur مُحَمَّدٌ = Khabar',
-            'مُحَمَّدٍ = إِنَّ ka Ism'
-          ],
+          options: ["Marfoo' · Mansoob · Majroor", "Majroor · Majroor · Majroor", "Mansoob · Marfoo' · Majroor", "Majroor · Marfoo' · Mansoob"],
           answer: 0,
           explanation: 'Pehla Kalima (مُحَمَّدٌ = Mubtada), Kalima Shahadat (أَنَّ مُحَمَّدًا = أَنَّ ka Ism), Durood Sharif (عَلٰى مُحَمَّدٍ = Harf-e-Jarr)!'
+        },
+        {
+          id: 'l30_q7',
+          tag: 'Lesson 30 · إِنَّ + Feminine Plural Ending',
+          prompt: "Surah Al-Ahzab ki tarz par 'إِنَّ الْمُسْلِمَاتِ صَادِقَاتٌ' mein 'الْمُسْلِمَاتِ' par Kasra kyun hai?",
+          arabic: 'إِنَّ الْمُسْلِمَاتِ صَادِقَاتٌ',
+          options: [
+            'Harf-e-Jarr ki wajah se',
+            'Muzaf Ilaih hone se',
+            'Jama Mo\'nas Mansoob hai',
+            'Yeh Ghalat likha hai'
+          ],
+          answer: 2,
+          explanation: 'Jama Salim Mo\'nas ki Mansoob shakl Kasra (ـَاتِ) hi hoti hai — yahan الْمُسْلِمَاتِ إِنَّ ka Ism (Mansoob) hai!'
+        },
+        {
+          id: 'l30_q8',
+          tag: 'Lesson 30 · Start إِنَّ vs Mid-Sentence أَنَّ',
+          prompt: "'إِنَّ' aur 'أَنَّ' ke amal aur jagah ke bare mein kaunsa bayan durust hai?",
+          options: [
+            'Dono jumle ke shuru mein',
+            'أَنَّ shuru mein, إِنَّ beech',
+            'Dono sirf Majroor karte hain',
+            'إِنَّ shuru mein, أَنَّ beech'
+          ],
+          answer: 3,
+          explanation: 'Jumle ke shuru mein إِنَّ (Zor) aur beech mein أَنَّ (ke beshak) aata hai; amal dono ka ek hi (Ism Mansoob, Khabar Marfoo\') hai!'
+        },
+        {
+          id: 'l30_q9',
+          tag: 'Lesson 30 · Surah Al-Asr Exact Emphasis Count',
+          prompt: "Surah Al-Asr ki aayat 'وَالْعَصْرِ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ' mein kul kitni ta'keedein (emphases) jama hain?",
+          arabic: 'وَالْعَصْرِ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ',
+          options: ['Do (2)', 'Teen (3)', 'Chaar (4)', 'Paanch (5)'],
+          answer: 2,
+          explanation: '4 ta\'keedein: (1) Qasam وَالْعَصْرِ, (2) إِنَّ, (3) لَـ (Laam-e-Ta\'keed), (4) Jumla Ismiyah ka daimi usloob!'
+        },
+        {
+          id: 'l30_q10',
+          tag: 'Lesson 30 · Spot Valid Attached Zameer with إِنَّ',
+          prompt: "'Beshak main tumhara khair-khwah hoon' ke liye in mein se kaunsi donon shaklein SAHI hain?",
+          options: [
+            'إِنِّي aur إِنَّنِي',
+            'إِنُّو aur إِنَّنُ',
+            'إِنَّهُ aur إِنَّهَا',
+            'إِنَّكَ aur إِنَّكِ'
+          ],
+          answer: 0,
+          explanation: '1st Sg ke saath إِنَّ dono shaklein ikhtiyar karta hai: إِنِّي (bina Noon-e-Wiqayah) aur إِنَّنِي (Noon-e-Wiqayah ke saath)!'
         }
       ]
     },
@@ -405,12 +473,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 31 · مَا حِجَازِيَّة ka Amal',
           prompt: "Jumla Ismiyah ke shuru mein 'مَا حِجَازِيَّة' aane se Mubtada aur Khabar ke I'raab mein kya tabdeeli aati hai?",
           arabic: 'مَا هٰذَا بَشَرًا',
-          options: [
-            'Dono Mansoob ho jate hain',
-            'Mubtada (مَا کا اِسْم) Marfoo\' rehta hai, aur Khabar Mansoob ho jati hai (Mansoob ki Wajah #2)',
-            'Mubtada Mansoob aur Khabar Marfoo\' ho jati hai',
-            'Khabar Majroor ho jati hai'
-          ],
+          options: ["Dono Mansoob ho jate hain", "Ism Marfoo', Khabar Mansoob", "Ism Mansoob, Khabar Marfoo'", "Ism Marfoo', Khabar Majroor"],
           answer: 1,
           explanation: 'مَا حِجَازِيَّة apne Ism (Mubtada) ko Marfoo\' rakhti hai aur apni Khabar ko Mansoob kar deti hai (jaise مَا هٰذَا بَشَرًا).'
         },
@@ -419,12 +482,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 31 · Musanna & Jama Drill',
           prompt: "Jumle 'اَلْمُسْلِمَانِ كَاذِبَانِ' ko 'مَا حِجَازِيَّة' ke saath manfi banayein (bina بِـ):",
           arabic: 'مَا + اَلْمُسْلِمَانِ كَاذِبَانِ',
-          options: [
-            'مَا الْمُسْلِمَيْنِ كَاذِبَانِ',
-            'مَا الْمُسْلِمَيْنِ كَاذِبَيْنِ',
-            'مَا الْمُسْلِمَانِ كَاذِبَيْنِ (Ism Marfoo\' ـَانِ aur Khabar Mansoob ـَيْنِ)',
-            'مَا الْمُسْلِمَانِ كَاذِبَانِ'
-          ],
+          options: ["مَا الْمُسْلِمَيْنِ كَاذِبَانِ", "مَا الْمُسْلِمَيْنِ كَاذِبَيْنِ", "مَا الْمُسْلِمَانِ كَاذِبَيْنِ", "مَا الْمُسْلِمَانِ كَاذِبَانِ"],
           answer: 2,
           explanation: 'مَا ka Ism (اَلْمُسْلِمَانِ) Marfoo\' rehta hai, jabki Khabar (كَاذِبَيْنِ) Mansoob ho jati hai!'
         },
@@ -433,12 +491,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 31 · Jama Salim Mo\'nas',
           prompt: "Jumle 'مَا الْمُسْلِمَاتُ كَاذِبَاتٍ' mein lafz 'كَاذِبَاتٍ' ka I'raab kya hai aur kyun?",
           arabic: 'مَا الْمُسْلِمَاتُ كَاذِبَاتٍ',
-          options: [
-            'Majroor hai kyunki kasratain (ـَاتٍ) lagi hai',
-            'MANSOOB hai kyunki yeh مَا حِجَازِيَّة ki Khabar hai (Jama Salim Mo\'nas ki Mansoob shakl ـَاتٍ hoti hai)',
-            'Marfoo\' hai',
-            'Muzaf Ilaihi hai'
-          ],
+          options: ["Majroor (kasratain)", "Mansoob (مَا ki Khabar)", "Marfoo' (Mubtada)", "Majroor (Muzaf Ilaih)"],
           answer: 1,
           explanation: 'Jama Salim Mo\'nas par zabar nahi aati — uski Mansoob shakl bhi ـَاتٍ hai; jaga مَا ki Khabar ki hai isliye yeh Mansoob hai.'
         },
@@ -447,12 +500,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 31 · Manfi mein Zor (بِـ)',
           prompt: "Ayat 'مَا أَنْتَ بِمَجْنُونٍ' aur 'وَمَا هُمْ بِمُؤْمِنِينَ' mein Harf 'بِـ' kyun lagaya gaya aur iska I'raab par kya asar para?",
           arabic: 'مَا أَنْتَ بِمَجْنُونٍ',
-          options: [
-            'Tarjuma "saath" karne ke liye aur Khabar Marfoo\' hui',
-            'Inkaar mein ZOR ("hargiz nahi") paida karne ke liye; Harf-e-Jarr بِـ ki wajah se Khabar Majroor ho gayi',
-            'Lafz ko Ma\'rifa banane ke liye',
-            'Ism ko Mansoob karne ke liye'
-          ],
+          options: ["Khabar ko Marfoo' karne ko", "Nafi mein zor dene ko", "Lafz ko Ma'rifa karne ko", "Ism ko Mansoob karne ko"],
           answer: 1,
           explanation: 'مَا ke manfi jumle mein zor ke liye Khabar par بِـ lagate hain ("hargiz nahi"), aur بِـ Harf-e-Jarr hone se Khabar Majroor ho jati hai.'
         },
@@ -461,12 +509,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 31 · Jagah se Pehchan',
           prompt: "'مَا الْمُسْلِمُونَ كَاذِبِينَ' aur 'مَا الْمُسْلِمُونَ بِكَاذِبِينَ' mein dono 'كَاذِبِينَ' ke I'raab ka farq batayein:",
           arabic: 'مَا الْمُسْلِمُونَ كَاذِبِينَ   /   مَا الْمُسْلِمُونَ بِكَاذِبِينَ',
-          options: [
-            'Dono Mansoob hain',
-            'Dono Majroor hain',
-            'Pehla كَاذِبِينَ Mansoob hai (مَا ki Khabar); doosra بِكَاذِبِينَ Majroor hai (Harf-e-Jarr بِـ)',
-            'Pehla Majroor aur doosra Mansoob'
-          ],
+          options: ["Dono Mansoob hain", "Dono Majroor hain", "Mansoob · Majroor", "Majroor · Mansoob"],
           answer: 2,
           explanation: 'Shaklein hum-shakl hain, lekin jagah bata rahi hai: bina بِـ ke مَا ki Khabar Mansoob hai, aur بِـ ke baad Harf-e-Jarr se Majroor.'
         },
@@ -474,14 +517,58 @@ window.MODULE_CONTENT[4] = {
           id: 'l31_q6',
           tag: 'Lesson 31 · Strongest Negation',
           prompt: "Course ke mutabiq 'إِنَّ' aur 'مَا حِجَازِيَّة' mein se Mansoob karne ka asar kis par parta hai?",
-          options: [
-            'إِنَّ apne Ism ko Mansoob karta hai, jabki مَا حِجَازِيَّة apni Khabar ko Mansoob karti hai',
-            'Dono apne Ism ko Mansoob karte hain',
-            'Dono apni Khabar ko Mansoob karte hain',
-            'Koi bhi Mansoob nahi karta'
-          ],
+          options: ["إِنَّ Ism · مَا Khabar Mansoob", "Dono apna Ism Mansoob karte", "Dono apni Khabar Mansoob karte", "Koi bhi Mansoob nahi karta"],
           answer: 0,
           explanation: 'Bilkul ulta amal: إِنَّ + Ism (Mansoob) + Khabar (Marfoo\'); مَا + Ism (Marfoo\') + Khabar (Mansoob).'
+        },
+        {
+          id: 'l31_q7',
+          tag: 'Lesson 31 · مَا حِجَازِيَّة with Sound Plural',
+          prompt: "'اَلْمُؤْمِنُونَ كَاذِبُونَ' par 'مَا حِجَازِيَّة' lagane se sahi manfi jumla kya banega?",
+          options: [
+            'مَا الْمُؤْمِنِينَ كَاذِبُونَ',
+            'مَا الْمُؤْمِنِينَ كَاذِبِينَ',
+            'مَا الْمُؤْمِنُونَ كَاذِبِينَ',
+            'مَا الْمُؤْمِنُونَ كَاذِبُونَ'
+          ],
+          answer: 2,
+          explanation: 'مَا حِجَازِيَّة apne Ism ko Marfoo\' (الْمُؤْمِنُونَ) rakhti hai aur apni Khabar ko Mansoob (كَاذِبِينَ) kar deti hai!'
+        },
+        {
+          id: 'l31_q8',
+          tag: 'Lesson 31 · Strongest Negation with Extra بِـ',
+          prompt: "Surah At-Teen 'أَلَيْسَ اللّٰهُ بِأَحْكَمِ الْحَاكِمِينَ' aur 'وَمَا اللّٰهُ بِغَافِلٍ' mein 'بِـ' (Zaidah) ka kya kaam hai?",
+          arabic: 'وَمَا اللّٰهُ بِغَافِلٍ',
+          options: ["Khabar ko Marfoo' karna", "Mubtada ko Mansoob karna", "Nafi mein shiddat dena", "Jumle ko sawaliya banana"],
+          answer: 2,
+          explanation: 'مَا aur لَيْسَ ki Khabar par extra بِـ lagane se nafi mein behad ta\'keed paida hoti hai — aur Khabar zahiran Majroor, mahallan Mansoob hoti hai!'
+        },
+        {
+          id: 'l31_q9',
+          tag: 'Lesson 31 · Contrast مَا vs إِنَّ',
+          prompt: "'اَلْوَلَدُ صَالِحٌ' ko ek baar 'إِنَّ' aur ek baar 'مَا حِجَازِيَّة' ke saath likhein:",
+          options: [
+            'إِنَّ الْوَلَدَ صَالِحٌ · مَا الْوَلَدُ صَالِحًا',
+            'إِنَّ الْوَلَدُ صَالِحًا · مَا الْوَلَدَ صَالِحٌ',
+            'إِنَّ الْوَلَدَ صَالِحًا · مَا الْوَلَدَ صَالِحًا',
+            'إِنَّ الْوَلَدُ صَالِحٌ · مَا الْوَلَدُ صَالِحٌ'
+          ],
+          answer: 0,
+          explanation: 'Dono ek doosre ke ulat hain: إِنَّ -> Ism Mansoob, Khabar Marfoo\'; مَا حِجَازِيَّة -> Ism Marfoo\', Khabar Mansoob!'
+        },
+        {
+          id: 'l31_q10',
+          tag: 'Lesson 31 · Identify Function of بِـ in لَسْتَ بِمُؤْمِنٍ',
+          prompt: "'لَيْسَ الْبَيْتُ بِقَرِيبٍ' mein 'بِقَرِيبٍ' ki I'raabi haisiyat kya hai?",
+          arabic: 'لَيْسَ الْبَيْتُ بِقَرِيبٍ',
+          options: [
+            'Lafzan Majroor, mahallan Marfoo\'',
+            'Lafzan Marfoo\', mahallan Mansoob',
+            'Lafzan Majroor, mahallan Mansoob',
+            'Lafzan Mansoob, mahallan Majroor'
+          ],
+          answer: 2,
+          explanation: 'Extra Harf-e-Jarr بِـ ne zahiri (lafzan) taur par Kasra di, jabki asal position (mahallan) لَيْسَ ki Khabar yani Mansoob hai!'
         }
       ]
     },
@@ -530,12 +617,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 32 · لَا نَفِيِ جِنْس (Course Law #1)',
           prompt: "Course Law #1 ke mutabiq 'لَا نَفِيِ جِنْس' ke baad aane wale Ism (jaise لَا رَيْبَ فِيهِ / لَا إِلٰهَ إِلَّا اللّٰهُ) ki 3 sharaait kya hain?",
           arabic: 'لَا رَيْبَ فِيهِ   ·   لَا إِلٰهَ إِلَّا اللّٰهُ',
-          options: [
-            'Ma\'rifa + Marfoo\' + Tanween',
-            'Nakira + Mansoob + Bina Tanween (single zabar)',
-            'Nakira + Majroor + Tanween',
-            'Ma\'rifa + Mansoob + ال ke saath'
-          ],
+          options: ["Ma'rifa · Marfoo' · Tanween", "Nakira · Mansoob · Bina Tanween", "Nakira · Majroor · Tanween", "Ma'rifa · Mansoob · اَلْـ"],
           answer: 1,
           explanation: 'لَا نَفِيِ جِنْس (poori jins ka inkaar) apne Ism ko Nakira, Mansoob, aur Bina Tanween (رَيْبَ، إِلٰهَ، إِكْرَاهَ) rakhta hai.'
         },
@@ -543,12 +625,7 @@ window.MODULE_CONTENT[4] = {
           id: 'l32_q2',
           tag: 'Lesson 32 · 7vi Ma\'rifa',
           prompt: "Ma'rifa ki 7vi aur aakhiri qism kaun si hai? (4 Paidaishi + 3 Kasbi = 7)",
-          options: [
-            'Ism Mauzo',
-            'مُعَرَّف بِالنِّدَاء (يَا ke zariye pukara gaya Ism)',
-            'Ism Tafzeel',
-            'Zarf-e-Zaman'
-          ],
+          options: ["Ism Mauzo", "مُعَرَّف بِالنِّدَاء", "Ism Tafzeel", "Zarf-e-Zaman"],
           answer: 1,
           explanation: '3 Kasbi Ma\'rifa: (1) مُعَرَّف بِاللَّام (ال), (2) مُعَرَّف بِالْإِضَافَة (Muzaf to Ma\'rifa), aur (3) مُعَرَّف بِالنِّدَاء (Munada).'
         },
@@ -556,12 +633,7 @@ window.MODULE_CONTENT[4] = {
           id: 'l32_q3',
           tag: 'Lesson 32 · يَا + Tanween vs ال',
           prompt: "'زَيْدٌ' aur 'اَلنَّفْسُ الْمُطْمَئِنَّةُ' ko 'يَا' laga kar kaise pukarenge?",
-          options: [
-            'يَا زَيْدٌ aur يَا النَّفْسُ الْمُطْمَئِنَّةُ',
-            'يَا زَيْدُ (Tanween giri, single pesh) aur يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ (Mo\'nas par أَيَّتُهَا)',
-            'يَا زَيْدَ aur يَا أَيُّهَا النَّفْسُ',
-            'يَا زَيْدٍ aur أَيَّتُهَا نَفْسٌ'
-          ],
+          options: ["يَا زَيْدٌ · يَا النَّفْسُ", "يَا زَيْدُ · يَا أَيَّتُهَا النَّفْسُ", "يَا زَيْدَ · يَا أَيُّهَا النَّفْسُ", "يَا زَيْدٍ · يَا أَيَّتُهَا نَفْسٌ"],
           answer: 1,
           explanation: 'يَا ke saath Tanween gir kar single Pesh (يَا زَيْدُ) reh jata hai; aur ال wale Mo\'nas ke liye يَا أَيَّتُهَا lagana lazmi hai.'
         },
@@ -570,12 +642,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 32 · يَا + Muzaf',
           prompt: "Murakkab-e-Izaafi 'عَبْدُ اللّٰهِ' aur 'نِسَاءُ النَّبِيِّ' par 'يَا' lagane se Muzaf ka I'raab kya ho jata hai?",
           arabic: 'يَا عَبْدَ اللّٰهِ   ·   يَا نِسَاءَ النَّبِيِّ',
-          options: [
-            'Marfoo\' rehta hai (يَا عَبْدُ اللّٰهِ)',
-            'Majroor ho jata hai',
-            'MANSOOB ho jata hai (عَبْدَ / نِسَاءَ — zabar ke saath)',
-            'ال lag jata hai'
-          ],
+          options: ["Marfoo' rehta hai", "Majroor ho jata hai", "Mansoob ho jata hai", "اَلْـ lag jata hai"],
           answer: 2,
           explanation: 'Rule #4: Jab Munada Muzaf ho to woh Mansoob ho jata hai — isliye يَا عَبْدَ اللّٰهِ, يَا أُخْتَ هَارُونَ, يَا رَبَّنَا parhte hain!'
         },
@@ -584,12 +651,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 32 · Dropping يَا',
           prompt: "Dua mein 'رَبَّنَا' (" + "'Aye hamare Rabb'" + ") aur 'يُوسُفُ أَعْرِضْ' mein 'رَبَّ' par zabar aur 'يُوسُفُ' par single pesh kis wajah se hai?",
           arabic: 'رَبَّنَا آتِنَا   ·   يُوسُفُ أَعْرِضْ',
-          options: [
-            'Dono ke shuru mein يَا chhupa (hazaf) hua hai kyunki yeh Munada hain',
-            'رَبَّنَا Maf\'ool hai',
-            'يُوسُفُ Ghair-Munsarif hai isliye single pesh hai',
-            'Harf-e-Jarr ki wajah se'
-          ],
+          options: ["Shuru mein يَا chhupa hai", "رَبَّنَا Maf'ool bihi hai", "يُوسُفُ Ghair-Munsarif hai", "Harf-e-Jarr ki wajah se"],
           answer: 0,
           explanation: 'Munada (khaas taur par dua/qurb mein) ke shuru se يَا gir sakta hai, magar uska I\'raabi asar (رَبَّنَا Mansoob / يُوسُفُ bina ال) qaim rehta hai.'
         },
@@ -598,14 +660,62 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 32 · رَبِّ ka Raaz',
           prompt: "Rozana ki dua 'رَبِّ يَسِّرْ وَلَا تُعَسِّرْ' mein 'رَبِّ' (" + "'Aye mere Rabb'" + ") mein zer aur 'mere' ka ma'ani kahan se aaya?",
           arabic: 'رَبِّ يَسِّرْ',
-          options: [
-            'Harf-e-Jarr ki wajah se Majroor hai',
-            'Asal mein يَا رَبِّيْ tha — يَا bhi hazaf hua aur aakhiri ـيْ bhi giri, sirf zer nishani reh gayi',
-            'Yeh Nakira wahid hai',
-            'Kasratain chhupi hai'
-          ],
+          options: ["Harf-e-Jarr se Majroor", "يَا aur ـيْ dono gir gaye", "Nakira Wahid lafz hai", "Kasratain chhupi hui hai"],
           answer: 1,
           explanation: 'SubhanAllah! يَا رَبِّيْ se يَا gira aur ya-e-mutakallim ـيْ bhi giri, isliye رَبِّ ka ma\'ani "Aye mere Rabb" banta hai.'
+        },
+        {
+          id: 'l32_q7',
+          tag: 'Lesson 32 · Apply Course Law #1 (لَا نَفِيِ جِنْس)',
+          prompt: "Surah Al-Baqarah 'ذٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ' mein 'رَيْبَ' par single Zabar (bina Tanween) kyun hai?",
+          arabic: 'لَا رَيْبَ فِيهِ',
+          options: [
+            'Ghair-Munsarif hone ki wajah se',
+            'Muzaf hone ki wajah se',
+            'Harf-e-Jarr ke baad hone se',
+            'لَا نَفِيِ جِنْس ke amal se'
+          ],
+          answer: 3,
+          explanation: 'لَا نَفِيِ جِنْس ke baad Nakira Ism bina Tanween single Zabar (مَبْنِي عَلَى الْفَتْح) leta hai: لَا رَيْبَ، لَا إِكْرَاهَ، لَا إِلٰهَ!'
+        },
+        {
+          id: 'l32_q8',
+          tag: 'Lesson 32 · Nida with Muzaf (يَا عَبْدَ اللّٰهِ)',
+          prompt: "Jab Nida (يَا) kisi Murakkab Izaafi par aaye to Munada kis halat mein hota hai?",
+          options: [
+            'Marfoo\' bina Tanween',
+            'Majroor Tanween ke saath',
+            'Mansoob (single Zabar)',
+            'Majzoom (Sukun ke saath)'
+          ],
+          answer: 2,
+          explanation: 'مُنَادٰى مُضَاف hamesha Mansoob hota hai: يَا عَبْدَ اللّٰهِ, يَا رَسُولَ اللّٰهِ, يَا أَبَا بَكْرٍ!'
+        },
+        {
+          id: 'l32_q9',
+          tag: 'Lesson 32 · Nida with اَلْـ (يَا أَيُّهَا)',
+          prompt: "Kisi اَلْـ wale Ism (jaise 'النَّاسُ' ya 'الْمُسْلِمُونَ') ko pukarne ke liye kya lagana zaroori hai?",
+          options: [
+            'يَا النَّاسُ (seedha)',
+            'يَا أَيُّهَا النَّاسُ',
+            'يَا النَّاسَ (Mansoob)',
+            'أَيُّ النَّاسِ (bina يَا)'
+          ],
+          answer: 1,
+          explanation: 'Muzakkar اَلْـ wale Ism se pehle أَيُّهَا aur Mo\'nas ke liye أَيَّتُهَا lagate hain: يٰأَيُّهَا النَّاسُ, يٰأَيَّتُهَا النَّفْسُ!'
+        },
+        {
+          id: 'l32_q10',
+          tag: 'Lesson 32 · Munada Mufrad Ma\'rifa (يَا زَيْدُ)',
+          prompt: "'Aye Zaid!' (يَا + زَيْد) aur 'Aye Muhammad ﷺ!' ki durust Nida shakl kya hai?",
+          options: [
+            'يَا زَيْدٌ  ·  يَا مُحَمَّدٌ',
+            'يَا زَيْدَ  ·  يَا مُحَمَّدَ',
+            'يَا زَيْدِ  ·  يَا مُحَمَّدِ',
+            'يَا زَيْدُ  ·  يَا مُحَمَّدُ'
+          ],
+          answer: 3,
+          explanation: 'Mufrad Ma\'rifa (ek akela naam) par يَا lagne se Tanween gir jati hai aur single Pesh reh jati hai: يَا زَيْدُ، يَا مُحَمَّدُ!'
         }
       ]
     },
@@ -658,12 +768,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 33 · Huroof-e-Istifham',
           prompt: "Arabi mein Yes/No sawal (jiska jawab نَعَمْ ya لَا ho) banane ke liye kaun se do Huroof istemal hote hain?",
           arabic: 'أَهٰذَا قَلَمٌ؟   /   هَلْ هٰذَا قَلَمٌ؟',
-          options: [
-            'مَا aur مَنْ',
-            'أَ (Hamza-tul-Istifham) aur هَلْ',
-            'أَيْنَ aur كَيْفَ',
-            'إِنَّ aur لَـ'
-          ],
+          options: ["مَا aur مَنْ", "أَ aur هَلْ", "أَيْنَ aur كَيْفَ", "إِنَّ aur لَـ"],
           answer: 1,
           explanation: 'أَ aur هَلْ Huroof-e-Istifham hain jo jumle ko haan/naa wale sawal mein badalte hain (jawab: نَعَمْ / لَا).'
         },
@@ -671,12 +776,7 @@ window.MODULE_CONTENT[4] = {
           id: 'l33_q2',
           tag: 'Lesson 33 · Hamza-tul-Istifham vs Wasl',
           prompt: "'هَمْزَۃُ الْاِسْتِفْهَام' (أَ) aur 'هَمْزَۃُ الْوَصْل' mein buniyadi farq kya hai?",
-          options: [
-            'Dono milane par gir jati hain',
-            'Hamza-tul-Istifham par hamesha Zabar (أَ) hoti hai aur yeh kabhi nahi girti; Hamza-tul-Wasl milane par gir jati hai',
-            'Hamza-tul-Istifham par sirf Zer aati hai',
-            'Koi farq nahi'
-          ],
+          options: ["Dono milane par gir jati hain", "أَ nahi girti; Wasl gir jati", "أَ par hamesha Zer aati hai", "Dono mein koi farq nahi"],
           answer: 1,
           explanation: 'Hamza-tul-Istifham (أَ) hamesha Zabar ke saath parhi jati hai aur wasl karne se kabhi drop nahi hoti.'
         },
@@ -685,12 +785,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 33 · مَا ki 2 Qismein',
           prompt: "'مَا هٰذَا؟' aur 'مَا هٰذَا بَشَرًا' mein lafz 'مَا' mein kya farq hai?",
           arabic: 'مَا هٰذَا؟   vs   مَا هٰذَا بَشَرًا',
-          options: [
-            'Dono ek hi Harf hain',
-            'Pehla مَا اِسْتِفْهَامِيَّة (Ism = "Kya?"); doosra مَا حِجَازِيَّة (Harf = "Nahi")',
-            'Pehla Nafi aur doosra Sawal hai',
-            'Dono Feil hain'
-          ],
+          options: ["Dono ek hi Harf hain", "Ism \"Kya?\" · Harf \"Nahi\"", "Harf \"Nahi\" · Ism \"Kya?\"", "Dono Feil ki aqsam hain"],
           answer: 1,
           explanation: 'مَا هٰذَا؟ ("Yeh kya hai?") mein مَا Ism-e-Istifham hai, jabki مَا هٰذَا بَشَرًا ("Yeh bashar nahi") mein مَا Hijaziyah (Harf-e-Nafi) hai!'
         },
@@ -699,12 +794,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 33 · أَنّٰى vs أَنَّ',
           prompt: "Surah Aal-e-Imran ki ayat 'أَنّٰى لَكِ هٰذَا؟' mein 'أَنّٰى' ka sahi ma'ani kya hai?",
           arabic: 'أَنّٰى لَكِ هٰذَا؟',
-          options: [
-            'Beshak (إِنَّ ki tarah)',
-            'Kahan se? ("Yeh tumhare paas kahan se aaya?")',
-            'Kab?',
-            'Kaun?'
-          ],
+          options: ["Beshak?", "Kahan se?", "Kab?", "Kaun?"],
           answer: 1,
           explanation: 'أَنّٰى (khari zabar ke saath) Ism-e-Istifham hai jiska ma\'ani "Kahan se / Kaise" hai — isay Azan ke أَنَّ se alag rakhein.'
         },
@@ -713,12 +803,7 @@ window.MODULE_CONTENT[4] = {
           tag: 'Lesson 33 · أَيُّ (Mu\'rab + Muzaf)',
           prompt: "9 Asma-e-Istifham mein se woh kaun sa wahid Ism hai jo Mabni nahi balki I'raab badalta hai aur hamesha Muzaf aata hai?",
           arabic: 'أَيُّ كِتَابٍ هٰذَا؟',
-          options: [
-            'كَمْ',
-            'مَتٰى',
-            'أَيُّ (أَيُّ / أَيَّ / أَيِّ)',
-            'أَيَّانَ'
-          ],
+          options: ["كَمْ", "مَتٰى", "أَيُّ", "أَيَّانَ"],
           answer: 2,
           explanation: 'Baqi 8 Asma-e-Istifham Mabni hain; sirf أَيُّ Mu\'rab hai aur hamesha Muzaf ban kar aata hai (أَيُّ كِتَابٍ).'
         },
@@ -735,6 +820,50 @@ window.MODULE_CONTENT[4] = {
           ],
           answer: 0,
           explanation: 'مَنْ (Kaun?) ka jawab رَبِّيَ اللّٰهُ ("Mere Rabb Allah hain") aur مَا (Kya?) ka jawab دِينِيَ الْإِسْلَامُ ("Mera deen Islam hai").'
+        },
+        {
+          id: 'l33_q7',
+          tag: 'Lesson 33 · أَ vs هَلْ in Negative Questions',
+          prompt: "Surah Ash-Sharh 'أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ' mein 'هَلْ' ke bajaye 'أَ' (Hamza-tul-Istifham) kyun aaya?",
+          arabic: 'أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ',
+          options: ["هَلْ manfi mein nahi aata", "أَ sirf Mazi par aata hai", "هَلْ sirf Ism par aata hai", "Dono ek jaise hi aate hain"],
+          answer: 0,
+          explanation: 'Manfi (negative) sawal (أَلَمْ، أَلَيْسَ، أَلَا) sirf أَ se banta hai — هَلْ manfi jumle par nahi aata!'
+        },
+        {
+          id: 'l33_q8',
+          tag: 'Lesson 33 · Match Interrogative Words with Answers',
+          prompt: "'أَيْنَ' · 'مَتٰى' · 'كَيْفَ' · 'كَمْ' ke sahi Urdu ma'ani ki tarteeb chunein:",
+          options: [
+            'Kab · Kahan · Kitne · Kaise',
+            'Kahan · Kab · Kaise · Kitne',
+            'Kaise · Kitne · Kahan · Kab',
+            'Kitne · Kaise · Kab · Kahan'
+          ],
+          answer: 1,
+          explanation: 'أَيْنَ = kahan (jagah), مَتٰى = kab (waqt), كَيْفَ = kaise (haalat), كَمْ = kitne (ta\'dad)!'
+        },
+        {
+          id: 'l33_q9',
+          tag: 'Lesson 33 · Distinguish مَا vs مَنْ',
+          prompt: "Qabr ke sawalon mein 'مَنْ رَبُّكَ؟' aur 'مَا دِينُكَ؟' mein 'مَنْ' aur 'مَا' ka farq kya hai?",
+          arabic: 'مَنْ رَبُّكَ  ·  مَا دِينُكَ',
+          options: [
+            'مَنْ ghair-aaqil, مَا aaqil',
+            'مَنْ "kahan", مَا "kab"',
+            'مَنْ aaqil, مَا ghair-aaqil',
+            'Dono huroof-e-jarr hain'
+          ],
+          answer: 2,
+          explanation: 'مَنْ = kaun (aaqil / zaat ke liye); مَا = kya (ghair-aaqil / cheez ya deen ke liye)!'
+        },
+        {
+          id: 'l33_q10',
+          tag: 'Lesson 33 · Spot Mu\'rab Exception Among Asma-e-Istifham',
+          prompt: "9 Asma-e-Istifham mein se 8 Mabni hain — akela MU'RAB (jo apni ending badalta hai) kaunsa hai?",
+          options: ['أَيْنَ', 'مَتٰى', 'كَيْفَ', 'أَيُّ'],
+          answer: 3,
+          explanation: 'أَيُّ / أَيَّ / أَيِّ akela Mu\'rab ism-e-istifham hai aur hamesha Muzaf ban kar aata hai (e.g. بِأَيِّ ذَنْبٍ)!'
         }
       ]
     }
@@ -749,12 +878,7 @@ window.MODULE_CONTENT[4] = {
         id: 'm4_c1',
         tag: 'Lesson 28 · Huroof Mushabbaha bil-Feil',
         prompt: "'إِنَّ' aur uski 5 behnon (أَنَّ، كَأَنَّ، لٰكِنَّ، لَيْتَ، لَعَلَّ) ke buniyadi meanings aur amal kya hain?",
-        options: [
-          'Yeh Mubtada ko Mansoob (apna Ism) aur Khabar ko Marfoo\' (apni Khabar) rakhti hain',
-          'Yeh Mubtada ko Marfoo\' aur Khabar ko Mansoob karti hain',
-          'Yeh dono ko Majroor karti hain',
-          'Yeh sirf Feil par aati hain'
-        ],
+        options: ["Ism Mansoob, Khabar Marfoo'", "Ism Marfoo', Khabar Mansoob", "Dono hisse Majroor hote hain", "Sirf Feil par amal karti hain"],
         answer: 0,
         explanation: 'إِنَّ aur uski 5 behnein Mubtada ko Mansoob ("إِنَّ کا اِسْم") aur Khabar ko Marfoo\' ("إِنَّ کی خَبَر") banati hain (Mansoob ki Wajah #1).'
       },
@@ -762,12 +886,7 @@ window.MODULE_CONTENT[4] = {
         id: 'm4_c2',
         tag: 'Lesson 28 · Sister Meanings',
         prompt: "Sahi matching chunein: كَأَنَّ · لٰكِنَّ · لَيْتَ · لَعَلَّ",
-        options: [
-          'كَأَنَّ = Lekin, لٰكِنَّ = Goya ke, لَيْتَ = Shayad, لَعَلَّ = Kaash',
-          'كَأَنَّ = Goya ke, لٰكِنَّ = Lekin, لَيْتَ = Kaash (namumkin khwahish), لَعَلَّ = Shayad / Taake (umeed)',
-          'Chaaron ka matlab sirf "Beshak" hai',
-          'لَيْتَ = Lekin aur لَعَلَّ = Qasam'
-        ],
+        options: ["Goya · Lekin · Shayad · Kaash", "Goya · Lekin · Kaash · Shayad", "Lekin · Goya · Kaash · Shayad", "Shayad · Kaash · Goya · Lekin"],
         answer: 1,
         explanation: 'كَأَنَّ (tashbeeh: goya ke), لٰكِنَّ (lekin), لَيْتَ (kaash!), aur لَعَلَّ (shayad / umeed hai / taake).'
       },
@@ -776,12 +895,7 @@ window.MODULE_CONTENT[4] = {
         tag: 'Lesson 28 · إِمَّا / أَمَّا vs أَنَّ',
         prompt: "Jumle 'إِنَّ اللّٰهَ عَلٰى كُلِّ شَيْءٍ قَدِيرٌ' mein 'إِنَّ' ka Ism aur Khabar pehchanein:",
         arabic: 'إِنَّ اللّٰهَ عَلٰى كُلِّ شَيْءٍ قَدِيرٌ',
-        options: [
-          'Ism: اللّٰهَ (Mansoob), Khabar: قَدِيرٌ (Marfoo\'), عَلٰى كُلِّ شَيْءٍ = Muta\'alliq',
-          'Ism: قَدِيرٌ, Khabar: اللّٰهَ',
-          'Ism: شَيْءٍ, Khabar: كُلِّ',
-          'Koi Khabar nahi hai'
-        ],
+        options: ["اللّٰهَ · قَدِيرٌ · عَلٰى كُلِّ", "قَدِيرٌ · اللّٰهَ · عَلٰى كُلِّ", "شَيْءٍ · كُلِّ · اللّٰهَ", "اللّٰهَ · عَلٰى كُلِّ · قَدِيرٌ"],
         answer: 0,
         explanation: 'اللّٰهَ par zabar إِنَّ ka Ism hone se aayi, قَدِيرٌ Khabar (Marfoo\') hai, aur عَلٰى كُلِّ شَيْءٍ Khabar se juda Muta\'alliq hai.'
       },
@@ -790,12 +904,7 @@ window.MODULE_CONTENT[4] = {
         tag: 'Lesson 29 · Lam-ul-Muzahlaqah',
         prompt: "Jumle 'لَزَيْدٌ صَالِحٌ' mein jab 'إِنَّ' shuru mein aata hai to 'لَـ' (Lam-e-Ta'keed) Khabar par kyun chala jata hai (إِنَّ زَيْدًا لَصَالِحٌ)?",
         arabic: 'إِنَّ زَيْدًا لَصَالِحٌ',
-        options: [
-          'Kyunki do (2) ta\'keed ke lafz (إِنَّ aur لَـ) ek jagah ikhatte nahi hote — isay لَامُ الْمُزَحْلَقَة kehte hain',
-          'Kyunki لَـ Harf-e-Jarr hai',
-          'Kyunki زَيْدًا Ghair-Munsarif hai',
-          'Tarjuma badalne ke liye'
-        ],
+        options: ["Do ta'keedein ikhatti nahi hotin", "لَـ yahan Harf-e-Jarr hai", "زَيْدًا Ghair-Munsarif naam hai", "Tarjuma sawaliya banana tha"],
         answer: 0,
         explanation: 'إِنَّ aur لَـ dono ta\'keed ke liye hain; isliye لَـ phisal kar (مُزَحْلَقَة) Khabar par chala jata hai (jaise إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ).'
       },
@@ -804,12 +913,7 @@ window.MODULE_CONTENT[4] = {
         tag: 'Lesson 29 · Surah Al-Asr 4 Emphases',
         prompt: "Surah Al-'Asr ki ibtidai aayat 'وَالْعَصْرِ ۝ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ' mein kul kitne ta'keed (emphasis) ke tareeqe jama kiye gaye hain?",
         arabic: 'وَالْعَصْرِ ۝ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ',
-        options: [
-          'Sirf 1 (Qasam)',
-          '2 (إِنَّ aur لَـ)',
-          '4: (1) Allah ka kalam, (2) Qasam (وَالْعَصْرِ), (3) إِنَّ, aur (4) لَامِ تَاكِيد (لَـ)',
-          '5'
-        ],
+        options: ["1 zor", "2 zor", "4 zor", "5 zor"],
         answer: 2,
         explanation: 'Quran ki quwat: Allah ka kalam + Qasam وَالْعَصْرِ + إِنَّ + لَـ = 4 darje ka zor, phir خُسْرٍ Nakira se barai ("bohot bara nuqsan").'
       },
@@ -817,12 +921,7 @@ window.MODULE_CONTENT[4] = {
         id: 'm4_c6',
         tag: 'Lesson 29 · لَـ + Harf-e-Jarr',
         prompt: "Ayat 'لَفِي خُسْرٍ' aur 'لَعَلٰى خُلُقٍ عَظِيمٍ' mein 'لَـ' Harf-e-Jarr لِـ se kaise mukhtalif hai?",
-        options: [
-          'Ta\'keed wale لَـ par ZABAR (لَـ) hoti hai aur woh I\'raab nahi badalta; Harf-e-Jarr لِـ par ZER hoti hai',
-          'Ta\'keed wala لَـ Majroor karta hai',
-          'Harf-e-Jarr ek aur Harf-e-Jarr par lag sakta hai',
-          'Koi farq nahi'
-        ],
+        options: ["لَـ Zabar (no change) · لِـ Zer", "لَـ Zabar (Majroor) · لِـ Zer", "لِـ Zabar (no change) · لَـ Zer", "Dono mein koi farq nahi"],
         answer: 0,
         explanation: 'لِـ (Harf-e-Jarr) par Zer hoti hai aur kabhi doosre Harf-e-Jarr (فِي / عَلٰى) par nahi lagta; لَـ (Ta\'keed) par Zabar hoti hai aur ma\'ani "yaqeenan" deta hai.'
       },
@@ -830,12 +929,7 @@ window.MODULE_CONTENT[4] = {
         id: 'm4_c7',
         tag: 'Lesson 30 · Mansoob Zamaair',
         prompt: "Aap ko kaise pata chalega ke attached zameer 'ـهُ / ـكُمْ / ـنَا' Mansoob hai ya Majroor?",
-        options: [
-          'Majroor: Ism & Harf-e-Jarr ke saath; Mansoob: SIRF (1) إِنَّ aur uski behnon ke saath, (2) Feil ke saath',
-          'Zameer ki shakl badal jati hai',
-          'Mansoob sirf pesh ke saath aati hai',
-          'Pehchan nahi ho sakti'
-        ],
+        options: ["Majroor: Ism/Jarr · Mansoob: إِنَّ/Feil", "Zameer ki shakl badal jati hai", "Mansoob par sirf Pesh aata hai", "Dono mein pehchan nahi hoti"],
         answer: 0,
         explanation: 'Mansoob aur Majroor Zamaair shakl mein twins hain — pehchan unke saathi lafz se hoti hai (Ism/Harf-e-Jarr = Majroor; إِنَّ/Feil = Mansoob).'
       },
@@ -843,12 +937,7 @@ window.MODULE_CONTENT[4] = {
         id: 'm4_c8',
         tag: 'Lesson 30 · إِنَّ vs أَنَّ',
         prompt: "Jumle ke shuru mein 'إِنَّ' aur darmiyan mein 'أَنَّ' aane ki misaal kaun si sahih hai?",
-        options: [
-          'أَشْهَدُ إِنَّ مُحَمَّدًا رَسُولُ اللّٰهِ',
-          'إِنَّ مُحَمَّدًا رَسُولُ اللّٰهِ (shuru) aur أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللّٰهِ (darmiyan)',
-          'أَنَّ مُحَمَّدًا رَسُولُ اللّٰهِ (shuru)',
-          'أَشْهَدُ أَنَّ مُحَمَّدٌ رَسُولُ اللّٰهِ'
-        ],
+        options: ["أَشْهَدُ إِنَّ مُحَمَّدًا (darmiyan)", "إِنَّ مُحَمَّدًا · أَشْهَدُ أَنَّ مُحَمَّدًا", "أَنَّ مُحَمَّدًا (shuru)", "أَشْهَدُ أَنَّ مُحَمَّدٌ (Marfoo')"],
         answer: 1,
         explanation: 'Shuru mein إِنَّ aur darmiyan mein أَنَّ parha jata hai, aur dono apne Ism (مُحَمَّدًا) ko Mansoob karte hain.'
       },
@@ -857,12 +946,7 @@ window.MODULE_CONTENT[4] = {
         tag: 'Lesson 30 · Full Muhammad Cycle',
         prompt: "Teen mashhoor jumlon mein 'مُحَمَّد' ke teeno I'raab ki sahih wajuhaat kaun si hain?",
         arabic: 'مُحَمَّدٌ رَسُولُ اللّٰهِ  ·  أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللّٰهِ  ·  صَلِّ عَلٰى مُحَمَّدٍ',
-        options: [
-          'مُحَمَّدٌ = Mubtada (Marfoo\'), مُحَمَّدًا = أَنَّ ka Ism (Mansoob), مُحَمَّدٍ = Harf-e-Jarr عَلٰى (Majroor)',
-          'Teeno Harf-e-Jarr se badle hain',
-          'مُحَمَّدًا Mubtada hai',
-          'مُحَمَّدٍ أَنَّ ki Khabar hai'
-        ],
+        options: ["Marfoo' · Mansoob · Majroor", "Majroor · Majroor · Majroor", "Mansoob · Marfoo' · Majroor", "Marfoo' · Majroor · Mansoob"],
         answer: 0,
         explanation: 'Lesson 11 (Mubtada), Lesson 28/30 (أَنَّ ka Ism), Lesson 25 (Harf-e-Jarr عَلٰى) — teenon I\'raab ek hi naam par!'
       },
@@ -870,12 +954,7 @@ window.MODULE_CONTENT[4] = {
         id: 'm4_c10',
         tag: 'Lesson 31 · مَا حِجَازِيَّة',
         prompt: "Sahi Arabi jumla chunein: 'Musalman aurtein jhooti nahi hain' (بِـ ke baghair aur بِـ ke saath):",
-        options: [
-          'مَا الْمُسْلِمَاتُ كَاذِبَاتَ aur مَا الْمُسْلِمَاتُ بِكَاذِبَاتَ',
-          'مَا الْمُسْلِمَاتُ كَاذِبَاتٍ (Mansoob) aur مَا الْمُسْلِمَاتُ بِكَاذِبَاتٍ (Majroor)',
-          'مَا الْمُسْلِمَاتِ كَاذِبَاتٌ',
-          'مَا الْمُسْلِمَاتُ كَاذِبَاتٌ'
-        ],
+        options: ["مَا الْمُسْلِمَاتُ كَاذِبَاتَ · بِكَاذِبَاتَ", "مَا الْمُسْلِمَاتُ كَاذِبَاتٍ · بِكَاذِبَاتٍ", "مَا الْمُسْلِمَاتِ كَاذِبَاتٌ · بِكَاذِبَاتٍ", "مَا الْمُسْلِمَاتُ كَاذِبَاتٌ · بِكَاذِبَاتِ"],
         answer: 1,
         explanation: 'Jama Salim Mo\'nas mein ـَاتٍ hi Mansoob aur Majroor dono ke liye aata hai: pehli jagah مَا ki Khabar (Mansoob), doosri jagah بِـ se Majroor.'
       },
@@ -884,12 +963,7 @@ window.MODULE_CONTENT[4] = {
         tag: 'Lesson 31 · Strong Negation with بِـ',
         prompt: "Quran ki ayat 'وَمَا هُمْ بِمُؤْمِنِينَ' ka sahih grammatically tarjuma aur tarkeeb kya hai?",
         arabic: 'وَمَا هُمْ بِمُؤْمِنِينَ',
-        options: [
-          'هُمْ (مَا ka Ism Marfoo\'), بِمُؤْمِنِينَ (بِـ ki wajah se Majroor) — "Aur woh HARGIZ momin nahi hain"',
-          'هُمْ Mansoob hai aur بِـ ka matlab "ke saath" hai',
-          'مُؤْمِنِينَ Marfoo\' hai',
-          'Yeh مَا اِسْتِفْهَامِيَّة hai'
-        ],
+        options: ["هُمْ Marfoo' · بِمُؤْمِنِينَ Majroor", "هُمْ Mansoob · بِـ \"ke saath\"", "مُؤْمِنِينَ Marfoo' · هُمْ Majroor", "مَا Istifhamiya · هُمْ Khabar"],
         answer: 0,
         explanation: 'مَا حِجَازِيَّة ke baad بِـ harf-e-jarr Khabar mein intehai zor ("hargiz nahi") paida karta hai aur usay Majroor banata hai.'
       },
@@ -897,12 +971,7 @@ window.MODULE_CONTENT[4] = {
         id: 'm4_c12',
         tag: 'Lesson 31 · Comparing إِنَّ vs مَا',
         prompt: "'إِنَّ الْمُسْلِمَيْنِ كَاذِبَانِ' aur 'مَا الْمُسْلِمَانِ كَاذِبَيْنِ' mein fark kya hai?",
-        options: [
-          'إِنَّ pehle Ism ko Mansoob karta hai (الْمُسْلِمَيْنِ); مَا حِجَازِيَّة doosri jagah Khabar ko Mansoob karti hai (كَاذِبَيْنِ)',
-          'Dono pehle Ism ko Mansoob karte hain',
-          'Dono Khabar ko Mansoob karte hain',
-          'Pehla jumla ghalat hai'
-        ],
+        options: ["إِنَّ Ism · مَا Khabar Mansoob", "Dono apna Ism Mansoob karte", "Dono apni Khabar Mansoob karte", "Pehla jumla qawaid se ghalat"],
         answer: 0,
         explanation: 'إِنَّ: Ism Mansoob + Khabar Marfoo\'. مَا حِجَازِيَّة: Ism Marfoo\' + Khabar Mansoob.'
       },
@@ -910,12 +979,7 @@ window.MODULE_CONTENT[4] = {
         id: 'm4_c13',
         tag: 'Lesson 32 · لَا نَفِيِ جِنْس',
         prompt: "Sahi 'لَا نَفِيِ جِنْس' jumla pehchanein (3 sharaait: Nakira + Mansoob + Bina Tanween):",
-        options: [
-          'لَا الرَّيْبُ فِيهِ',
-          'لَا رَيْبٌ فِيهِ',
-          'لَا إِكْرَاهَ فِي الدِّينِ',
-          'لَا إِكْرَاهًا فِي الدِّينِ'
-        ],
+        options: ["لَا الرَّيْبُ فِيهِ", "لَا رَيْبٌ فِيهِ", "لَا إِكْرَاهَ فِي الدِّينِ", "لَا إِكْرَاهًا فِي الدِّينِ"],
         answer: 2,
         explanation: 'لَا إِكْرَاهَ فِي الدِّينِ mein إِكْرَاهَ Nakira, Mansoob, aur Bina Tanween (bina alif) hai — poori jins ki nafi!'
       },
@@ -937,12 +1001,7 @@ window.MODULE_CONTENT[4] = {
         tag: 'Lesson 32 · Dropped يَا (رَبِّ / رَبَّنَا)',
         prompt: "'يَا رَبَّنَا' aur 'يَا رَبِّيْ' mein 'يَا' girne ke baad kaun si shaklein Quran aur Dua mein mashhoor hain?",
         arabic: 'رَبَّنَا   ·   رَبِّ يَسِّرْ',
-        options: [
-          'رَبَّنَا ("Aye hamare Rabb") aur رَبِّ ("Aye mere Rabb" — ـيْ bhi gir kar sirf zer)',
-          'رَبُّنَا aur رَبُّ',
-          'رَبِّنَا aur رَبَّ',
-          'بِنا يَا ke nida nahi ho sakti'
-        ],
+        options: ["رَبَّنَا aur رَبِّ", "رَبُّنَا aur رَبُّ", "رَبِّنَا aur رَبَّ", "رَبَّنَا aur رَبُّ"],
         answer: 0,
         explanation: 'Munada Ma\'rifa (7vi Ma\'rifa) hone se يَا hazaf ho jata hai: رَبَّنَا Muzaf Mansoob bachta hai aur رَبِّيْ se ـيْ gir kar رَبِّ reh jata hai.'
       },
@@ -950,12 +1009,7 @@ window.MODULE_CONTENT[4] = {
         id: 'm4_c16',
         tag: 'Lesson 33 · Yes/No & Open Istifham',
         prompt: "Niche diye gaye sawalon mein se kaun sa sawal YES/NO (نَعَمْ / لَا) ka jawab mangta hai?",
-        options: [
-          'أَيْنَ الْمَفَرُّ؟',
-          'مَا دِينُكَ؟',
-          'أَهٰذَا قَلَمٌ؟ / هَلْ هٰذَا قَلَمٌ؟',
-          'كَمْ لَبِثْتَ؟'
-        ],
+        options: ["أَيْنَ الْمَفَرُّ؟", "مَا دِينُكَ؟", "أَهٰذَا قَلَمٌ؟", "كَمْ لَبِثْتَ؟"],
         answer: 2,
         explanation: 'أَ (Hamza-tul-Istifham) aur هَلْ sirf haan/naa (نَعَمْ / لَا) ka sawal banate hain; baqi Asma-e-Istifham maloomat poochte hain.'
       },
@@ -977,14 +1031,80 @@ window.MODULE_CONTENT[4] = {
         tag: 'Lesson 33 · أَيُّ Special Rules',
         prompt: "Ayat/jumle 'أَيُّ كِتَابٍ هٰذَا؟' aur 'بِأَيِّ ذَنْبٍ' mein 'أَيُّ' ke baare mein kya sahih hai?",
         arabic: 'أَيُّ كِتَابٍ هٰذَا؟   ·   بِأَيِّ ذَنْبٍ',
-        options: [
-          'أَيُّ Mabni hai aur Tanween leta hai',
-          'أَيُّ vahid Mu\'rab Ism-e-Istifham hai jo I\'raab badalta hai (أَيُّ/أَيَّ/أَيِّ) aur hamesha Muzaf ban kar aata hai',
-          'أَيُّ Harf hai',
-          'أَيُّ ke baad Ism hamesha Marfoo\' hota hai'
-        ],
+        options: ["Mabni hai, Tanween leta", "Wahid Mu'rab, hamesha Muzaf", "Harf-e-Jarr jaisa hai", "Baad wala Ism Marfoo'"],
         answer: 1,
         explanation: 'Baqi 8 Asma-e-Istifham Mabni hain; sirf أَيُّ Mu\'rab (بِـ ki wajah se بِأَيِّ) aur hamesha Muzaf (كِتَابٍ / ذَنْبٍ Majroor) hota hai!'
+      },
+      {
+        id: 'm4_c19',
+        tag: 'Capstone · L28 Prepositional Phrase Position',
+        prompt: "'اَلْجَنَّةُ تَحْتَ أَقْدَامِ الْأُمَّهَاتِ' mein 'تَحْتَ أَقْدَامِ' kya kirdar ada kar raha hai?",
+        options: ["Mubtada Sani", "Muta'alliq Khabar", "Harf-e-Nida", "Maf'ool Mutlaq"],
+        answer: 1,
+        explanation: 'Zarf (تَحْتَ) + Muzaf Ilaih (أَقْدَامِ) mil kar mahzoof Khabar (مَوْجُودَةٌ) ka Muta\'alliq bil-Khabar hai!'
+      },
+      {
+        id: 'm4_c20',
+        tag: 'Capstone · L29 إِنَّ with Dual Nouns',
+        prompt: "'إِنَّ' dakhil hone ke baad 'اَلْوَلَدَانِ صَادِقَانِ' ka sahi roop kya hoga?",
+        options: [
+          'إِنَّ الْوَلَدَيْنِ صَادِقَانِ',
+          'إِنَّ الْوَلَدَانِ صَادِقَيْنِ',
+          'إِنَّ الْوَلَدَيْنِ صَادِقَيْنِ',
+          'إِنَّ الْوَلَدَانِ صَادِقَانِ'
+        ],
+        answer: 0,
+        explanation: 'إِنَّ Ism ko Mansoob (الْوَلَدَيْنِ) aur Khabar ko Marfoo\' (صَادِقَانِ) rakhta hai!'
+      },
+      {
+        id: 'm4_c21',
+        tag: 'Capstone · L30 Contrast إِنَّ vs أَنَّ',
+        prompt: "'أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللّٰهِ' mein 'أَنَّ' (Zabar ke saath) kyun aaya hai?",
+        options: ["Yeh Nida ki alamat hai", "Yeh jumle ke beech aaya", "Yeh Harf-e-Jarr bana hai", "Yeh Feil Majzoom bana hai"],
+        answer: 1,
+        explanation: 'Jumle ke shuru mein إِنَّ aur beech mein أَنَّ aata hai; dono ka amal ek hi hai!'
+      },
+      {
+        id: 'm4_c22',
+        tag: 'Capstone · L31 مَا حِجَازِيَّة + بِـ Zaidah',
+        prompt: "'مَا رَبُّكَ بِظَلَّامٍ لِلْعَبِيدِ' mein 'بِـ' (Extra Baa) ne kya asar dala?",
+        options: [
+          'Jumla sawaliya banaya',
+          'Khabar ko Marfoo\' kiya',
+          'Nafi ko mazboot banaya',
+          'Mubtada ko Mansoob kiya'
+        ],
+        answer: 2,
+        explanation: 'Extra بِـ nafi mein intehai zor paida karta hai — aur ظَلَّامٍ lafzan Majroor, mahallan Mansoob hai!'
+      },
+      {
+        id: 'm4_c23',
+        tag: 'Capstone · L32 Contrast 3 Forms of Nida',
+        prompt: "In teeno Nida misalon mein 'يَا' ke baad durust I'raab wala set chunein:",
+        options: [
+          'يَا زَيْدٌ · يَا عَبْدُ اللّٰهِ · يَا أَيُّهَا النَّاسُ',
+          'يَا زَيْدَ · يَا عَبْدِ اللّٰهِ · يَا النَّاسُ',
+          'يَا زَيْدِ · يَا عَبْدَ اللّٰهِ · يَا أَيُّهَا النَّاسِ',
+          'يَا زَيْدُ · يَا عَبْدَ اللّٰهِ · يَا أَيُّهَا النَّاسُ'
+        ],
+        answer: 3,
+        explanation: 'Mufrad Ma\'rifa -> single Pesh (يَا زَيْدُ); Muzaf -> Mansoob (يَا عَبْدَ اللّٰهِ); اَلْـ wala -> يَا أَيُّهَا النَّاسُ!'
+      },
+      {
+        id: 'm4_c24',
+        tag: 'Capstone · L32 لَا نَفِيِ جِنْس Condition',
+        prompt: "Course Law #1 (لَا نَفِيِ جِنْس) kis shart ke baghair kaam NAHI karta?",
+        options: ["Ism Ma'rifa + Tanween", "Ism Nakira + Zabar", "Ism Jama + Pesh", "Khabar Majroor + Zer"],
+        answer: 1,
+        explanation: 'لَا نَفِيِ جِنْس sirf Nakira Ism par amal karta hai — aur usay single Zabar (bina Tanween) deta hai: لَا إِلٰهَ!'
+      },
+      {
+        id: 'm4_c25',
+        tag: 'Capstone · L33 Comprehensive Question Types',
+        prompt: "In dono sawalon ko sahi ma'ani se milayein: 'أَنّٰى لَكَ هٰذَا؟' aur 'لِمَ تَقُولُونَ مَا لَا تَفْعَلُونَ؟'",
+        options: ["Kab · Kitna", "Kahan · Kaise", "Kahan se · Kyun", "Kaun · Kya"],
+        answer: 2,
+        explanation: 'أَنّٰى = kahan se / kaise; لِمَ (لِـ + مَا) = kyun (why)!'
       }
     ]
   }
