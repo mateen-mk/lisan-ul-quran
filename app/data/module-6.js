@@ -57,7 +57,7 @@ window.MODULE_CONTENT[6] = {
           arabic: 'حَفِظَ   ·   قَدِمَ   ·   مَرِضَ',
           options: ["Zabar kabhi nahi aa sakti","Zer kabhi nahi aa sakti","Pesh kabhi nahi aa sakti","Sukun kabhi nahi aa sakta"],
           answer: 2,
-          explanation: 'Golden Rule: فَعِلَ ka Muzari\' kabhi يَفْعُلُ (pesh) nahi banta; 99% يَفْعَلُ aur kuch mein يَفْعِلُ hota hai!'
+          explanation: "Golden Rule: فَعِلَ ka Muzari' kabhi يَفْعُلُ (pesh) nahi banta; zyada-tar يَفْعَلُ aur baaz mein يَفْعِلُ (jaise حَسِبَ يَحْسِبُ) hota hai!"
         },
         {
           id: 'l43_q4',
@@ -1023,7 +1023,7 @@ window.MODULE_CONTENT[6] = {
         },
         {
           id: 'l50_q10',
-          tag: 'Lesson 50 · 28-Verb Purpose Chain (كَيْ vs لِكَيْ vs لِـ)',
+          tag: 'Lesson 50 · Purpose Particles (كَيْ vs لِكَيْ vs لِـ)',
           prompt: "Arabi qawaid ke mutabiq 'كَيْ'، 'لِكَيْ' aur 'لَامِ كَيْ (لِـ)' ke istimaal aur ma'ani mein kya farq hai?",
           options: ["كَيْ Future · لِـ Past","Ek ma'ani · لِـ zyada aam","كَيْ Ism ko Majroor kare","لِكَيْ Muzari' Majzoom kare"],
           answer: 1,
@@ -1535,12 +1535,12 @@ window.MODULE_CONTENT[6] = {
         },
         {
           id: 'l54_q7',
-          tag: 'Lesson 54 · Surah Hujurat: Why لَا تَرْفَعُوا Has Alif',
-          prompt: "Surah Al-Hujurat 'لَا تَرْفَعُوا أَصْوَاتَكُمْ' mein 'تَرْفَعُوا' ke aakhir mein Alif kyun likha jata hai jo parha nahi jata?",
+          tag: "Lesson 54 · Feil Nahy in Surah Hujurat (لَا تَرْفَعُوا)",
+          prompt: "Surah Al-Hujurat 'لَا تَرْفَعُوا أَصْوَاتَكُمْ' mein 'تَرْفَعُوا' ke aakhir mein kya tabdeeli aayi hai?",
           arabic: 'لَا تَرْفَعُوا أَصْوَاتَكُمْ فَوْقَ صَوْتِ النَّبِيِّ',
-          options: ["Tasniya ki Alif hai","Alif-e-Wiqayah (Noon gira)","Harf-e-Nida ki Alif","Tasniya Mazi ki alamat"],
-          answer: 1,
-          explanation: "تَرْفَعُونَ se Noon girne ke baad و ke saath Alif-e-Wiqayah (أَلِفُ الْوِقَايَة) likhi jati hai (تَرْفَعُوا)!"
+          options: ["Noon gir gaya (Akhaf/Majzoom)", "Tasniya ka Alif jura hai", "Ma'ani Mazi mein badal gaye", "Pesh lag kar Marfoo' hua"],
+          answer: 0,
+          explanation: "لَا نَاهِيَة ki wajah se تَرْفَعُونَ Akhaf/Majzoom ho kar Noon gira deta hai aur لَا تَرْفَعُوا ban jata hai."
         },
         {
           id: 'l54_q8',
@@ -1671,7 +1671,7 @@ window.MODULE_CONTENT[6] = {
           prompt: "Qadeem Arabi grammer mein نَائِبُ الْفَاعِل ko doosre kis naam se pukara jata tha?",
           options: ["مَفْعُول مُطْلَق لِلنَّوْع","مَا لَمْ يُسَمَّ فَاعِلُهُ","مَفْعُول لَهُ / لِأَجْلِهِ","تَمْيِيزِ ذَات / نِسْبَة"],
           answer: 1,
-          explanation: "Nabi aur Sahaba/qadeem nahwi isay مَفْعُول مَا لَمْ يُسَمَّ فَاعِلُهُ kehte the — yaani aisa Maf'ool jis ka Fa'il zikr nahi hua!"
+          explanation: "Grammar ki istilah mein isay مَفْعُول مَا لَمْ يُسَمَّ فَاعِلُهُ bhi kaha jata hai — yaani woh Maf'ool jis ka Fa'il zikr nahi hua!"
         },
         {
           id: 'l55_q8',
@@ -1897,14 +1897,6 @@ window.MODULE_CONTENT[6] = {
           explanation: "Jumla Feiliyah mein bahar wala explicit Fa'il (الْمُسْلِمَانِ) maujood ho to Feil Wahid (صَامَ) rehta hai — صَامَا الْمُسْلِمَانِ kehna double-Fa'il ki ghalti hai!"
         },
         {
-          id: 'l57_q4',
-          tag: 'Lesson 57 · Mixed Group Taghleeb',
-          prompt: "Mashq 'خَرَجَ فَاطِمَةُ وَزَيْنَبُ وَحَامِدٌ' ko Jumla Ismiyah mein badlein to aakhir mein kaunsa Feil aayega?",
-          options: ["فَاطِمَةُ وَزَيْنَبُ وَحَامِدٌ خَرَجْنَ","فَاطِمَةُ وَزَيْنَبُ وَحَامِدٌ خَرَجُوا","فَاطِمَةُ وَزَيْنَبُ وَحَامِدٌ خَرَجَ","فَاطِمَةُ وَزَيْنَبُ وَحَامِدٌ خَرَجَتَا"],
-          answer: 1,
-          explanation: "100 aurton mein ek bhi mard shamil ho jaye to Arabi Taghleeb ke tehat Jam' Muzakkar (خَرَجُوا) istemal hota hai; jabki pehle Jumla Feiliyah mein pehla lafz فَاطِمَةُ tha ya Taghleeb se خَرَجَ!"
-        },
-        {
           id: 'l57_q5',
           tag: 'Lesson 57 · Pronouns Only (No Explicit Noun Fa\'il)',
           prompt: "Jumla Feiliyah 'نَعْبُدُ اللّٰهَ' (jis mein Fa'il chhupa نَحْنُ hai) ko Jumla Ismiyah mein tabdeel karein:",
@@ -1949,7 +1941,7 @@ window.MODULE_CONTENT[6] = {
         {
           id: 'l57_q9',
           tag: 'Lesson 57 · Spot the "Double Fa\'il" Error',
-          prompt: "In chaaron mein se KAUNSA jumla Arabi mein mashhoor 'double Fa'il' ki ghalti ('اَكَـلُـونِي الْبَرَاغِيثُ') rakhta hai?",
+          prompt: "In chaaron mein se KAUNSA jumla 'double Fa'il' ki ghalti rakhta hai?",
           options: [
             'اَلْأَوْلَادُ لَعِبُوا فِي الْحَدِيقَةِ',
             'لَعِبَ الْأَوْلَادُ فِي الْحَدِيقَةِ',
@@ -2004,7 +1996,7 @@ window.MODULE_CONTENT[6] = {
               "كَانَ ki Gardaan: كَانَ، كَانَا، كَانُوا · كَانَتْ، كَانَتَا، كُنَّ · كُنْتَ، كُنْتُمَا، كُنْتُمْ · كُنْتِ، كُنْتُمَا، كُنْتُنَّ · كُنْتُ، كُنَّا (beech ka Alif 6th seeghay كُنَّ se gir jata hai!).",
               "Is mein chhupi Zameer hi كَانَ ka Ism hoti hai: كَانُوا قَائِمِينَ ('Woh sab khare the'), كُنْتُ قَائِمًا ('Main khara tha'), كُنَّ قَائِمَاتٍ ('Woh aurtein khari thin').",
               "كَانَ + Feil Mazi = Mazi Ba'eed (Past Perfect): كَانَ كَتَبَ ('Us ne likha tha').",
-              "كَانَ + Feil Muzari' = Mazi Istimrari (Past Continuous / Habitual): كَانَ يَكْتُبُ ('Woh likhta tha / likha karta tha'), jaise Quran: عَمَّا كَانُوا يَعْمَلُونَ · كَانُوا أَنْفُسَهُمْ يَظْلِمُونَ · كَانَا يَأْكُلَانِ الطَّعَامَ; aur يَكُونُ + Mazi = Mazi Shakkia ('Us ne likha hoga')."
+              "كَانَ + Feil Muzari' = Mazi Istimrari (Past Continuous / Habitual): كَانَ يَكْتُبُ ('Woh likhta tha / likha karta tha'), jaise Quran: عَمَّا كَانُوا يَعْمَلُونَ · كَانُوا أَنْفُسَهُمْ يَظْلِمُونَ · كَانَا يَأْكُلَانِ الطَّعَامَ."
             ]
           }
         ]
@@ -2037,11 +2029,12 @@ window.MODULE_CONTENT[6] = {
         },
         {
           id: 'l58_q4',
-          tag: 'Lesson 58 · Compound Tense: كَانَ + Mazi vs يَكُونُ + Mazi',
-          prompt: "'كَانَ كَتَبَ' aur 'يَكُونُ كَتَبَ' ke zamane mein kya farq hai?",
-          options: ["Mazi Ba'eed · Mazi Shakkia","Dono ek hi zamane hain","يَكُونُ كَتَبَ Past Continuous","كَانَ كَتَبَ Future tense"],
+          tag: 'Lesson 58 · Effect of كَانَ on Jumla Ismiyah',
+          prompt: "Jumle 'زَيْدٌ صَالِحٌ' ke shuru mein 'كَانَ' lagane se kaunsi tabdeeli aati hai?",
+          arabic: 'زَيْدٌ صَالِحٌ  →  كَانَ زَيْدٌ صَالِحًا',
+          options: ["Khabar Mansoob + 'tha' ka ma'ani", "Ism Mansoob + Khabar Marfoo'", "Dono alfaaz Majroor ho jate hain", "I'raab aur ma'ani nahi badalte"],
           answer: 0,
-          explanation: "كَانَ + Mazi = Mazi Ba'eed (Past Perfect); يَكُونُ + Mazi = Mazi Shakkia (yaqeen/andaza ke woh kaam ho chuka hoga)!"
+          explanation: "كَانَ (feil naqis) Jumla Ismiyah par aakar 'tha' ka mafhoom deta hai aur Khabar ko Mansoob kar deta hai: كَانَ زَيْدٌ صَالِحًا!"
         },
         {
           id: 'l58_q5',
@@ -2088,12 +2081,11 @@ window.MODULE_CONTENT[6] = {
         },
         {
           id: 'l58_q9',
-          tag: 'Lesson 58 · Surah Al-Fath / Yaqeen Usage of كَانَ',
-          prompt: "Quran mein jab Allah ki sifat ke saath كَانَ aata hai (maslan 'وَكَانَ اللّٰهُ غَفُورًا رَّحِيمًا'), to yahan كَانَ ka kya ma'na murad hota hai?",
-          arabic: 'وَكَانَ اللّٰهُ غَفُورًا رَّحِيمًا',
-          options: ["Sirf guzre zamane mein","Dawaam / hamesha se hain","Future mein honge","Shakk aur gumaan ke liye"],
-          answer: 1,
-          explanation: "Allah ke liye كَانَ 'guzre waqt mein mahdood' nahi balki 'hamesha se tha aur hamesha hai' (Dawaam) ke ma'ani mein aata hai; غَفُورًا رَّحِيمًا Khabar-baad-Khabar Mansoob hain!"
+          tag: 'Lesson 58 · Two Reasons an Ism Is Majroor',
+          prompt: "I'raab ke lehaz se koi Ism sirf KIN do (2) suraton mein Majroor hota hai?",
+          options: ["Muzaf Ilaih ya Harf-e-Jarr ke baad", "Mubtada ya Khabar ki jagah par", "إِنَّ ka Ism ya كَانَ ki Khabar", "Fa'il ya Na'ib Fa'il hone par"],
+          answer: 0,
+          explanation: "Ism sirf 2 suraton mein Majroor hota hai: (1) Muzaf Ilaih (كِتَابُ زَيْدٍ) aur (2) Harf-e-Jarr ke baad (فِي كِتَابِ زَيْدٍ)."
         },
         {
           id: 'l58_q10',
@@ -2298,7 +2290,7 @@ window.MODULE_CONTENT[6] = {
         {
           id: 'l60_q1',
           tag: 'Lesson 60 · Identify تَمْيِيز in Surah Al-Mulk',
-          prompt: "Surah Al-Mulk 'لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا' aur 'مِثْقَالَ ذَرَّةٍ خَيْرًا' mein 'عَمَلًا' aur 'خَيْرًا' kyun Mansoob hain?",
+          prompt: "Surah Al-Mulk 'لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا' mein 'عَمَلًا' kyun Mansoob hai?",
           arabic: 'لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا',
           options: ["Maf'ool bihi hain","Tamyeez (ibhaam door kare)","Haal (waqti haalat)","Maf'ool mutlaq hain"],
           answer: 1,
@@ -2363,15 +2355,6 @@ window.MODULE_CONTENT[6] = {
           options: ["Haal · Tamyeez · Mutlaq","Tamyeez · Haal · Lahu","Lahu · Tamyeez · Haal","Teeno Haal hain"],
           answer: 1,
           explanation: "1) مَالًا = kis cheez mein zyada -> Tamyeez; 2) مَاشِيًا = kis haalat mein aaya (Sifat matching Zayd) -> Haal; 3) احْتِرَامًا = kis maqsad se khara hua (Masdar) -> Maf'ool lahu!"
-        },
-        {
-          id: 'l60_q9',
-          tag: 'Lesson 60 · Numbers 11-99 Take Tamyeez',
-          prompt: "Surah Yusuf 'إِنِّي رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا' mein 'كَوْكَبًا' kis wajah se Mansoob wahid aaya hai?",
-          arabic: 'إِنِّي رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا',
-          options: ["Sifat-e-Mausoof hai","Tamyeez (11-99 adad)","Maf'ool mutlaq hai","Haal-e-Mansoob hai"],
-          answer: 1,
-          explanation: "Ginti أَحَدَ عَشَرَ ('gyarah') ke baad 'kya cheez gyarah?' batane ko كَوْكَبًا تَمْيِيز (Wahid Mansoob Nakira) aata hai!"
         },
         {
           id: 'l60_q10',
@@ -2543,16 +2526,16 @@ window.MODULE_CONTENT[6] = {
       },
       {
         id: 'm6_c17',
-        tag: 'Capstone · L55–56 Spot Fake Majhool Trap',
-        prompt: "In chaaron Quranic Muzari' afaal mein se SIRF EK lafz asal mein Feil Muzari' Majhool (Passive) hai — usay pehchanein:",
+        tag: 'Capstone · L55–56 Spot the Active Verb Trap',
+        prompt: "In chaaron Quranic Muzari' afaal mein se teeno Majhool (Passive) hain — SIRF EK asal mein Ma'roof (Active) hai, usay pehchanein:",
         options: [
-          'يُنْفِقُونَ (وَمِمَّا رَزَقْنَاهُمْ يُنْفِقُونَ)',
-          'يُؤْمِنُونَ (الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ)',
+          'يُؤْخَذُ (وَلَا يُؤْخَذُ مِنْهَا عَدْلٌ)',
           'يُقْبَلُ (وَلَا يُقْبَلُ مِنْهَا شَفَاعَةٌ)',
-          'يُعَلِّمُ (وَيُعَلِّمُهُمُ الْكِتَابَ)'
+          'يُنْفِقُونَ (وَمِمَّا رَزَقْنَاهُمْ يُنْفِقُونَ)',
+          'يُنْصَرُونَ (وَلَا هُمْ يُنْصَرُونَ)'
         ],
         answer: 2,
-        explanation: "يُنْفِقُونَ (فِ Zer), يُؤْمِنُونَ (مِ Zer), aur يُعَلِّمُ (لِّ Zer) sab Season 2 ke Active afaal hain! Sirf يُقْبَلُ (يُـ Pesh + بَ Zabar) Muzari' Majhool hai!"
+        explanation: "يُؤْخَذُ (خَ Zabar), يُقْبَلُ (بَ Zabar), aur يُنْصَرُونَ (صَ Zabar) teeno Majhool hain! Sirf يُنْفِقُونَ mein فِ par ZER hai, is liye woh Ma'roof (Active) hai!"
       },
       {
         id: 'm6_c18',
@@ -2598,11 +2581,16 @@ window.MODULE_CONTENT[6] = {
       },
       {
         id: 'm6_c22',
-        tag: 'Capstone · L58 Compound Tense Nuance',
-        prompt: "'كُنْتُ أَقْرَأُ الْقُرْآنَ' aur 'كَانَ زَيْدٌ قَدْ قَرَأَ الْقُرْآنَ' — dono ke zamane ka sahi farq batayein:",
-        options: ["Mazi Istimrari · Mazi Ba'eed","Dono Mazi Ba'eed hain","Pehla Mustaqbil tense hai","Doosra Mazi Shakkia hai"],
+        tag: 'Capstone · L58 Mansubaat Quick Check',
+        prompt: "In chaar joron mein se KAUNSA jora dono taraf se MANSOOB hone walon (Mansubaat) ka sahi jora hai?",
+        options: [
+          "لَائِ نَفِيِ جِنْس ka Ism · كَانَ ki Khabar",
+          "Muzaf Ilaih · Harf-e-Jarr ke baad Ism",
+          "Mubtada · Na'ib Fa'il",
+          "إِنَّ ki Khabar · Fa'il"
+        ],
         answer: 0,
-        explanation: "كَانَ + Muzari' = Mazi Istimrari; كَانَ + (قَدْ) Mazi = Mazi Ba'eed!"
+        explanation: "لَا نَفِيِ جِنْس ka Ism (لَا رَيْبَ) aur كَانَ ki Khabar (كَانَ زَيْدٌ صَالِحًا) dono Mansubaat hain; Muzaf Ilaih/Jarr Majroor aur Mubtada/Fa'il/Na'ib Fa'il Marfoo' hote hain!"
       },
       {
         id: 'm6_c23',
