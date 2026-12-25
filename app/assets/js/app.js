@@ -3,7 +3,43 @@
 
   var STORAGE_KEY = 'lisan_ul_quran_progress_v2';
   var LEGACY_KEY = 'lisan_ul_quran_progress_v1';
+  var NOTES_READ_KEY = 'lisan_notes_read_v1';
   var REVIEW_INTERVALS = [1, 3, 7, 21];
+
+  function readNotesReadMap() {
+    try {
+      var raw = localStorage.getItem(NOTES_READ_KEY);
+      if (!raw) return {};
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.version === 1 && parsed.lessons) return parsed.lessons;
+    } catch (err) {
+      // ignore
+    }
+    return {};
+  }
+
+  function saveNotesReadMap(lessonsMap) {
+    try {
+      localStorage.setItem(NOTES_READ_KEY, JSON.stringify({ version: 1, lessons: lessonsMap }));
+    } catch (err) {
+      // ignore
+    }
+  }
+
+  function isSectionRead(lessonNum, secIdx) {
+    var map = readNotesReadMap();
+    return !!(map[String(lessonNum)] && map[String(lessonNum)][String(secIdx)]);
+  }
+
+  function markSectionRead(lessonNum, secIdx) {
+    var map = readNotesReadMap();
+    var lk = String(lessonNum);
+    if (!map[lk]) map[lk] = {};
+    if (map[lk][String(secIdx)]) return false;
+    map[lk][String(secIdx)] = true;
+    saveNotesReadMap(map);
+    return true;
+  }
 
   var data = window.COURSE_DATA;
   var moduleContent = window.MODULE_CONTENT || {};
@@ -36,7 +72,18 @@
   }
 
   function defaultProgress() {
-    return { lessons: {}, capstones: {}, theme: 'light' };
+    return { lessons: {}, capstones: {}, theme: null };
+  }
+
+  function resolveTheme() {
+    if (progress.theme === 'dark' || progress.theme === 'light') {
+      return progress.theme;
+    }
+    try {
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    } catch (err) {
+      return 'light';
+    }
   }
 
   function loadProgress() {
@@ -111,7 +158,12 @@
     search: ''
   };
 
+  var appShell = document.getElementById('appShell');
+  var notesPageEl = document.getElementById('notesPage');
+  var quizPageEl = document.getElementById('quizPage');
   var lastSyncedHash = '';
+  var pendingHighlightTag = '';
+  var notesCleanup = null;
 
   function buildBaseHash() {
     if (uiState.view === 'due') return '#due';
@@ -119,47 +171,106 @@
     return '#module-' + uiState.moduleId;
   }
 
-  function setHash(hash) {
+  function setHash(hash, replace) {
     lastSyncedHash = hash;
     if (window.location.hash !== hash) {
-      window.location.hash = hash;
+      if (replace && window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState(null, '', hash);
+      } else {
+        window.location.hash = hash;
+      }
     }
   }
 
   function parseHashAction(rawHash) {
     var h = String(rawHash || '').trim().toLowerCase();
     if (!h || h === '#') {
-      return { view: 'module', moduleId: findInitialModule(), modal: null };
+      return { view: 'module', moduleId: findInitialModule(), pageRoute: null };
     }
-    if (h === '#due') return { view: 'due', moduleId: uiState.moduleId, modal: null };
-    if (h === '#all') return { view: 'all', moduleId: uiState.moduleId, modal: null };
+    if (h === '#due') return { view: 'due', moduleId: uiState.moduleId, pageRoute: null };
+    if (h === '#all') return { view: 'all', moduleId: uiState.moduleId, pageRoute: null };
 
     var modMatch = h.match(/^#module-(\d+)$/);
     if (modMatch) {
       var modId = Number(modMatch[1]);
       if (data.modules.some(function (m) { return m.id === modId; })) {
-        return { view: 'module', moduleId: modId, modal: null };
+        return { view: 'module', moduleId: modId, pageRoute: null };
       }
     }
 
+    // Full-page routes: #/lesson/<n>/notes, #/lesson/<n>/quiz, #/module/<m>/exam
+    var newNotesMatch = h.match(/^#\/lesson\/(\d+)\/notes$/);
+    if (newNotesMatch) {
+      var nNum = Number(newNotesMatch[1]);
+      var nLesson = data.lessons.find(function (l) { return l.number === nNum; });
+      if (nLesson) {
+        return {
+          view: 'module',
+          moduleId: nLesson.moduleId,
+          pageRoute: { type: 'notes', num: nNum }
+        };
+      }
+    }
+
+    var newQuizMatch = h.match(/^#\/lesson\/(\d+)\/quiz$/);
+    if (newQuizMatch) {
+      var qNum = Number(newQuizMatch[1]);
+      var qLesson = data.lessons.find(function (l) { return l.number === qNum; });
+      if (qLesson) {
+        return {
+          view: 'module',
+          moduleId: qLesson.moduleId,
+          pageRoute: { type: 'quiz', num: qNum }
+        };
+      }
+    }
+
+    var newExamMatch = h.match(/^#\/module\/(\d+)\/exam$/);
+    if (newExamMatch) {
+      var eModId = Number(newExamMatch[1]);
+      if (getCapstone(eModId)) {
+        return {
+          view: 'module',
+          moduleId: eModId,
+          pageRoute: { type: 'capstone', modId: eModId }
+        };
+      }
+    }
+
+    // Legacy #lesson-<n>, #lesson-<n>-notes, #lesson-<n>-quiz redirect to new full-page routes
     var lesMatch = h.match(/^#lesson-(\d+)(?:-(notes|quiz))?$/);
     if (lesMatch) {
       var num = Number(lesMatch[1]);
       var lesson = data.lessons.find(function (l) { return l.number === num; });
       if (lesson) {
+        if (lesMatch[2] === 'quiz') {
+          return {
+            view: 'module',
+            moduleId: lesson.moduleId,
+            pageRoute: { type: 'quiz', num: num },
+            redirectHash: '#/lesson/' + num + '/quiz'
+          };
+        }
         return {
-          view: uiState.view === 'module' ? 'module' : uiState.view,
-          moduleId: uiState.view === 'module' ? lesson.moduleId : uiState.moduleId,
-          modal: { type: 'lesson', num: num, tab: lesMatch[2] || 'notes' }
+          view: 'module',
+          moduleId: lesson.moduleId,
+          pageRoute: { type: 'notes', num: num },
+          redirectHash: '#/lesson/' + num + '/notes'
         };
       }
     }
 
+    // Legacy #capstone-<m> redirects to #/module/<m>/exam
     var capMatch = h.match(/^#capstone-(\d+)$/);
     if (capMatch) {
       var capModId = Number(capMatch[1]);
       if (getCapstone(capModId)) {
-        return { view: 'module', moduleId: capModId, modal: { type: 'capstone', modId: capModId } };
+        return {
+          view: 'module',
+          moduleId: capModId,
+          pageRoute: { type: 'capstone', modId: capModId },
+          redirectHash: '#/module/' + capModId + '/exam'
+        };
       }
     }
 
@@ -195,13 +306,25 @@
     renderAll();
   }
 
+  function syncThemeButton(btn) {
+    if (!btn) return;
+    var dark = resolveTheme() === 'dark';
+    btn.innerHTML = dark ? SVG.sun : SVG.moon;
+    btn.title = dark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+    btn.setAttribute('aria-label', dark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+  }
+
   function applyTheme() {
-    var dark = progress.theme === 'dark';
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    var themeBtn = document.getElementById('themeBtn');
-    themeBtn.innerHTML = dark ? SVG.sun : SVG.moon;
-    themeBtn.title = dark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
-    themeBtn.setAttribute('aria-label', dark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+    var theme = resolveTheme();
+    document.documentElement.setAttribute('data-theme', theme);
+    syncThemeButton(document.getElementById('themeBtn'));
+    document.querySelectorAll('[data-action="theme"]').forEach(syncThemeButton);
+  }
+
+  function toggleTheme() {
+    progress.theme = resolveTheme() === 'dark' ? 'light' : 'dark';
+    saveProgress();
+    applyTheme();
   }
 
   function makeRingSvg(done, total) {
@@ -349,10 +472,10 @@
       '</div>';
 
     document.getElementById('heroNotes').addEventListener('click', function () {
-      openLessonModal(next.number, 'notes');
+      openLessonNotesPage(next.number);
     });
     var hq = document.getElementById('heroQuiz');
-    if (hq) hq.addEventListener('click', function () { openLessonModal(next.number, 'quiz'); });
+    if (hq) hq.addEventListener('click', function () { openLessonQuizPage(next.number); });
     document.getElementById('heroDone').addEventListener('click', function () { toggleLessonDone(next.number); });
   }
 
@@ -447,202 +570,709 @@
       row.querySelector('.lesson-check').addEventListener('change', function () { toggleLessonDone(num); });
       var rev = row.querySelector('[data-action="review"]');
       if (rev) rev.addEventListener('click', function () { markReviewed(num); });
-      row.querySelector('[data-action="notes"]').addEventListener('click', function () { openLessonModal(num, 'notes'); });
+      row.querySelector('[data-action="notes"]').addEventListener('click', function () { openLessonNotesPage(num); });
       var qBtn = row.querySelector('[data-action="quiz"]');
-      if (qBtn) qBtn.addEventListener('click', function () { openLessonModal(num, 'quiz'); });
+      if (qBtn) qBtn.addEventListener('click', function () { openLessonQuizPage(num); });
     });
 
     var capRowBtn = document.getElementById('capRowBtn');
     if (capRowBtn && currentModule) {
       capRowBtn.addEventListener('click', function () {
-        openCapstoneModal(currentModule.id);
+        openCapstoneExamPage(currentModule.id);
       });
     }
   }
 
-  /* Modals */
+  /* Modals (How to Study + Backup & Share only) */
   var backdrop = document.getElementById('modalBackdrop');
   var modalTitle = document.getElementById('modalTitle');
-  var modalTabs = document.getElementById('modalTabs');
   var modalBody = document.getElementById('modalBody');
   var modalFooter = document.getElementById('modalFooter');
 
-  function closeModal(skipHash) {
+  function closeModal() {
     backdrop.classList.add('hidden');
-    if (skipHash !== true && /^#(lesson-|capstone-)/i.test(window.location.hash || '')) {
-      setHash(buildBaseHash());
-    }
   }
 
-  function renderNotesTab(lesson) {
+  function hideNotesPage() {
+    if (typeof notesCleanup === 'function') {
+      notesCleanup();
+      notesCleanup = null;
+    }
+    notesPageEl.classList.add('hidden');
+    notesPageEl.innerHTML = '';
+  }
+
+  function hideQuizPage() {
+    window.QuizEngine.unmountQuiz();
+    quizPageEl.classList.add('hidden');
+    quizPageEl.innerHTML = '';
+  }
+
+  function showDashboardShell() {
+    hideNotesPage();
+    hideQuizPage();
+    appShell.classList.remove('hidden');
+  }
+
+  function renderInlineArabicPair(lhs, rhs) {
+    var isUr = /[\u0679\u067E\u0686\u0688\u0691\u0698\u06A9\u06AF\u06BA\u06BE\u06C1\u06CC\u06D2\u06D3]/.test(lhs);
+    var lhsCls = isUr ? 'ur' : 'ar';
+    var lhsLang = isUr ? 'ur' : 'ar';
+    return (
+      '<span class="pair-chip">' +
+        '<bdi class="' + lhsCls + '" lang="' + lhsLang + '" dir="rtl">' + esc(lhs.trim()) + '</bdi>' +
+        '<span class="pair-arr" aria-hidden="true">&#8594;</span>' +
+        '<bdi class="ar" lang="ar" dir="rtl">' + esc(rhs.trim()) + '</bdi>' +
+      '</span>'
+    );
+  }
+
+  function renderNotePointHtml(rawPt) {
+    var pt = String(rawPt || '');
+    var labelHtml = '';
+    var body = pt;
+
+    // 1. Bold short lead-in label before colon (<= 42 chars)
+    var colonIdx = pt.indexOf(': ');
+    if (colonIdx > 0 && colonIdx <= 42 && !/https?/.test(pt.slice(0, colonIdx))) {
+      var lbl = pt.slice(0, colonIdx).trim();
+      if (!/[\u0600-\u06FF]{3,}/.test(lbl) || lbl.length <= 30) {
+        labelHtml = '<strong class="pt-lead">' + window.QuizEngine.formatMixedText(lbl) + ':</strong> ';
+        body = pt.slice(colonIdx + 2);
+      }
+    }
+
+    // 2. Detect Arabic/Urdu arrow pair chain inside parentheses: (بے -> بَا, تے -> تَا, ...)
+    var pairBlockMatch = body.match(/^(.*?)\(([^()]*[\u0600-\u06FF][^()]*->[^()]*[\u0600-\u06FF][^()]*)\)(.*)$/);
+    if (pairBlockMatch) {
+      var preText = pairBlockMatch[1].trim();
+      var inside = pairBlockMatch[2];
+      var postText = pairBlockMatch[3].trim();
+      var rawPairs = inside.split(/,\s*/);
+      var allPairs = rawPairs.length >= 2 && rawPairs.every(function (p) { return /->/.test(p); });
+      if (allPairs) {
+        var chips = rawPairs.map(function (p) {
+          var parts = p.split(/\s*->\s*/);
+          return renderInlineArabicPair(parts[0], parts[1]);
+        }).join('');
+        // Also extract trailing standalone pairs like "Yunhi طوے -> طَا aur ظوے -> ظَا!"
+        var extraPairs = [];
+        var postClean = postText.replace(/([\u0600-\u06FF\u064B-\u065F\u0670]+)\s*->\s*([\u0600-\u06FF\u064B-\u065F\u0670]+)/g, function (_, a, b) {
+          extraPairs.push(renderInlineArabicPair(a, b));
+          return '';
+        }).replace(/^\.\s*/, '').replace(/\b(Yunhi|aur)\b/gi, '').replace(/[!.]+/g, '').trim();
+        var extraChips = extraPairs.join('');
+        var postNote = postClean ? '<div class="pair-caption">' + window.QuizEngine.formatMixedText(postClean) + '</div>' : '';
+        return (
+          '<li>' +
+            labelHtml + window.QuizEngine.formatMixedText(preText) +
+            '<div class="pair-chip-grid">' + chips + extraChips + '</div>' +
+            postNote +
+          '</li>'
+        );
+      }
+    }
+
+    // 3. Detect letter lists like "...: Alif, Jīm (ج), Dāl (د), ..." (>= 4 comma items with single Arabic letters)
+    var listPrefixHtml = labelHtml;
+    var listBody = body;
+    if (!labelHtml && body.indexOf(': ') > 0) {
+      var lColon = body.indexOf(': ');
+      listPrefixHtml = '<strong class="pt-lead">' + window.QuizEngine.formatMixedText(body.slice(0, lColon).trim()) + ':</strong> ';
+      listBody = body.slice(lColon + 2);
+    }
+    if (/,\s*[^,]+\([\u0600-\u06FF]\s*\)/.test(listBody)) {
+      var letterItems = listBody.replace(/\.$/, '').split(/,\s*/);
+      var arCount = letterItems.filter(function (it) { return /\([\u0600-\u06FF]{1,2}\)/.test(it); }).length;
+      if (letterItems.length >= 4 && arCount >= 3) {
+        var lChips = letterItems.map(function (it) {
+          var m = it.match(/^(.+?)\s*\(([\u0600-\u06FF]+)\)\s*$/);
+          if (m) {
+            return '<span class="letter-chip"><bdi class="ar" lang="ar" dir="rtl">' + esc(m[2]) + '</bdi><small>' + esc(m[1].trim()) + '</small></span>';
+          }
+          if (/^alif$/i.test(it.trim())) {
+            return '<span class="letter-chip"><bdi class="ar" lang="ar" dir="rtl">ا</bdi><small>' + esc(it.trim()) + '</small></span>';
+          }
+          return '<span class="letter-chip"><small>' + esc(it.trim()) + '</small></span>';
+        }).join('');
+        return '<li>' + listPrefixHtml + '<div class="letter-chip-grid">' + lChips + '</div></li>';
+      }
+    }
+
+    return '<li>' + labelHtml + window.QuizEngine.formatMixedText(body) + '</li>';
+  }
+
+  function estimateReadMinutes(lesson, content) {
+    var words = String(lesson.summaryRomanUrdu || '').split(/\s+/).length;
+    if (content && content.notes && Array.isArray(content.notes.sections)) {
+      content.notes.sections.forEach(function (sec) {
+        words += String(sec.title || '').split(/\s+/).length;
+        (sec.points || []).forEach(function (p) { words += String(p).split(/\s+/).length; });
+        if (sec.rule) words += String(sec.rule).split(/\s+/).length;
+        if (sec.trap) words += String(sec.trap).split(/\s+/).length;
+      });
+    }
+    return Math.max(1, Math.round(words / 160));
+  }
+
+  function openLessonNotesPage(num, skipHash, highlightTag) {
+    var lesson = data.lessons.find(function (l) { return l.number === num; });
+    if (!lesson) return;
+    var tagToHighlight = highlightTag || pendingHighlightTag || '';
+    pendingHighlightTag = '';
+
     var content = getLessonContent(lesson);
     var rec = getRec(lesson.number);
-    var html = '<div class="quiz-prompt-card" style="margin-bottom:16px"><strong>Topic Summary:</strong> ' + esc(lesson.summaryRomanUrdu);
-    if (lesson.titleNote) {
-      html += '<div style="margin-top:4px;font-size:12px;color:var(--gold)">' + esc(lesson.titleNote) + '</div>';
-    }
-    html += '</div>';
+    var hasQuiz = !!(content && content.quiz && content.quiz.length);
+    var sections = (content && content.notes && content.notes.sections) ? content.notes.sections : [];
+    var prevLesson = data.lessons.find(function (l) { return l.number === num - 1; }) || null;
+    var nextLesson = data.lessons.find(function (l) { return l.number === num + 1; }) || null;
+    var readMins = estimateReadMinutes(lesson, content);
+    var hasPractice = !!(content && content.interactiveType === 'alphabet');
 
-    if (content && content.notes) {
-      (content.notes.sections || []).forEach(function (sec) {
-        html += '<div class="note-section"><h4>' + esc(sec.title) + '</h4>';
-        if (sec.points && sec.points.length) {
-          html += '<ul class="note-list">';
-          sec.points.forEach(function (pt) { html += '<li>' + window.QuizEngine.formatMixedText(pt) + '</li>'; });
-          html += '</ul>';
+    uiState.view = 'module';
+    uiState.moduleId = lesson.moduleId;
+    backdrop.classList.add('hidden');
+    hideQuizPage();
+    hideNotesPage();
+    appShell.classList.add('hidden');
+    if (!skipHash) setHash('#/lesson/' + num + '/notes');
+
+    // Mark section 0 (open by default) as read automatically
+    if (sections.length) markSectionRead(lesson.number, 0);
+
+    var openMap = {};
+    sections.forEach(function (_, i) { openMap[i] = i === 0; });
+
+    var arrowLeft = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>';
+    var arrowRight = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
+    var chevDown = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+    var checkSm = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+    function countRead() {
+      var c = 0;
+      sections.forEach(function (_, i) { if (isSectionRead(lesson.number, i)) c += 1; });
+      return c;
+    }
+
+    var readCount = countRead();
+    var readPct = sections.length ? Math.round((readCount / sections.length) * 100) : 0;
+
+    // Optional Lesson 1 pilot: keyTakeaways
+    var takeawaysHtml = '';
+    if (content && content.notes && Array.isArray(content.notes.keyTakeaways) && content.notes.keyTakeaways.length) {
+      takeawaysHtml =
+        '<div class="notes-takeaways">' +
+          '<div class="notes-takeaways-title">Key takeaways</div>' +
+          '<ul>' +
+            content.notes.keyTakeaways.map(function (t) {
+              var txt = typeof t === 'string' ? t : t.text;
+              var ts = typeof t === 'object' && t.ts ? ' <span class="notes-ts">' + esc(t.ts) + '</span>' : '';
+              return '<li>' + window.QuizEngine.formatMixedText(txt) + ts + '</li>';
+            }).join('') +
+          '</ul>' +
+        '</div>';
+    }
+
+    // TOC items (desktop sticky sidebar + mobile chip bar)
+    var tocEntries = sections.map(function (s, i) {
+      var shortTitle = String(s.title || '').replace(/^\d+\.\s*/, '');
+      return { id: 'note-sec-' + i, label: (i + 1) + '. ' + shortTitle, chipLabel: (i + 1) + '. ' + (shortTitle.length > 22 ? shortTitle.slice(0, 20) + '…' : shortTitle) };
+    });
+    if (hasPractice) tocEntries.push({ id: 'notesPracticeSlot', label: 'Practice grid', chipLabel: 'Practice' });
+    tocEntries.push({ id: 'notesScratchCard', label: 'My notes', chipLabel: 'My notes' });
+
+    var tocHtml = tocEntries.map(function (e, i) {
+      return '<button type="button" class="toc-link' + (i === 0 ? ' active' : '') + '" data-toc-target="' + e.id + '">' + esc(e.label) + '</button>';
+    }).join('');
+
+    var mobChipsHtml = tocEntries.map(function (e, i) {
+      return '<button type="button" class="toc-chip' + (i === 0 ? ' active' : '') + '" data-toc-target="' + e.id + '">' + esc(e.chipLabel) + '</button>';
+    }).join('');
+
+    // Build collapsible section cards
+    var sectionsHtml = '';
+    if (sections.length) {
+      sectionsHtml = sections.map(function (sec, sIdx) {
+        var isOpen = !!openMap[sIdx];
+        var isRead = isSectionRead(lesson.number, sIdx);
+        var hasPilot = !!(sec.rule || (sec.examples && sec.examples.length) || sec.trap);
+        var cleanTitle = String(sec.title || '').replace(/^\d+\.\s*/, '');
+
+        var inner = '';
+        if (hasPilot) {
+          if (sec.rule) {
+            inner += '<div class="pilot-rule"><strong>Rule:</strong> ' + window.QuizEngine.formatMixedText(sec.rule) +
+              (sec.ruleTs ? ' <span class="notes-ts">' + esc(sec.ruleTs) + '</span>' : '') + '</div>';
+          }
+          if (sec.examples && sec.examples.length) {
+            inner += '<div class="table-scroll"><table class="cheat-table pilot-ex-table"><thead><tr><th>Arabic</th><th>Reading</th><th>Meaning</th></tr></thead><tbody>' +
+              sec.examples.map(function (ex) {
+                return '<tr><td class="ar" lang="ar" dir="rtl">' + esc(ex.ar) + '</td><td>' + esc(ex.tr) + '</td><td>' + esc(ex.meaning) + (ex.ts ? ' <span class="notes-ts">' + esc(ex.ts) + '</span>' : '') + '</td></tr>';
+              }).join('') +
+              '</tbody></table></div>';
+          }
+          if (sec.trap) {
+            inner += '<div class="pilot-trap"><strong>Common mistake:</strong> ' + window.QuizEngine.formatMixedText(sec.trap) +
+              (sec.trapTs ? ' <span class="notes-ts">' + esc(sec.trapTs) + '</span>' : '') + '</div>';
+          }
+          // Existing bullets inside collapsible "Full notes"
+          var fullInner = '';
+          if (sec.points && sec.points.length) {
+            fullInner += '<ul class="note-list notes-list">' + sec.points.map(renderNotePointHtml).join('') + '</ul>';
+          }
+          if (sec.table && sec.table.rows && sec.table.rows.length) {
+            fullInner += '<div class="table-scroll"><table class="cheat-table sticky-col"><thead><tr>' +
+              sec.table.headers.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') +
+              '</tr></thead><tbody>' +
+              sec.table.rows.map(function (r) {
+                return '<tr>' + r.map(function (cell, idx) {
+                  var isAr = sec.table.arabicCols && sec.table.arabicCols.indexOf(idx) !== -1;
+                  return isAr ? '<td class="ar" lang="ar" dir="rtl">' + esc(cell) + '</td>' : '<td>' + window.QuizEngine.formatMixedText(cell) + '</td>';
+                }).join('') + '</tr>';
+              }).join('') +
+              '</tbody></table></div>';
+          }
+          inner += '<details class="pilot-full-notes"><summary>Full notes</summary><div class="pilot-full-body">' + fullInner + '</div></details>';
+        } else {
+          if (sec.points && sec.points.length) {
+            inner += '<ul class="note-list notes-list">' + sec.points.map(renderNotePointHtml).join('') + '</ul>';
+          }
+          if (sec.table && sec.table.rows && sec.table.rows.length) {
+            inner += '<div class="table-scroll"><table class="cheat-table sticky-col"><thead><tr>' +
+              sec.table.headers.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') +
+              '</tr></thead><tbody>' +
+              sec.table.rows.map(function (r) {
+                return '<tr>' + r.map(function (cell, idx) {
+                  var isAr = sec.table.arabicCols && sec.table.arabicCols.indexOf(idx) !== -1;
+                  return isAr ? '<td class="ar" lang="ar" dir="rtl">' + esc(cell) + '</td>' : '<td>' + window.QuizEngine.formatMixedText(cell) + '</td>';
+                }).join('') + '</tr>';
+              }).join('') +
+              '</tbody></table></div>';
+          }
         }
-        if (sec.table && sec.table.rows && sec.table.rows.length) {
-          html += '<table class="cheat-table"><thead><tr>';
-          sec.table.headers.forEach(function (h) { html += '<th>' + esc(h) + '</th>'; });
-          html += '</tr></thead><tbody>';
-          sec.table.rows.forEach(function (r) {
-            html += '<tr>';
-            r.forEach(function (cell, idx) {
-              var isAr = sec.table.arabicCols && sec.table.arabicCols.indexOf(idx) !== -1;
-              html += isAr
-                ? '<td class="ar" lang="ar" dir="rtl">' + esc(cell) + '</td>'
-                : '<td>' + window.QuizEngine.formatMixedText(cell) + '</td>';
-            });
-            html += '</tr>';
-          });
-          html += '</tbody></table>';
-        }
-        html += '</div>';
-      });
+
+        return (
+          '<section id="note-sec-' + sIdx + '" class="note-acc note-section' + (isOpen ? ' open' : '') + '" data-sec-idx="' + sIdx + '" data-sec-title="' + esc(sec.title) + '">' +
+            '<button type="button" class="note-acc-head" data-sec-toggle="' + sIdx + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+              '<span class="note-acc-num">' + String(sIdx + 1).padStart(2, '0') + '</span>' +
+              '<span class="note-acc-title">' + esc(cleanTitle) + '</span>' +
+              '<span class="note-acc-read' + (isRead ? ' done' : '') + '" data-read-badge="' + sIdx + '" aria-label="' + (isRead ? 'Read' : 'Unread') + '">' + (isRead ? checkSm + '<span>Read</span>' : '') + '</span>' +
+              '<span class="note-acc-chev" aria-hidden="true">' + chevDown + '</span>' +
+            '</button>' +
+            '<div class="note-acc-body">' + inner + '</div>' +
+          '</section>'
+        );
+      }).join('');
     } else {
-      html += '<div class="empty-state" style="margin-bottom:16px">Roman Urdu cheat sheet for Lesson ' + lesson.number + ' will be added from its transcript.</div>';
+      sectionsHtml = '<div class="empty-state">Study notes for Lesson ' + lesson.number + ' are not available yet.</div>';
     }
 
-    html += '<div class="note-section"><h4>My Personal Notes</h4>';
-    html += '<textarea id="personalScratchpad" class="scratchpad" placeholder="Write personal reminders or questions here...">' + esc(rec.notes || '') + '</textarea>';
-    html += '<div style="margin-top:8px;display:flex;justify-content:flex-end">';
-    html += '<button id="savePersonalBtn" class="btn btn-primary btn-sm" type="button">Save Notes</button>';
-    html += '</div></div>';
+    var html =
+      '<header class="quiz-topbar">' +
+        '<div class="quiz-topbar-inner">' +
+          '<div class="quiz-topbar-left">' +
+            '<button class="btn btn-secondary btn-sm" type="button" data-notes="back">' + arrowLeft + '<span>Back</span></button>' +
+            '<div class="quiz-topbar-title">Lesson ' + lesson.number + ': ' + esc(lesson.topic) + '</div>' +
+          '</div>' +
+          '<div class="quiz-topbar-right">' +
+            '<button class="icon-btn" type="button" data-action="theme" title="Toggle Dark Mode" aria-label="Toggle Dark Mode"></button>' +
+          '</div>' +
+        '</div>' +
+      '</header>' +
 
-    modalBody.innerHTML = html;
-    document.getElementById('savePersonalBtn').addEventListener('click', function () {
+      '<div class="notes-layout">' +
+        '<aside class="notes-toc" aria-label="On this page">' +
+          '<div class="notes-toc-label">Sections</div>' +
+          tocHtml +
+        '</aside>' +
+
+        '<main class="notes-shell">' +
+          '<section class="notes-glance">' +
+            '<div class="notes-glance-meta">Module ' + lesson.moduleId + ' &middot; ' + esc(lesson.duration) + ' &middot; ' + sections.length + ' section' + (sections.length === 1 ? '' : 's') + ' &middot; ~' + readMins + ' min read</div>' +
+            (lesson.notVerifiedAgainstLecture ? '<div class="unverified-note-row"><span class="badge badge-gold">Not yet verified against the lecture</span></div>' : '') +
+            '<h1 class="notes-glance-title">Lesson ' + lesson.number + ': ' + esc(lesson.topic) + '</h1>' +
+            takeawaysHtml +
+            '<div class="notes-read-row">' +
+              '<span id="notesReadText" class="notes-read-text">' + readCount + ' of ' + sections.length + ' sections read</span>' +
+              '<div class="progress-track"><div id="notesReadFill" class="progress-fill" style="width:' + readPct + '%"></div></div>' +
+            '</div>' +
+            '<div class="notes-glance-actions">' +
+              '<a class="btn btn-primary btn-sm" href="' + esc(lesson.url) + '"' + watchTargetAttr() + '>' + SVG.play + '<span>Watch Lecture</span></a>' +
+              (hasQuiz ? '<button type="button" class="btn btn-secondary btn-sm" data-notes="quiz">Take Quiz</button>' : '') +
+              (sections.length > 1 ? '<button type="button" class="btn btn-secondary btn-sm" id="notesExpandAllBtn">Expand all</button>' : '') +
+            '</div>' +
+          '</section>' +
+
+          '<nav class="notes-mob-toc" aria-label="Jump to section">' + mobChipsHtml + '</nav>' +
+
+          '<div class="notes-sections-stack">' + sectionsHtml + '</div>' +
+
+          (hasPractice ? '<section id="notesPracticeSlot" class="notes-card"></section>' : '') +
+
+          '<section id="notesScratchCard" class="notes-card notes-scratch-card">' +
+            '<div class="notes-scratch-head">' +
+              '<h2 class="notes-sec-heading">My Personal Notes</h2>' +
+              '<span id="notesSaveStatus" class="notes-save-status">Autosaves locally</span>' +
+            '</div>' +
+            '<textarea id="personalScratchpad" class="scratchpad" placeholder="Write personal reminders or questions here...">' + esc(rec.notes || '') + '</textarea>' +
+          '</section>' +
+
+          '<footer class="notes-footer">' +
+            '<div class="notes-footer-primary">' +
+              '<a class="btn btn-secondary" href="' + esc(lesson.url) + '"' + watchTargetAttr() + '>' + SVG.play + '<span>Watch Lecture</span></a>' +
+              (hasQuiz ? '<button type="button" class="btn btn-primary" data-notes="quiz">Take Quiz</button>' : '') +
+              '<button type="button" class="btn btn-secondary" data-notes="done">' + SVG.check + '<span>' + (rec.done ? 'Completed (Undo)' : 'Mark Completed') + '</span></button>' +
+            '</div>' +
+            '<div class="notes-prev-next">' +
+              (prevLesson
+                ? '<button type="button" class="btn btn-secondary btn-sm" data-notes-nav="' + prevLesson.number + '">' + arrowLeft + '<span>Lesson ' + prevLesson.number + '</span></button>'
+                : '<span></span>') +
+              (nextLesson
+                ? '<button type="button" class="btn btn-secondary btn-sm" data-notes-nav="' + nextLesson.number + '"><span>Lesson ' + nextLesson.number + '</span>' + arrowRight + '</button>'
+                : '<span></span>') +
+            '</div>' +
+          '</footer>' +
+        '</main>' +
+      '</div>' +
+
+      '<div class="notes-mobile-bar">' +
+        '<a class="btn btn-secondary" href="' + esc(lesson.url) + '"' + watchTargetAttr() + '>' + SVG.play + '<span>Watch</span></a>' +
+        (hasQuiz ? '<button type="button" class="btn btn-primary" data-notes="quiz">Quiz</button>' : '') +
+        '<button type="button" class="btn btn-secondary" data-notes="done">' + SVG.check + '<span>' + (rec.done ? 'Done' : 'Complete') + '</span></button>' +
+      '</div>';
+
+    notesPageEl.innerHTML = html;
+    notesPageEl.classList.remove('hidden');
+    window.scrollTo(0, 0);
+
+    applyTheme();
+    notesPageEl.querySelectorAll('[data-action="theme"]').forEach(function (tb) {
+      tb.addEventListener('click', toggleTheme);
+    });
+
+    function refreshReadUI() {
+      var c = countRead();
+      var rt = document.getElementById('notesReadText');
+      var rf = document.getElementById('notesReadFill');
+      if (rt) rt.textContent = c + ' of ' + sections.length + ' sections read';
+      if (rf) rf.style.width = (sections.length ? Math.round((c / sections.length) * 100) : 0) + '%';
+    }
+
+    function syncExpandBtn() {
+      var btn = document.getElementById('notesExpandAllBtn');
+      if (!btn) return;
+      var allOpen = sections.every(function (_, i) {
+        var el = document.getElementById('note-sec-' + i);
+        return el && el.classList.contains('open');
+      });
+      btn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+    }
+
+    function setSecOpen(sIdx, open) {
+      var el = document.getElementById('note-sec-' + sIdx);
+      if (!el) return;
+      el.classList.toggle('open', open);
+      var hdr = el.querySelector('.note-acc-head');
+      if (hdr) hdr.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && markSectionRead(lesson.number, sIdx)) {
+        var badge = el.querySelector('[data-read-badge="' + sIdx + '"]');
+        if (badge) {
+          badge.classList.add('done');
+          badge.setAttribute('aria-label', 'Read');
+          badge.innerHTML = checkSm + '<span>Read</span>';
+        }
+        refreshReadUI();
+      }
+      syncExpandBtn();
+    }
+
+    notesPageEl.querySelectorAll('[data-sec-toggle]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var sIdx = Number(btn.getAttribute('data-sec-toggle'));
+        var el = document.getElementById('note-sec-' + sIdx);
+        setSecOpen(sIdx, !(el && el.classList.contains('open')));
+      });
+    });
+
+    var expandBtn = document.getElementById('notesExpandAllBtn');
+    if (expandBtn) {
+      expandBtn.addEventListener('click', function () {
+        var allOpen = sections.every(function (_, i) {
+          var el = document.getElementById('note-sec-' + i);
+          return el && el.classList.contains('open');
+        });
+        sections.forEach(function (_, i) { setSecOpen(i, !allOpen); });
+      });
+    }
+
+    function setActiveToc(targetId) {
+      notesPageEl.querySelectorAll('[data-toc-target]').forEach(function (el) {
+        el.classList.toggle('active', el.getAttribute('data-toc-target') === targetId);
+      });
+    }
+
+    notesPageEl.querySelectorAll('[data-toc-target]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var tid = btn.getAttribute('data-toc-target');
+        var secMatch = tid.match(/^note-sec-(\d+)$/);
+        if (secMatch) setSecOpen(Number(secMatch[1]), true);
+        setActiveToc(tid);
+        var el = document.getElementById(tid);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    var practiceSlot = document.getElementById('notesPracticeSlot');
+    if (practiceSlot) {
+      window.QuizEngine.mountAlphabetExplorer(practiceSlot);
+    }
+
+    var pad = document.getElementById('personalScratchpad');
+    var saveStatus = document.getElementById('notesSaveStatus');
+    var saveTimer = null;
+
+    function persistNotesNow() {
+      if (saveTimer) {
+        clearTimeout(saveTimer);
+        saveTimer = null;
+      }
       var key = String(lesson.number);
-      var updated = Object.assign({}, progress.lessons[key] || {});
-      updated.notes = document.getElementById('personalScratchpad').value;
+      var cur = progress.lessons[key] || {};
+      if (cur.notes === pad.value) return;
+      var updated = Object.assign({}, cur);
+      updated.notes = pad.value;
       progress.lessons[key] = updated;
       saveProgress();
-      var btn = document.getElementById('savePersonalBtn');
-      btn.textContent = 'Saved';
-      setTimeout(function () { btn.textContent = 'Save Notes'; }, 1200);
-    });
-  }
-
-  function renderQuizTab(lesson) {
-    var content = getLessonContent(lesson);
-    modalBody.innerHTML = '';
-
-    if (content && content.interactiveType === 'alphabet') {
-      var expWrap = document.createElement('div');
-      modalBody.appendChild(expWrap);
-      window.QuizEngine.mountAlphabetExplorer(expWrap);
+      if (saveStatus) saveStatus.textContent = 'Saved';
     }
 
-    var quizWrap = document.createElement('div');
-    modalBody.appendChild(quizWrap);
+    pad.addEventListener('input', function () {
+      if (saveStatus) saveStatus.textContent = 'Saving...';
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(persistNotesNow, 250);
+    });
+    pad.addEventListener('blur', persistNotesNow);
 
-    window.QuizEngine.mountQuiz(quizWrap, {
-      title: 'Lesson ' + lesson.number + ' Quiz',
+    // Highlight current TOC item on scroll
+    var observer = null;
+    if (typeof IntersectionObserver === 'function') {
+      observer = new IntersectionObserver(function (entries) {
+        var visible = entries.filter(function (e) { return e.isIntersecting; });
+        if (visible.length) {
+          setActiveToc(visible[0].target.id);
+        }
+      }, { rootMargin: '-72px 0px -65% 0px', threshold: 0 });
+      tocEntries.forEach(function (e) {
+        var el = document.getElementById(e.id);
+        if (el) observer.observe(el);
+      });
+    }
+
+    notesCleanup = function () {
+      persistNotesNow();
+      if (observer) observer.disconnect();
+    };
+
+    notesPageEl.querySelectorAll('[data-notes="back"]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        persistNotesNow();
+        showDashboardShell();
+        setHash('#module-' + lesson.moduleId);
+        renderAll();
+      });
+    });
+
+    notesPageEl.querySelectorAll('[data-notes="quiz"]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        persistNotesNow();
+        openLessonQuizPage(lesson.number);
+      });
+    });
+
+    notesPageEl.querySelectorAll('[data-notes="done"]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        persistNotesNow();
+        toggleLessonDone(lesson.number);
+        var nowDone = !!getRec(lesson.number).done;
+        notesPageEl.querySelectorAll('[data-notes="done"]').forEach(function (btn) {
+          var isMob = !!btn.closest('.notes-mobile-bar');
+          btn.innerHTML = SVG.check + '<span>' + (isMob ? (nowDone ? 'Done' : 'Complete') : (nowDone ? 'Completed (Undo)' : 'Mark Completed')) + '</span>';
+        });
+      });
+    });
+
+    notesPageEl.querySelectorAll('[data-notes-nav]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        persistNotesNow();
+        openLessonNotesPage(Number(b.getAttribute('data-notes-nav')));
+      });
+    });
+
+    if (tagToHighlight) {
+      var cleanWords = String(tagToHighlight)
+        .replace(/Lesson\s*\d+|Capstone|L\d+/gi, '')
+        .toLowerCase()
+        .split(/[^a-z0-9]+/)
+        .filter(function (w) { return w.length >= 3; });
+      var bestEl = null;
+      var bestScore = 0;
+      notesPageEl.querySelectorAll('.note-section[data-sec-title]').forEach(function (el) {
+        var hay = (el.getAttribute('data-sec-title') + ' ' + el.textContent).toLowerCase();
+        var score = 0;
+        cleanWords.forEach(function (w) { if (hay.indexOf(w) !== -1) score += 1; });
+        if (score > bestScore) { bestScore = score; bestEl = el; }
+      });
+      if (bestEl) {
+        var bIdx = Number(bestEl.getAttribute('data-sec-idx'));
+        setSecOpen(bIdx, true);
+        bestEl.classList.add('note-highlight');
+        setActiveToc(bestEl.id);
+        setTimeout(function () {
+          bestEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      }
+    }
+  }
+
+  function openLessonQuizPage(num, skipHash) {
+    var lesson = data.lessons.find(function (l) { return l.number === num; });
+    if (!lesson) return;
+    var content = getLessonContent(lesson);
+    uiState.view = 'module';
+    uiState.moduleId = lesson.moduleId;
+    backdrop.classList.add('hidden');
+    hideNotesPage();
+    if (!skipHash) setHash('#/lesson/' + num + '/quiz');
+
+    appShell.classList.add('hidden');
+    quizPageEl.classList.remove('hidden');
+    window.scrollTo(0, 0);
+    applyTheme();
+
+    window.QuizEngine.mountQuiz(quizPageEl, {
+      sessionKey: 'lesson_' + lesson.number,
+      title: 'Lesson ' + lesson.number + ': ' + lesson.topic,
       mode: 'lesson',
+      lessonNumber: lesson.number,
+      notVerifiedAgainstLecture: !!lesson.notVerifiedAgainstLecture,
       questions: content ? content.quiz : [],
       passPercent: 70,
+      watchTargetAttr: watchTargetAttr(),
+      onSyncThemeBtn: syncThemeButton,
+      onToggleTheme: toggleTheme,
+      getLessonMeta: function (ln) {
+        return data.lessons.find(function (l) { return l.number === ln; }) || null;
+      },
+      isLessonDone: function () {
+        return !!getRec(lesson.number).done;
+      },
+      onToggleDone: function () {
+        toggleLessonDone(lesson.number);
+      },
+      onOpenNotes: function (ln, tag) {
+        pendingHighlightTag = tag || '';
+        openLessonNotesPage(ln, false, tag);
+      },
+      onExit: function () {
+        showDashboardShell();
+        setHash('#module-' + lesson.moduleId);
+        renderAll();
+      },
       onComplete: function (result) {
+        if (result.attemptType !== 'official') return;
         var key = String(lesson.number);
         var rec = Object.assign({}, progress.lessons[key] || {});
+        var entry = {
+          score: result.score,
+          total: result.total,
+          percent: result.percent,
+          passed: result.passed,
+          date: todayISO(),
+          durationSeconds: result.durationSeconds,
+          topicResults: result.topicResults
+        };
         rec.quizAttempts = (rec.quizAttempts || 0) + 1;
         rec.quizBest = typeof rec.quizBest === 'number' ? Math.max(rec.quizBest, result.percent) : result.percent;
+        rec.lastQuiz = entry;
+        rec.quizHistory = Array.isArray(rec.quizHistory) ? rec.quizHistory.slice(-9) : [];
+        rec.quizHistory.push(entry);
         progress.lessons[key] = rec;
         saveProgress();
-        renderAll();
+        renderSidebar();
+        renderHero();
+        renderLessonsList();
       }
     });
   }
 
-  function openLessonModal(num, initialTab, skipHash) {
-    var lesson = data.lessons.find(function (l) { return l.number === num; });
-    if (!lesson) return;
-    var tab = initialTab || 'notes';
-    if (!skipHash) setHash('#lesson-' + num + '-' + tab);
-    var rec = getRec(num);
-    var content = getLessonContent(lesson);
-    var hasQuiz = !!(content && content.quiz && content.quiz.length);
-
-    modalTitle.textContent = 'Lesson ' + lesson.number + ': ' + lesson.topic;
-    modalTabs.classList.remove('hidden');
-    modalTabs.innerHTML =
-      '<button type="button" class="pill' + (tab === 'notes' ? ' active' : '') + '" data-tab="notes">Study Notes</button>' +
-      '<button type="button" class="pill' + (tab === 'quiz' ? ' active' : '') + '" data-tab="quiz">Quiz &amp; Practice</button>';
-
-    modalTabs.querySelectorAll('[data-tab]').forEach(function (b) {
-      b.addEventListener('click', function () { openLessonModal(num, b.getAttribute('data-tab')); });
-    });
-
-    if (tab === 'quiz') renderQuizTab(lesson);
-    else renderNotesTab(lesson);
-
-    modalFooter.innerHTML =
-      '<a class="btn btn-secondary btn-sm" href="' + esc(lesson.url) + '"' + watchTargetAttr() + '>Watch Lecture</a>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
-        (hasQuiz && tab !== 'quiz' ? '<button id="modalGoQuiz" class="btn btn-secondary btn-sm" type="button">Take Quiz</button>' : '') +
-        '<button id="modalToggleDone" class="btn btn-primary btn-sm" type="button">' + (rec.done ? 'Completed (Undo)' : 'Mark Completed') + '</button>' +
-      '</div>';
-
-    var goQ = document.getElementById('modalGoQuiz');
-    if (goQ) goQ.addEventListener('click', function () { openLessonModal(num, 'quiz'); });
-    document.getElementById('modalToggleDone').addEventListener('click', function () {
-      toggleLessonDone(num);
-      openLessonModal(num, tab);
-    });
-    backdrop.classList.remove('hidden');
-  }
-
-  function openCapstoneModal(moduleId, skipHash) {
+  function openCapstoneExamPage(moduleId, skipHash) {
     var mod = data.modules.find(function (m) { return m.id === moduleId; });
     var cap = getCapstone(moduleId);
     if (!mod || !cap) return;
-    if (!skipHash) setHash('#capstone-' + moduleId);
+    uiState.view = 'module';
+    uiState.moduleId = moduleId;
+    backdrop.classList.add('hidden');
+    hideNotesPage();
+    if (!skipHash) setHash('#/module/' + moduleId + '/exam');
 
-    modalTitle.textContent = cap.title + ' (Lessons ' + mod.lessonsRange + ')';
-    modalTabs.classList.add('hidden');
-    modalBody.innerHTML = '';
+    appShell.classList.add('hidden');
+    quizPageEl.classList.remove('hidden');
+    window.scrollTo(0, 0);
+    applyTheme();
 
-    var wrap = document.createElement('div');
-    modalBody.appendChild(wrap);
-
-    window.QuizEngine.mountQuiz(wrap, {
-      title: cap.title,
+    window.QuizEngine.mountQuiz(quizPageEl, {
+      sessionKey: 'capstone_' + moduleId,
+      title: /\(lessons/i.test(cap.title) ? cap.title : (cap.title + ' (Lessons ' + mod.lessonsRange + ')'),
       mode: 'capstone',
+      moduleId: moduleId,
       questions: cap.questions || [],
       passPercent: cap.passPercent || 70,
       shuffle: true,
+      watchTargetAttr: watchTargetAttr(),
+      onSyncThemeBtn: syncThemeButton,
+      onToggleTheme: toggleTheme,
+      getLessonMeta: function (ln) {
+        return data.lessons.find(function (l) { return l.number === ln; }) || null;
+      },
+      onOpenNotes: function (ln, tag) {
+        pendingHighlightTag = tag || '';
+        openLessonNotesPage(ln, false, tag);
+      },
+      onExit: function () {
+        showDashboardShell();
+        setHash('#module-' + moduleId);
+        renderAll();
+      },
       onComplete: function (result) {
+        if (result.attemptType !== 'official') return;
         var key = String(moduleId);
         var prev = progress.capstones[key] || {};
         progress.capstones[key] = {
           attempts: (prev.attempts || 0) + 1,
           bestPercent: typeof prev.bestPercent === 'number' ? Math.max(prev.bestPercent, result.percent) : result.percent,
           passed: !!(prev.passed || result.passed),
-          lastAt: todayISO()
+          lastAt: todayISO(),
+          lastAttempt: {
+            score: result.score,
+            total: result.total,
+            percent: result.percent,
+            passed: result.passed,
+            date: todayISO(),
+            durationSeconds: result.durationSeconds,
+            topicResults: result.topicResults
+          }
         };
         saveProgress();
-        renderAll();
+        renderSidebar();
+        renderHero();
+        renderLessonsList();
       }
     });
-
-    modalFooter.innerHTML =
-      '<span class="lesson-duration">Pass threshold: ' + (cap.passPercent || 70) + '%</span>' +
-      '<button id="capCloseBtn" class="btn btn-secondary btn-sm" type="button">Done</button>';
-    document.getElementById('capCloseBtn').addEventListener('click', closeModal);
-    backdrop.classList.remove('hidden');
   }
 
   function openGuideModal() {
     modalTitle.textContent = 'How to Study';
-    modalTabs.classList.add('hidden');
     modalBody.innerHTML =
       '<div class="note-section"><h4>Lisan ul Quran Course &middot; Ustad Amir Sohail (MILE Rawalpindi)</h4>' +
         '<p style="margin:0 0 16px;color:var(--muted)">60 lessons across 6 modules (~45.1 hours). UI is in English; notes and quizzes are in Roman Urdu &amp; Arabic.</p>' +
@@ -662,7 +1292,6 @@
 
   function openBackupModal() {
     modalTitle.textContent = 'Backup & Share Progress';
-    modalTabs.classList.add('hidden');
     modalBody.innerHTML =
       '<div class="note-section"><h4>Share With Friends</h4>' +
         '<ul class="note-list">' +
@@ -734,11 +1363,7 @@
 
   document.getElementById('guideBtn').addEventListener('click', openGuideModal);
   document.getElementById('backupBtn').addEventListener('click', openBackupModal);
-  document.getElementById('themeBtn').addEventListener('click', function () {
-    progress.theme = progress.theme === 'dark' ? 'light' : 'dark';
-    saveProgress();
-    applyTheme();
-  });
+  document.getElementById('themeBtn').addEventListener('click', toggleTheme);
   document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
   backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeModal(); });
   document.addEventListener('keydown', function (e) {
@@ -749,29 +1374,39 @@
     renderLessonsList();
   });
 
-  function syncFromHash(isInitial) {
+  function syncFromHash() {
     lastSyncedHash = window.location.hash || '';
     var parsed = parseHashAction(lastSyncedHash);
     if (parsed) {
       uiState.view = parsed.view;
       uiState.moduleId = parsed.moduleId;
-    }
-    renderAll();
-
-    if (parsed && parsed.modal) {
-      if (parsed.modal.type === 'lesson') {
-        openLessonModal(parsed.modal.num, parsed.modal.tab, true);
-      } else if (parsed.modal.type === 'capstone') {
-        openCapstoneModal(parsed.modal.modId, true);
+      if (parsed.redirectHash) {
+        setHash(parsed.redirectHash, true);
       }
-    } else if (!isInitial) {
-      closeModal(true);
     }
+
+    // Always apply theme on every route before rendering
+    applyTheme();
+
+    if (parsed && parsed.pageRoute) {
+      if (parsed.pageRoute.type === 'notes') {
+        openLessonNotesPage(parsed.pageRoute.num, true);
+      } else if (parsed.pageRoute.type === 'quiz') {
+        openLessonQuizPage(parsed.pageRoute.num, true);
+      } else if (parsed.pageRoute.type === 'capstone') {
+        openCapstoneExamPage(parsed.pageRoute.modId, true);
+      }
+      return;
+    }
+
+    showDashboardShell();
+    renderAll();
+    closeModal();
   }
 
   window.addEventListener('hashchange', function () {
     if ((window.location.hash || '') === lastSyncedHash) return;
-    syncFromHash(false);
+    syncFromHash();
   });
 
   if (isMobileBrowser) {
@@ -782,5 +1417,6 @@
     }
   }
 
-  syncFromHash(true);
+  applyTheme();
+  syncFromHash();
 })();
