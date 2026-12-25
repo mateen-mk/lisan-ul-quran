@@ -4,9 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lisan ul Quran — Study Hub</title>
+  <script>
+    (function () {
+      var theme = '';
+      try {
+        var raw = localStorage.getItem('lisan_ul_quran_progress_v2');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && (parsed.theme === 'dark' || parsed.theme === 'light')) {
+            theme = parsed.theme;
+          }
+        }
+      } catch (e) {}
+      if (!theme) {
+        try {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        } catch (e) {
+          theme = 'light';
+        }
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <link rel="stylesheet" href="./assets/css/styles.css" />
 </head>
 <body>
+  <div id="appShell">
   <!-- 56px Header: App Title + Arabic on Left, Icon Buttons ONLY on Right -->
   <header class="site-header">
     <div class="header-inner">
@@ -69,8 +92,15 @@
       <section id="lessonsList" class="lessons-stack"></section>
     </main>
   </div>
+  </div>
 
-  <!-- Study / Quiz / Guide / Backup Modal -->
+  <!-- Full-Page Study Notes View -->
+  <div id="notesPage" class="notes-page hidden" role="main" aria-live="polite"></div>
+
+  <!-- Full-Page Quiz & Capstone Exam View -->
+  <div id="quizPage" class="quiz-page hidden" role="main" aria-live="polite"></div>
+
+  <!-- Guide / Backup Modal -->
   <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal">
       <div class="modal-header">
@@ -82,7 +112,6 @@
           </svg>
         </button>
       </div>
-      <div id="modalTabs" class="modal-tabs hidden"></div>
       <div id="modalBody" class="modal-body"></div>
       <div id="modalFooter" class="modal-footer"></div>
     </div>
