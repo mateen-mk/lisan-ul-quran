@@ -5,22 +5,51 @@ window.MODULE_CONTENT[1] = {
     1: {
       interactiveType: 'alphabet',
       notes: {
-        summary: "Arabi huroof-ul-hija (28 vs 29 ka farq), Ustad ka 'Ay -> Aa' rule, lughat ki tarteeb (ه و ي), Makharij (ض، ق/ك) aur buniyadi usool.",
+        summary: "Arabi huroof-ul-hija (28), Ustad ka 'Ay → Aa' rule, lughat ki tarteeb (ه و ي), Makharij (ض، ق/ك) aur buniyadi usool.",
+        keyTakeaways: [
+          { text: "Course ka naam 'Lisan-ul-Quran' hai — Quran ki zaban ('عَرَبِيّ' Ra par zabar ke saath, 'Arbī nahi).", ts: '05:24 · 18:33' },
+          { text: "Rozana ki dua teen hisson mein: رَبِّ يَسِّرْ وَلَا تُعَسِّرْ وَتَمِّمْ بِالْخَيْرِ.", ts: '16:19–17:33' },
+          { text: "Urdu mein jis harf ke aakhir mein 'ay' aaye, Arabi mein 'aa' se parhein.", ts: '28:24–28:57' },
+          { text: "Arabi huroof-ul-hija 28 hain (4×7); lughat mein ه ko و aur ي se pehle rakha jata hai.", ts: '37:22 · 38:57' }
+        ],
         sections: [
           {
-            title: '1. Course ka Naam, Rozana ki Dua aur 80% Urdu Connection',
+            title: '1. Course ka Naam aur Rozana ki Dua',
+            rule: "Har Arabi lafz par harakaat aur alamaat hoti hain; kisi doosri zaban ka tarjuma asal Arabi ka exact ne'm-ul-badal nahi hai.",
+            ruleTs: '04:19 · 19:44',
+            examples: [
+              { ar: 'لِسَانُ الْقُرْآنِ', tr: 'Lisān-ul-Qur’ān', meaning: 'Quran ki zaban (Language of the Quran)', ts: '05:24' },
+              { ar: 'عَرَبِيّ', tr: '‘Arabī (Ra par zabar)', meaning: 'Arabi zaban', ts: '18:33' },
+              { ar: 'رَبِّ يَسِّرْ', tr: 'Rabbi yassir', meaning: 'Aye mere Rabb, aasaan kar de', ts: '15:03' },
+              { ar: 'وَلَا تُعَسِّرْ', tr: 'Wa lā tu‘assir', meaning: 'Aur mushkil na farma', ts: '16:15' },
+              { ar: 'وَتَمِّمْ بِالْخَيْرِ', tr: 'Wa tammim bil-khayr', meaning: 'Aur khair ke saath mukammal farma', ts: '16:49' }
+            ],
+            trap: "Ra ko sakin karke 'Arbī bolna ghalat hai — sahi adaigi 'Arabī (Ra par zabar) hai; aur 'lisan' yahan zaban (language) hai, tongue organ nahi.",
+            trapTs: '05:41 · 18:33',
             points: [
               "Lisan-ul-Quran (لِسَانُ الْقُرْآنِ): 'Lisan' se murad zaban (language) hai — yani Quran ki Zaban. I'raab par dhyan dein: لِـ (Zer) سَـ (Zabar) ا نُ (Pesh) · اَلْقُـرْآنِ (aakhir mein نِ Zer).",
               "Sahih Adaigi: Lafz 'عَرَبِيّ' ('Arabī) mein Ra par ZABAR hai — Ra ko sakin karke 'Arbī bolna ghalat hai.",
-              "Rozana ki Dua: رَبِّ يَسِّرْ وَلَا تُعَسِّرْ وَتَمِّمْ بِالْخَيْرِ — (1) رَبِّ = Aye mere Rabb (ek hi lafz mein 3 Urdu alfaaz!), يَسِّرْ = aasaan kar de; (2) وَلَا تُعَسِّرْ = aur mushkil na farma; (3) وَتَمِّمْ بِالْخَيْرِ = aur khair ke saath mukammal farma.",
-              "Urdu Connection: Urdu zaban mein bole jane wale taqreeban 80% alfaaz Arabi hi ke hain — bas zaban transfer mein thora taghayyur (tabdeeli) aa gaya hai. Is liye tarteeb aur grammar ke zariye Arabi seekhna Urdu walon ke liye sab se aasaan hai."
+              "Rozana ki Dua: رَبِّ يَسِّرْ وَلَا تُعَسِّرْ وَتَمِّمْ بِالْخَيْرِ — (1) رَبِّ = Aye mere Rabb (ek hi lafz mein 3 Urdu alfaaz!), يَسِّرْ = aasaan kar de; (2) وَلَا تُعَسِّرْ = aur mushkil na farma; (3) وَتَمِّمْ بِالْخَيْرِ = aur khair ke saath mukammal farma."
             ]
           },
           {
-            title: '2. Huroof-ul-Hija (28 vs 29), "Ay -> Aa" Rule aur Makharij',
+            title: "2. Huroof-ul-Hija (28), 'Ay → Aa' Rule aur Makharij",
+            rule: "Urdu mein jis harf ke aakhir mein 'ay' ki aawaz aaye use Arabi mein 'aa' se parhein; baaqi apni asal aawaz par rehte hain.",
+            ruleTs: '28:24–28:57',
+            examples: [
+              { ar: 'بَا', tr: 'Bā (Urdu: بے)', meaning: 'Ay ki aawaz → Aa', ts: '27:07' },
+              { ar: 'تَا', tr: 'Tā (Urdu: تے)', meaning: 'Ay ki aawaz → Aa', ts: '29:14' },
+              { ar: 'جِيم', tr: 'Jīm', meaning: 'Ay nahi — asal aawaz par', ts: '29:40' },
+              { ar: 'دَال', tr: 'Dāl', meaning: 'Ay nahi — asal aawaz par', ts: '30:50' },
+              { ar: 'رَا', tr: 'Rā (Urdu: رے)', meaning: 'Ay ki aawaz → Aa', ts: '30:59' },
+              { ar: 'زَا', tr: 'Zā (Urdu: زے)', meaning: 'Ay ki aawaz → Aa', ts: '31:10' },
+              { ar: 'طَا', tr: 'Ṭā (Urdu: طوے)', meaning: 'Thora gol karke', ts: '34:08' },
+              { ar: 'يَا', tr: 'Yā (Urdu: یے)', meaning: 'Ay ki aawaz → Aa', ts: '37:11' }
+            ],
+            trap: "ض (Ḍād) ko na sirf Daal kahein na sirf Zā — yeh darmiyani aawaz hai; aur ن ke baad و nahi balki lughat mein ه pehle rakha jata hai.",
+            trapTs: '32:27 · 38:57',
             points: [
-              "28 vs 29 ka Farq: Jo ulama Alif (ا) aur Hamza (ء) ko ek hi harf shumar karte hain un ke nazdeek 28 huroof hain (Ustad ka 4x7 = 28 chart); jo dono ko alag ginte hain un ke nazdeek 29 ho jate hain.",
-              "\"Ay -> Aa\" Pronunciation Rule: Urdu mein jis harf ke aakhir mein 'ay' ki aawaz aaye, Arabi mein 'aa' se parhein (بے -> بَا, تے -> تَا, ثے -> ثَا, حے -> حَا, خے -> خَا, رے -> رَا, زے -> زَا, فے -> فَا, یے -> یَا). Yunhi طوے -> طَا aur ظوے -> ظَا!",
+              "\"Ay -> Aa\" Pronunciation Rule: Urdu mein jis harf ke aakhir mein 'ay' ki aawaz aaye, Arabi mein 'aa' se parhein (بے -> بَا, تے -> تَا, ثے -> ثَا, حے -> حَا, خے -> خَا, رے -> رَا, زے -> زَا, فے -> فَا, یے -> يَا). Yunhi طوے -> طَا aur ظوے -> ظَا!",
               "Jahan 'ay' nahi aati woh apni asal aawaz par rehte hain: Alif, Jīm (ج), Dāl (د), Dhāl (ذ), Sīn (س), Shīn (ش), Ṣād (ص), Ḍād (ض), 'Ayn (ع), Ghayn (غ), Qāf (ق), Kāf (ك), Lām (ل), Mīm (م), Nūn (ن), Wāw (و).",
               "Lughat (Dictionary) Tarteeb: Line 4 mein ه (Hā) ko و (Wāw) aur ي (Yā) se pehle rakha jata hai kyunki و aur ي Arabi alfaaz mein aapas mein tabdeel hote rehte hain (is liye dictionaries dono ko saath rakhti hain).",
               "Aham Makharij: ض (Ḍād) par zaban ka kinara upar ki daadhon (molars) se lagta hai (na خالص دال na ظا); ق (Qāf) halq ke qareeb zaban ki jarr se bhaari aur ك (Kāf) aage se halka ada hota hai."
@@ -41,16 +70,16 @@ window.MODULE_CONTENT[1] = {
       quiz: [
         {
           id: 'l1_q1',
-          tag: 'Lesson 1 · 28 vs 29 Huroof',
-          prompt: "Baaz jagahon par Arabi huroof-ul-hija 28 aur baaz mein 29 kyun bataye jate hain?",
+          tag: 'Lesson 1 · Huroof-ul-Hija ki Kul Taadaad',
+          prompt: "Ustad ke mutabiq ulama ka ittefaq Arabi huroof-ul-hija ki kitni taadaad par hai, aur yeh chart kin hisson mein parhaya gaya?",
           options: [
-            'ض ko shamil karne ki wajah se',
-            'Alif aur Hamza ki wajah se',
-            'Gol Taa (ة) ki wajah se',
-            'Alif Maqsurah ki wajah se'
+            '26 huroof (2 lines × 13)',
+            '28 huroof (4 lines × 7)',
+            '32 huroof (4 lines × 8)',
+            '35 huroof (5 lines × 7)'
           ],
           answer: 1,
-          explanation: 'Jo ulama Alif aur Hamza ko ek harf shumar karte hain un ke nazdeek 28 hain (jo Ustad 4x7 mein parhate hain), aur jo alag ginte hain un ke nazdeek 29.'
+          explanation: 'Ustad ne bataya ke Arabi huroof-ul-hija ki taadaad 28 hai aur is par ulama ka ittefaq hai; unhon ne yeh 4 lines mein 7-7 huroof karke board par likhe.'
         },
         {
           id: 'l1_q2',
@@ -94,11 +123,16 @@ window.MODULE_CONTENT[1] = {
         },
         {
           id: 'l1_q5',
-          tag: 'Lesson 1 · 80% Urdu Words Stat',
-          prompt: "Urdu bolne aur samajhne walon ke liye Arabi is liye bhi behad aasaan hai kyunki Urdu mein bole jane wale taqreeban kitne feesad alfaaz Arabi hi ke hain?",
-          options: ['25 feesad', '50 feesad', '80 feesad', '99 feesad'],
-          answer: 2,
-          explanation: 'Urdu zaban mein bole jane wale taqreeban 80% alfaaz Arabi hi ke hain; sirf taghayyur (tabdeeli) ko samajh lene se nisf se zaid Arabi clear ho jati hai.'
+          tag: "Lesson 1 · Urdu Aur Arabi Huroof ka Ta'alluq",
+          prompt: "Arabi huroof-ul-hija ke bare mein Urdu bolne, parhne aur likhne walon se mutalliq Ustad ne kaunsi baat kahi?",
+          options: [
+            'Nisf se zyada huroof Urdu walon ke liye bilkul naye hain',
+            'Har harf jaana-pehchana hai, sirf kuch ki adaigi alag hai',
+            'Har harf ki shakl aur adaigi Urdu se bilkul mukhtalif hai',
+            'Sirf chand huroof Urdu se milte hain, baaqi naye hain'
+          ],
+          answer: 1,
+          explanation: 'Ustad ne farmaya ke in huroof mein ek bhi aisa harf nahi jo Urdu bolne, parhne aur likhne wale na jaante hon; bas kuch huroof ki adaigi Urdu se mukhtalif hai.'
         },
         {
           id: 'l1_q6',
@@ -207,8 +241,8 @@ window.MODULE_CONTENT[1] = {
             points: [
               "3 Harakaat hain: (1) Zabar / فَتْحَة (harf ke upar) — jis harf par Zabar ho woh مَفْتُوح kehlata hai; (2) Zer / كَسْرَة (harf ke neeche) — woh harf مَكْسُور kehlata hai; (3) Pesh / ضَمَّة (harf ke upar) — woh harf مَضْمُوم kehlata hai.",
               "Harakaat ka ulat: سُكُون / جَزْم (Note: ْ ya ˆ jaisi alaamat). Ustad Pesh aur Sukun ke confusion se bachne ke liye open-top / ˆ jaisi jazm likhte hain. Jis harf par Sukun ho woh سَاكِن kehlata hai.",
-              "Khadi Harakaat (Combined Marks): Khadi Zabar = Zabar + Alif (إِبْرٰهِيم); Khadi Zer = Zer + Yā (بِهٖ); Ulti Pesh = Pesh + Wāw (دَاوٗد — Saudi Mushaf mein!).",
-              "Saudi vs Pakistani Mushaf: Saudi Mushaf mein صَلٰوة (silent Waw par Khadi Zabar -> 'Ṣalāt / Ṣalāh', Waw hargiz nahi parha jata) aur دَاوٗد (Dāwūd, na ke Dāūd) nazar aata hai."
+              "Khadi Harakaat (Combined Marks): Khadi Zabar = Zabar + Alif (إِبْرٰهِيم); Khadi Zer = Zer + Yā (بِهٖ); Ulti Pesh = Pesh + Wāw (دَاوٗد).",
+              "Pakistan vs Doosre Mushaf: Pakistan mein print hone wale aur doosre Mushaf ki alamaat thori mukhtalif hoti hain — maslan إِبْرٰهِيم, دَاوٗد (Ulti Pesh = Dāwūd, na ke Dāūd) aur صَلٰوة (Khadi Zabar par و silent = 'Ṣalāt / Ṣalāh')."
             ],
             table: {
               headers: ['Urdu Naam', 'Arabi Ism', 'Harf ka Laqab', 'Misal'],
@@ -227,15 +261,15 @@ window.MODULE_CONTENT[1] = {
               "Alif vs Hamza Qayda: Alif (ا) sirf woh hai jo bilkul KHAALI ho (na harakat na sukoon). Jab ا par Zabar, Zer, Pesh ya Sukun aa jaye (أَ، إِ، أُ، أْ) to woh HAMZA ban jata hai!",
               "Tareekhi Nukta (L2): Mushaf-e-Uthmani mein shuru mein Hamza ka nishan (ء) nahi tha — baad mein ghair-Arab musalmano ki asani ke liye حُرُوفِ الْهِجَاء ke حَرْف عَيْن (ع) ka sir (ء) utha kar Hamza ki alaamat banayi gayi!",
               "Shadd (تَشْدِيد): Jis harf par Shadd (ّ) ho woh 2 baar hota hai — pehli martaba SAKIN aur doosri martaba apni harakat/tanween ke saath (رَبِّ = رَبْ + بِ · عَرَبِيٌّ = عَرَبِيْ + يٌ).",
-              "Tanween (تَنْوِين): Double harakat (ً fathatain, ٍ kasratain, ٌ dammatain). Urdu ke ghalaat talaffuz jo Ustad ne durust kiye: 'lafz' sahi (لَفْظ — Fa sakin), 'ghalt' ghalat (sahi غَلَط — Laam par Zabar!), 'ilfaz' ghalat (sahi أَلْفَاظ — shuru Zabar!), 'kalma' ghalat (sahi كَلِمَة — Laam ke neeche Zer!)."
+              "Tanween (تَنْوِين): Double harakat (ً fathatain, ٍ kasratain, ٌ dammatain). Urdu ke ghalaat talaffuz jo Ustad ne durust kiye: 'lafz' sahi (لَفْظ — Fa sakin), 'ghalt' ghalat (sahi غَلَط — Laam par Zabar!), 'kalma' ghalat (sahi كَلِمَة — Laam ke neeche Zer!)."
             ]
           },
           {
             title: '3. Lambi Taa (ت) vs. Gol Taa (ة) aur Kalima ki 3 Aqsam',
             points: [
               "Formula: Huroof + Alamaat = Lafz (لَفْظ). Lafz 2 qism ka hota hai: Ba-ma'ani (Chai) aur Be-ma'ani / Muhmal (Shai). Quran mein sirf Ba-ma'ani alfaaz hain jinhein كَلِمَة kehte hain.",
-              "Lambi ت vs Gol ة: Gol ة koi alag 29vaan harf nahi — ت ke dono sire mila kar ة bani. Gol ة sirf lafz ke AAKHIR mein aati hai aur waqf (rukne) par 'h' bolti hai (جَنَّة، صَلٰوة), jabke milane/tanween par 't' (جَنَّةٌ).",
-              "Kalima ki 3 Aqsam: English mein 8 Parts of Speech hain, jabke Arabi aur Urdu mein sirf 3: (1) اِسْم (shakhs, cheez, jagah, sifat ya kaam ka naam/Masdar jaise 'parhna, likhna, maarna' — zamana nahi hota!), (2) فِعْل (kaam + zamane ki qaid, maslan 'maara' Feil hai jabki 'maarna' Ism!), (3) حَرْف (akela ma'na wazeh nahi karta — jaise 100 martaba 'par par' bolne se kuch samajh nahi aata jab tak 'kursi par' na kahein!)."
+              "Lambi ت vs Gol ة: ت ke dono sire mila kar ة bani. Gol ة sirf lafz ke AAKHIR mein aati hai aur waqf (rukne) par 'h' bolti hai (جَنَّة، صَلٰوة), jabke milane/tanween par 't' (جَنَّةٌ).",
+              "Kalima ki 3 Aqsam: (1) اِسْم (shakhs, cheez, jagah, sifat ya kaam ka naam/Masdar jaise 'parhna, likhna, maarna' — zamana nahi hota!), (2) فِعْل (kaam + zamane ki qaid, maslan 'maara' Feil hai jabki 'maarna' Ism!), (3) حَرْف (akela ma'na wazeh nahi karta)."
             ],
             table: {
               headers: ['Farq / Pehchan', 'Lambi Taa (ت)', 'Gol Taa (ة)'],
@@ -292,8 +326,8 @@ window.MODULE_CONTENT[1] = {
         },
         {
           id: 'l2_q4',
-          tag: 'Lesson 2 · Saudi Mushaf Rules (إِبْرٰهِيم · دَاوٗد · صَلٰوة)',
-          prompt: "Saudi Mushaf ke mutabiq 'دَاوٗد' aur 'صَلٰوة' ki sahi adaigi aur un ke chhupe letters ka jora chunein:",
+          tag: 'Lesson 2 · Mushaf Rules (إِبْرٰهِيم · دَاوٗد · صَلٰوة)',
+          prompt: "Mushaf ke mutabiq 'دَاوٗد' aur 'صَلٰوة' ki sahi adaigi aur un ke chhupe letters ka jora chunein:",
           arabic: 'دَاوٗد   ·   صَلٰوة',
           options: [
             'Dāūd aur Ṣalāwat (و parha jayega)',
@@ -417,21 +451,21 @@ window.MODULE_CONTENT[1] = {
 
   capstone: {
     title: 'Module 1 Capstone Exam (Lessons 1–2)',
-    descriptionRomanUrdu: 'Module 1 (Sabaq 1 aur 2) ka 20-sawalat par mabni mukammal imtihan: 28/29 Huroof, Ay->Aa, Lughat tarteeb, Makharij, Maftooh/Maksoor/Madmoom, Alif/Hamza, Shadd/Tanween, Khadi Harakaat, Gol Taa aur Ism/Feil/Harf (70% lazmi).',
+    descriptionRomanUrdu: 'Module 1 (Sabaq 1 aur 2) ka 20-sawalat par mabni mukammal imtihan: 28 Huroof, Ay->Aa, Lughat tarteeb, Makharij, Maftooh/Maksoor/Madmoom, Alif/Hamza, Shadd/Tanween, Khadi Harakaat, Gol Taa aur Ism/Feil/Harf (70% lazmi).',
     passPercent: 70,
     questions: [
       {
         id: 'm1_c1',
-        tag: 'Capstone · L1 Huroof Count & Debate',
-        prompt: "Arabi huroof-ul-hija ko Ustad ne 4x7 = 28 kyun lock kiya, jabki baaz jagahon par 29 kyun likha milta hai?",
+        tag: 'Capstone · L1 28 Huroof & Missing Letter',
+        prompt: "Ustad ne ulama ke ittefaq se Arabi huroof-ul-hija ki taadaad 28 batayi — is 28 huroof ke chart mein kaunsa mashhoor harf shamil nahi hai jiska jawab unhon ne break ke baad rakha?",
         options: [
-          'Gol Taa (ة) ko alag harf gin-ne ki wajah se',
-          'Alif aur Hamza ko ek ya alag gin-ne se',
-          'Lam-Alif (لَا) ko alag harf gin-ne ki wajah se',
-          'Hamzatul Wasl ko alag harf gin-ne ki wajah se'
+          'Gol Taa (ة)',
+          'Hamza (ء)',
+          'Lam-Alif (لا)',
+          'Noon Ghunna (ں)'
         ],
         answer: 1,
-        explanation: 'L1/L2 ke mutabiq: Ulama ke mutabiq Alif hi harakat/sukoon ke baad Hamza banta hai, is liye asal huroof 28 hain.'
+        explanation: "Hamza Ustad ke 28 huroof wale chart mein shamil nahi hai, aur unhon ne bataya ke woh break ke baad samjhayenge ke yeh kyun shamil nahi hai."
       },
       {
         id: 'm1_c2',
@@ -555,8 +589,8 @@ window.MODULE_CONTENT[1] = {
       },
       {
         id: 'm1_c11',
-        tag: 'Capstone · L2 Saudi Mushaf Reading Trap',
-        prompt: "Saudi Mushaf mein 'صَلٰوة' aur 'زَكٰوة' likha hota hai — aksar log iqaamat mein 'قَدْ قَامَتِ الصَّلَوٰة' ko 'Salawat' parhte hain. Sahi kya hai?",
+        tag: 'Capstone · L2 Mushaf Reading Trap (صَلٰوة)',
+        prompt: "Mushaf mein 'صَلٰوة' likha hota hai — aksar log iqaamat mein 'قَدْ قَامَتِ الصَّلَوٰة' ko 'Salat' ya 'و' ke saath ghalat parhte hain. Sahi kya hai?",
         arabic: 'صَلٰوة',
         options: [
           'Waw parha jayega (Ṣalāwat)',
@@ -565,7 +599,7 @@ window.MODULE_CONTENT[1] = {
           'Aakhiri Gol Taa silent rehti hai'
         ],
         answer: 1,
-        explanation: 'L2: Khadi Zabar jab silent و ke upar aaye to و nahi parha jata — و sirf Uthmani script ki kursi hai, parha Ṣalāh / Ṣalāt jata hai!'
+        explanation: 'Khadi Zabar silent و ke upar aaye to و nahi parha jata — sirf Zabar + Alif ki tarah Ṣalāh / Ṣalāt parha jata hai.'
       },
       {
         id: 'm1_c12',
