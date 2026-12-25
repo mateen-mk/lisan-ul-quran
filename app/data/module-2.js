@@ -142,23 +142,22 @@ window.MODULE_CONTENT[2] = {
           {
             title: '2. Ghair-Haqiqi Mo\'nas: Alamati / Qiyasi (عَلَامَتِي)',
             points: [
-              '2a. عَلامَتِي مُؤَنَّث: Sab se bari alaamat aakhir mein gol ة (تَاء مَرْبُوطَة) hai — maslan جَنَّة, رَحْمَة, مَدْرَسَة, حَيَاة, غُرْفَة.',
-              '2b. Doosri alaamat أَلِفُ التَّأْنِيث hai: اء (Alif Mamdooda, jaise صَفْرَاء zard, عَمْيَاء na-beena) aur ىٰ (Alif Maqsoora, jaise عُظْمٰى sab se azeem, حُسْنٰى sab se achhi).'
+              '2a. عَلامَتِي مُؤَنَّث: Sab se bari alaamat aakhir mein gol ة (تَاء مَرْبُوطَة) hai — maslan جَنَّة, رَحْمَة, مَدْرَسَة, حَيَاة, غُرْفَة.'
             ]
           },
           {
             title: '3. Ghair-Haqiqi Mo\'nas: Sama\'i (سَمَاعِي) — Ahl-e-Arab se Sune Hue',
             points: [
               'Ahl-e-Arab jin be-jaan alfaz ko baghair kisi alaamat ke مُؤَنَّث bolte hain unhein 3 lists mein yaad karein:',
-              'List A (4 Categories): (1) Hawaon ke naam (رِيح, صَرْصَر, سَمُوم), (2) Sharab ke naam (خَمْر, خُرْطُوم), (3) Aag ke naam (نَار, جَهَنَّم, جَحِيم, سَعِير, سَقَر), (4) Shehron aur mulkon ke naam (مَكَّة, بَاكِسْتَان, مِصْر).',
-              'List B (Jode wale A\'zaa): Woh body parts jo 2-2 hote hain — maslan عَيْن (aankh), أُذُن (kaan), يَد (haath), رِجْل / قَدَم (paon), رُكْبَة (ghutna).',
-              'List C (Mutafarriq Alfaz): شَمْس (sooraj), سَمَاء (aasman — asal سَمَاو), أَرْض (zameen), نَفْس (jaan/nafs), حَرْب (jang), دَار (ghar), عَصَا (laathi).'
+              'List A (4 Categories): (1) Hawaon ke naam, (2) Sharab ke naam, (3) Aag ke naam, (4) Shehron aur mulkon ke naam.',
+              'List B (Jode wale A\'zaa): Woh body parts jo 2-2 hote hain — maslan عَيْن (aankh), أُذُن (kaan), يَد (haath), رِجْل / قَدَم (paon).',
+              'List C (Mutafarriq Alfaz): شَمْس (sooraj), سَمَاء (aasman), أَرْض (zameen), نَفْس (jaan/nafs), حَرْب (jang), دَار (ghar), عَصَا (laathi).'
             ],
             table: {
               headers: ['Sama\'i Category', 'Ma\'ani', 'Misaal (Arabi)'],
               arabicCols: [2],
               rows: [
-                ['Hawayein, Sharab, Aag, Shehar/Mulk', 'Wind, Wine, Fire, Cities/Countries', 'رِيح ، صَرْصَر ، خَمْر ، سَعِير ، مِصْر'],
+                ['Hawayein, Sharab, Aag, Shehar/Mulk', 'Wind, Wine, Fire, Cities/Countries', 'Categories only'],
                 ['Jode wale A\'zaa', 'Eyes, Ears, Hands, Feet', 'عَيْن ، أُذُن ، يَد ، قَدَم'],
                 ['Mutafarriq Sama\'i Mo\'nas', 'Sun, Sky, Earth, Soul, War, Home, Stick', 'شَمْس ، سَمَاء ، أَرْض ، نَفْس ، حَرْب ، دَار ، عَصَا']
               ]
@@ -508,14 +507,13 @@ window.MODULE_CONTENT[2] = {
 
     7: {
       notes: {
-        summary: "جَمْع ki 2 qismein: جَمْع سَالِم (formula wali / sound plural) vs جَمْع مُكَسَّر / جَمْع تَكْسِير (broken plural) — aur -āt ending wale Jama Mukassar traps!",
+        summary: "جَمْع ki 2 qismein: جَمْع سَالِم (formula wali / sound plural) vs جَمْع مُكَسَّر (broken plural) aur unke mashhoor patterns!",
         sections: [
           {
-            title: '1. Jama ki Do Qismein (Salim vs Mukassar / Takseer)',
+            title: '1. Jama ki Do Qismein (Salim vs Mukassar)',
             points: [
               'جَمْع سَالِم (Sound Plural): Wahid Ism sahi-salim (toote baghair) rehta hai aur aakhir mein formula lagta hai.',
-              'جَمْع مُكَسَّر ya جَمْع تَكْسِير (Broken Plural): Wahid Ism ko tod kar naya wazan banaya jata hai. Iska koi universal formula nahi — lughat aur Arabon ke istemal se yaad karni hoti hai.',
-              'Mashhoor Trap: أَوْقَات (وَقْت) aur أَصْوَات (صَوْت) ke aakhir mein ـَات hone ke bawajood yeh Jama Salim Mo\'nas NAHI — balki Jama Mukassar (أَفْعَال ke wazan par: و ق ت -> أَوْقَات، ص و ت -> أَصْوَات) hain!'
+              'جَمْع مُكَسَّر (Broken Plural): Wahid Ism ko tod kar naya wazan banaya jata hai. Iska koi universal formula nahi — lughat aur Arabon ke istemal se yaad karni hoti hai.'
             ]
           },
           {
@@ -528,7 +526,7 @@ window.MODULE_CONTENT[2] = {
               arabicCols: [],
               rows: [
                 ['فُعُول', 'قَلْب (قُلُوب) · بَيْت (بُيُوت) · قَبْر (قُبُور) · أَمْر (أُمُور) · وَجْه (وُجُوه)'],
-                ['أَفْعَال', 'بَاب (أَبْوَاب) · سَبَب (أَسْبَاب) · شَكْل (أَشْكَال) · قِسْم (أَقْسَام) · وَقْت (أَوْقَات) · صَوْت (أَصْوَات) · طِفْل (أَطْفَال)'],
+                ['أَفْعَال', 'بَاب (أَبْوَاب) · سَبَب (أَسْبَاب) · شَكْل (أَشْكَال) · قِسْم (أَقْسَام) · طِفْل (أَطْفَال)'],
                 ['فِعَال', 'كَرِيم (كِرَام) · شَدِيد (شِدَاد) · طَوِيل (طِوَال) · غَلِيظ (غِلَاظ) · جَبَل (جِبَال) · بَحْر (بِحَار) · عَبْد (عِبَاد) · رَجُل (رِجَال)'],
                 ['مَفَاعِل', 'مَسْجِد (مَسَاجِد) · مَدْرَسَة (مَدَارِس) · مَذْهَب (مَذَاهِب) · مَنْظَر (مَنَاظِر)'],
                 ['فُعَلَاء / أَفْعِلَاء', 'عَالِم (عُلَمَاء) · شَهِيد (شُهَدَاء) · نَبِيّ (أَنْبِيَاء) · وَلِيّ (أَوْلِيَاء) · أُذُن (آذَان)']
@@ -741,11 +739,11 @@ window.MODULE_CONTENT[2] = {
         {
           id: 'l8_q8',
           tag: 'Lesson 8 · Vowel Precision Trap (مُسْلِمَيْنِ vs مُسْلِمِينَ)',
-          prompt: "Surah Al-Ahzab mein 'اَلْمُسْلِمِينَ' aur ek doosri jagah 'مُسْلِمَيْنِ' (Surah Al-Baqarah 2:128) — dono mein farq kya hai?",
+          prompt: "Dono alfaaz 'مُسْلِمِينَ' aur 'مُسْلِمَيْنِ' ke adad mein buniyadi farq kya hai?",
           arabic: 'مُسْلِمِينَ  ·  مُسْلِمَيْنِ',
           options: ["Dono Jama Salim Muzakkar hain", "Pehla 3+ (Jama), doosra 2 (Dual)", "Pehla Dual, doosra Jama hai", "Pehla Muzakkar, doosra Mo'nas"],
           answer: 1,
-          explanation: 'Surah Al-Baqarah 2:128 mein Ibrahim (AS) ne 2 afrad (apne aur Ismail AS) ke liye مُسْلِمَيْنِ (Dual) farmaya; jabki مُسْلِمِينَ (Plural) 3+ ke liye hai!'
+          explanation: 'Ending ki aawaz farq batati hai: ـَيْنِ (ayni) = Musanna (2), aur ـِينَ (īna) = Jama Salim Muzakkar (3 ya zyada)!'
         },
         {
           id: 'l8_q9',
@@ -922,7 +920,7 @@ window.MODULE_CONTENT[2] = {
               'Kabhi ال ka لْ saaf parha jata hai (اَلْقَمَر, اَلْكِتَاب) aur kabhi لْ khamoosh reh kar agle harf par تَشْدِيد aa jati hai (اَلشَّمْس, اَلرَّجُل, اَلدَّار).',
               'حُرُوفِ قَمَرِی (14 Huroof — Jahan لْ parha jata hai): Ustad ka diya hua yaad karne ka jumla: حَق کا خَوْف عَجَب غَم ہے — Urdu harf گ aur بھاری حروف nahi balki Arabi ke yeh 14 huroof: ا، ب، ج، ح، خ، ع، غ، ف، ق، ك، م، و، ه، ي (مثال: اَلْقَمَر).',
               'حُرُوفِ شَمْسِی (Baaki 14 Huroof — Jahan لْ nahi parha jata, agle harf par Shadd aati hai): ت، ث، د، ذ، ر، ز، س، ش، ص، ض، ط، ظ، ل، ن (مثال: اَلشَّمْس).',
-              'ال ke 2 Ma\'ani: (1) Khaas karna (English "The" ki tarah — maslan الْمَدِينَةُ = woh khaas shehar), (2) Tamam / Istighraq — jaise الْإِنْسَانُ (tamam insaan) ya الْحَمْدُ (har qism ki tareef).'
+              'ال ke 2 Ma\'ani: (1) Khaas karna (English "The" ki tarah — maslan الْمَدِينَةُ = woh khaas shehar), (2) Tamam / poori jins — jaise الْإِنْسَانُ (tamam insaan) ya الْحَمْدُ (har qism ki tareef).'
             ],
             table: {
               headers: ['Qism', 'Tadad', 'Laam ka Hukm', 'Misaal'],
@@ -989,7 +987,7 @@ window.MODULE_CONTENT[2] = {
           arabic: 'اَلْحَمْدُ  ·  إِنَّ الْإِنْسَانَ',
           options: ["Ek khaas insaan / ek tareef", "Poori jins / tamam afraad", "Sirf Musanna (2) ke liye", "Sirf sawal banane ke liye"],
           answer: 1,
-          explanation: 'اَلْ ke 2 ahem istemal: (1) kisi cheez ko khaas ("The") banana, (2) poori jins / tamam afraad (Istighraq: ALL mankind / ALL praise)!'
+          explanation: 'اَلْ ke 2 mote istemal: (1) kisi cheez ko khaas ("The") banana, (2) poori jins / tamam afraad ("saari / tamam" — jaise "The cow gives milk").'
         },
         {
           id: 'l10_q7',
