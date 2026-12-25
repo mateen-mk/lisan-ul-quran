@@ -254,7 +254,7 @@ window.MODULE_CONTENT[4] = {
             'Dono par ek saath'
           ],
           answer: 1,
-          explanation: 'Double emphasis ke liye لَامِ مُزَحْلَقَة (لَـ) إِنَّ ki Khabar par aata hai: إِنَّ اللّٰهَ لَغَفُورٌ رَّحِيمٌ!'
+          explanation: 'Double emphasis ke liye لَامِ تَأْكِيد (لَـ) إِنَّ ki Khabar par aata hai: إِنَّ اللّٰهَ لَغَفُورٌ رَّحِيمٌ!'
         },
         {
           id: 'l29_q9',
@@ -823,12 +823,12 @@ window.MODULE_CONTENT[4] = {
         },
         {
           id: 'l33_q7',
-          tag: 'Lesson 33 · أَ vs هَلْ in Negative Questions',
-          prompt: "Surah Ash-Sharh 'أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ' mein 'هَلْ' ke bajaye 'أَ' (Hamza-tul-Istifham) kyun aaya?",
-          arabic: 'أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ',
-          options: ["هَلْ manfi mein nahi aata", "أَ sirf Mazi par aata hai", "هَلْ sirf Ism par aata hai", "Dono ek jaise hi aate hain"],
+          tag: 'Lesson 33 · أَ vs هَلْ in Yes/No Questions',
+          prompt: "Jumle 'هٰذَا قَلَمٌ' ko haan/na wala sawal ('Kya yeh qalam hai?') banane ke liye 'أَهٰذَا قَلَمٌ' aur 'هَلْ هٰذَا قَلَمٌ' mein kya farq hai?",
+          arabic: 'أَهٰذَا قَلَمٌ   ·   هَلْ هٰذَا قَلَمٌ',
+          options: ["Dono se ek hi sawal banta hai", "أَ sirf Mazi par aata hai", "هَلْ sirf Ism par aata hai", "أَ ka jawab sirf 'nahi' hai"],
           answer: 0,
-          explanation: 'Manfi (negative) sawal (أَلَمْ، أَلَيْسَ، أَلَا) sirf أَ se banta hai — هَلْ manfi jumle par nahi aata!'
+          explanation: "أَ (Hamza-tul-Istifham) aur هَلْ dono Huroof-e-Istifham hain aur haan/na (نَعَمْ / لَا) wale sawal ke liye dono istemal kiye ja sakte hain!"
         },
         {
           id: 'l33_q8',
@@ -901,12 +901,12 @@ window.MODULE_CONTENT[4] = {
       },
       {
         id: 'm4_c4',
-        tag: 'Lesson 29 · Lam-ul-Muzahlaqah',
-        prompt: "Jumle 'لَزَيْدٌ صَالِحٌ' mein jab 'إِنَّ' shuru mein aata hai to 'لَـ' (Lam-e-Ta'keed) Khabar par kyun chala jata hai (إِنَّ زَيْدًا لَصَالِحٌ)?",
+        tag: "Lesson 29 · Laam-e-Ta'keed Placement",
+        prompt: "Jumle 'لَزَيْدٌ صَالِحٌ' mein jab 'إِنَّ' shuru mein aata hai to 'لَـ' (Laam-e-Ta'keed) Khabar par kyun chala jata hai (إِنَّ زَيْدًا لَصَالِحٌ)?",
         arabic: 'إِنَّ زَيْدًا لَصَالِحٌ',
         options: ["Do ta'keedein ikhatti nahi hotin", "لَـ yahan Harf-e-Jarr hai", "زَيْدًا Ghair-Munsarif naam hai", "Tarjuma sawaliya banana tha"],
         answer: 0,
-        explanation: 'إِنَّ aur لَـ dono ta\'keed ke liye hain; isliye لَـ phisal kar (مُزَحْلَقَة) Khabar par chala jata hai (jaise إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ).'
+        explanation: "إِنَّ aur لَـ dono ta'keed ke liye hain; isliye jab double zor banana ho to إِنَّ shuru mein aur لَامِ تَأْكِيد aage Khabar par jata hai (jaise إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ)."
       },
       {
         id: 'm4_c5',
