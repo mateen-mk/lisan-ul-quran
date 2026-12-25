@@ -53,7 +53,7 @@ window.COURSE_DATA = {
       "number": 1,
       "moduleId": 1,
       "topic": "Arabic Alphabets ka Ta'aruf",
-      "summaryRomanUrdu": "Arabi ke 28/29 huroof-e-tahajji aur buniyadi makharij ka ta'aruf.",
+      "summaryRomanUrdu": "Arabi ke 28 huroof-e-tahajji aur buniyadi makharij ka ta'aruf.",
       "title": "Lesson 1 | Intro to Arabic Alphabets | Lisan ul Quran Level 1 | Rawalpindi 2025 | Ustad Amir Sohail",
       "duration": "42:59",
       "durationSeconds": 2579,
@@ -499,7 +499,8 @@ window.COURSE_DATA = {
       "duration": "49:52",
       "durationSeconds": 2992,
       "videoId": "Py65vLVQgtI",
-      "url": "https://www.youtube.com/watch?v=Py65vLVQgtI"
+      "url": "https://www.youtube.com/watch?v=Py65vLVQgtI",
+      "notVerifiedAgainstLecture": true
     },
     {
       "number": 42,
@@ -521,7 +522,8 @@ window.COURSE_DATA = {
       "duration": "46:05",
       "durationSeconds": 2765,
       "videoId": "M26m5s_FamQ",
-      "url": "https://www.youtube.com/watch?v=M26m5s_FamQ"
+      "url": "https://www.youtube.com/watch?v=M26m5s_FamQ",
+      "notVerifiedAgainstLecture": true
     },
     {
       "number": 44,
@@ -609,7 +611,8 @@ window.COURSE_DATA = {
       "duration": "47:46",
       "durationSeconds": 2866,
       "videoId": "fuTjgk95FU8",
-      "url": "https://www.youtube.com/watch?v=fuTjgk95FU8"
+      "url": "https://www.youtube.com/watch?v=fuTjgk95FU8",
+      "notVerifiedAgainstLecture": true
     },
     {
       "number": 52,
@@ -642,7 +645,8 @@ window.COURSE_DATA = {
       "duration": "45:21",
       "durationSeconds": 2721,
       "videoId": "OgIgoPRaxrc",
-      "url": "https://www.youtube.com/watch?v=OgIgoPRaxrc"
+      "url": "https://www.youtube.com/watch?v=OgIgoPRaxrc",
+      "notVerifiedAgainstLecture": true
     },
     {
       "number": 55,
@@ -675,7 +679,8 @@ window.COURSE_DATA = {
       "duration": "46:00",
       "durationSeconds": 2760,
       "videoId": "D95jigo2eiA",
-      "url": "https://www.youtube.com/watch?v=D95jigo2eiA"
+      "url": "https://www.youtube.com/watch?v=D95jigo2eiA",
+      "notVerifiedAgainstLecture": true
     },
     {
       "number": 58,
@@ -686,7 +691,8 @@ window.COURSE_DATA = {
       "duration": "43:20",
       "durationSeconds": 2600,
       "videoId": "lyx31PISgKQ",
-      "url": "https://www.youtube.com/watch?v=lyx31PISgKQ"
+      "url": "https://www.youtube.com/watch?v=lyx31PISgKQ",
+      "notVerifiedAgainstLecture": true
     },
     {
       "number": 59,
@@ -697,7 +703,8 @@ window.COURSE_DATA = {
       "duration": "47:33",
       "durationSeconds": 2853,
       "videoId": "thNDxVIWbBU",
-      "url": "https://www.youtube.com/watch?v=thNDxVIWbBU"
+      "url": "https://www.youtube.com/watch?v=thNDxVIWbBU",
+      "notVerifiedAgainstLecture": true
     },
     {
       "number": 60,
