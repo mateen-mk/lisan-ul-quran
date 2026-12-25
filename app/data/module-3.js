@@ -810,7 +810,7 @@ window.MODULE_CONTENT[3] = {
               'Khadi / Ulti Harakat Rule: Khadi zabar, khadi zer aur ulti pesh jab agle harf se mila kar parhi jayein to SEEDHI ho jati hain — maslan هٰذِهِ الْبِنْتُ mila kar هٰذِهـِ الْبِنْتُ parhi jayegi.',
               'Alert (Sound vs Harakat Trap): هٰؤُلَاءِ الْمُسْلِمُونَ mein نَ par zabar dekh kar Mansoob na samajh lena — Jama Salim ki aawaz ـُونَ Marfoo\' hai!',
               'Balaghat Rule: Kabhi qareeb ki cheez ki azmat ki wajah se ba\'eed ka ishara istemal hota hai — jaise ذٰلِكَ الْكِتَابُ (Surah Al-Baqarah = "Yeh azmat wali kitaab") aur تِلْكَ حُدُودُ اللّٰهِ ("Yeh Allah ki hadein").',
-              'Ghair-Aaqil Jama + Exception: Qayda wahi hai (هٰذِهِ الْكُتُبُ, إِنَّ هٰذِهِ الْقُلُوبَ, تِلْكَ الْأَبْوَابُ). Quran mein ek khas balaghat exception تِلْكَ الرُّسُلُ (aaqil jama ke liye تِلْكَ) aayi hai, jise arab shura bhi kabhi kabhi istemal karte thay.'
+              'Ghair-Aaqil Jama + Exception: Qayda wahi hai (هٰذِهِ الْكُتُبُ, إِنَّ هٰذِهِ الْقُلُوبَ, تِلْكَ الْأَبْوَابُ). Quran mein ek khas balaghat exception تِلْكَ الرُّسُلُ (aaqil jama ke liye تِلْكَ) aayi hai.'
             ]
           }
         ]
