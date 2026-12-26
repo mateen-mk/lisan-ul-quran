@@ -1170,7 +1170,7 @@ window.MODULE_CONTENT[3] = {
             title: '1. Hadith "لَا تَزُولُ قَدَمَا ابْنِ آدَمَ" mein Teen Golden Points',
             points: [
               '1) Noon Drop + Hamzatul-Wasl: قَدَمَانِ (do paon) Muzaf bana to Noon gir kar قَدَمَا reh gaya. Agla lafz اِبْنِ hai jis ka shuru wala اِ ہَمْزَۃُ الْوَصْل hai (اِسْم ki tarah), lehaza mila kar "قَدَمَا ابْنِ" parhenge — "قَدَمَا اِبْنِ" nahi!',
-              '2) Ghair-Munsarif Rule: 6 Anbiya (مُحَمَّد، صَالِح، شُعَيْب، هُود، نُوح، لُوط) ke ilawa baaki tamam Anbiya ke naam غَيْر مُنْصَرِف hain (no Tanween, no Zer)! Lehaza آدَمَ Muzaf Ilaih Majroor hone ke bawajood zabar ke saath آدَمَ parha gaya (زَيْنَبُ / زَيْنَبَ / زَيْنَبَ ki tarah).',
+              '2) آدَمَ: Hadith mein آدَمَ (bina tanween, zabar ke saath) اِبْنِ ka Muzaf Ilaih hai.',
               '3) Dilon ka Zang Utaarne ka Nuskha: Hadith mein ek paichida aur ek sada Izaafi aaya — كَثْرَةُ ذِكْرِ الْمَوْتِ وَتِلَاوَةُ الْقُرْآنِ ("Maut ki yaad ki kasrat aur Quran ki tilawat" — تِلَاوَت ke asl ma\'ani: samajh kar follow karna).'
             ]
           },
@@ -1562,7 +1562,7 @@ window.MODULE_CONTENT[3] = {
             points: [
               '6) فِي (mein / in): Maslan فِي الْمَسْجِدِ، فِي السَّمَاءِ، فِي لَيْلَةِ الْقَدْرِ، فِي سَبِيلِ اللّٰهِ، فِي أَمَانِ اللّٰهِ.',
               '7 & 8) عَنْ aur مِنْ (dono ka ma\'ani "se / from"): Maslan عَنْ أَنَسٍ، عَنْ عَائِشَةَ (Ghair-Munsarif zabar!), عَنْ ذِكْرِ اللّٰهِ، مِنَ الْمَدِينَةِ.',
-              'Golden Point (Iltiqa-us-Sakinain — Do Sakin Milana): Jab pehle lafz ka aakhiri harf sakin ho aur doosre ka pehla sakin (Hamzatul-Wasl ke baad), to pehle sakin ko ZER de kar milate hain — maslan عَنِ الْفَحْشَاءِ.',
+              'Golden Point (Do Sakin Milana): Jab pehle lafz ka aakhiri harf sakin ho aur doosre ka pehla sakin (Hamzatul-Wasl ke baad), to pehle sakin ko ZER de kar milate hain — maslan عَنِ الْفَحْشَاءِ.',
               'Golden Exception (مِنْ): مِن ke نْ sakin ko hamesha ZABAR de kar milate hain (zer nahi!): مِنَ الْمَدِينَةِ، مِنَ الْمَسْجِدِ، مِنَ السَّمَاءِ!'
             ],
             table: {
@@ -1687,7 +1687,7 @@ window.MODULE_CONTENT[3] = {
             points: [
               'Kul 10 mein se sirf 7 Huroof-e-Jarr Zamaair ke saath istemal hote hain: Set 1 ke SIRF 2 (بِـ aur لِـ — تَـ, وَ, كَـ kabhi nahi!), aur Set 2 ke POORE 5 (فِي، عَنْ، مِنْ، إِلٰى، عَلٰى).',
               'Kyunki Harf-e-Jarr aakhiri lafz ko Majroor karta hai, is liye inke saath hamesha 14 مَجْرُور ضَمَائِر (ـهُ... ـنَا) hi aati hain! (Aur ـهُ / ـهُمْ ki wahi 4 harakat / هِمْ rules laagu honge).',
-              'Noon-e-Wiqayah Golden Point ("Zer ka Jhagra"): عَنْ aur مِنْ apne نْ par zer nahi lena chahte, jabke يَا مُتَكَلِّم har haal mein zer mangti hai! Do lafzon mein zer ke jhagre ko suljhane ke liye beech mein ek نِ (Noon) aa jata hai: عَنْ + نِ + ي = عَنِّي aur مِنْ + نِ + ي = مِنِّي!',
+              'Golden Point ("Zer ka Jhagra"): عَنْ aur مِنْ apne نْ par zer nahi lena chahte, jabke يَا مُتَكَلِّم har haal mein zer mangti hai! Do lafzon mein zer ke jhagre ko suljhane ke liye beech mein ek نِ (Noon) aa jata hai: عَنْ + نِ + ي = عَنِّي aur مِنْ + نِ + ي = مِنِّي!',
               'فِي / إِلٰى / عَلٰى + يَا: Jab pehle hi ي ho (فِي، إِلٰى، عَلٰى), to يْ sakin par zer nahi balki Zabar wali يَ ke saath merge ho kar Shadd ban jati hai: فِيَّ، إِلَيَّ، عَلَيَّ!',
               'Golden Point (Majroor Zamaair ki 2 Jaghein): Arabi zaban mein 14 Majroor Zamaair SIRF 2 jagah istemal hoti hain — (1) اِسْم ke saath (Muzaf Ilaih, maslan رَبِّي), aur (2) حُرُوفِ جَارَّہ ke saath (maslan فِيهِ، لَكُمْ)!'
             ],

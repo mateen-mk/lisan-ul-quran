@@ -151,14 +151,14 @@ window.MODULE_CONTENT[5] = {
 
     35: {
       notes: {
-        summary: "Explicit Fa'il ke saath 6-sentence drill, Wahid Feil + Iltiqa-us-Sakinain (ذَهَبَتِ الْمُسْلِمَةُ), aur 7 Ma'rifa mein se kaun Fa'il ban sakta hai.",
+        summary: "Explicit Fa'il ke saath 6-sentence drill, Wahid Feil + do sakin milana (ذَهَبَتِ الْمُسْلِمَةُ), aur 7 Ma'rifa mein se kaun Fa'il ban sakta hai.",
         sections: [
           {
             title: '1. Hadith intro aur Wahid Feil ka Qanoon (6-Sentence Drill)',
             points: [
               'Hadith: أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً إِذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ وَإِذَا فَسَدَتْ فَسَدَ الْجَسَدُ كُلُّهُ ("Suno! Jism mein ek gosht ka tukra hai; jab woh durust ho jaye to saara jism durust ho jata hai") — أَلَا tawajjo dilane ("Suno/Khabardar") ke liye aata hai.',
               'Golden Rule (Bahar wala Fa\'il): Jab Fa\'il bahar (explicit Ism ki shakl mein) maujood ho, chahe woh Wahid, Musanna ya Jama ho, Feil hamesha WAHID (ذَهَبَ ya ذَهَبَتْ) rehta hai! Feil sirf GENDER (Muzakkar/Mo\'nas) match karta hai, NUMBER nahi.',
-              'Iltiqa-us-Sakinain: ذَهَبَتْ ke تْ par sukun aur اَلْمُسْلِمَةُ ke اَلْـ par sukun — jab do sakin ikhatte aa jayein to parhne ke liye تْ par ZER laga dete hain: ذَهَبَتِ الْمُسْلِمَةُ.'
+              'Do Sakin Milana: ذَهَبَتْ ke تْ par sukun aur اَلْمُسْلِمَةُ ke اَلْـ par sukun — jab do sakin ikhatte aa jayein to parhne ke liye تْ par ZER laga dete hain: ذَهَبَتِ الْمُسْلِمَةُ.'
             ],
             table: {
               headers: ['Gender / Number', 'Explicit Fa\'il Jumla', 'Feil ka Asul'],
@@ -167,7 +167,7 @@ window.MODULE_CONTENT[5] = {
                 ['Wahid Muzakkar', 'ذَهَبَ الْمُسْلِمُ', 'Feil Wahid Muzakkar + Fa\'il Marfoo\''],
                 ['Musanna Muzakkar', 'ذَهَبَ الْمُسْلِمَانِ', 'Fa\'il Musanna, magar Feil WAHID hi raha!'],
                 ['Jama Muzakkar', 'ذَهَبَ الْمُسْلِمُونَ', 'Fa\'il Jama, magar Feil WAHID hi raha!'],
-                ['Wahid Mo\'nas', 'ذَهَبَتِ الْمُسْلِمَةُ', 'تْ par sukun se Iltiqa-us-Sakinain ki Zer (تِ)'],
+                ['Wahid Mo\'nas', 'ذَهَبَتِ الْمُسْلِمَةُ', 'تْ par sukun se do sakin milane ki Zer (تِ)'],
                 ['Musanna Mo\'nas', 'ذَهَبَتِ الْمُسْلِمَتَانِ', 'Feil Wahid Mo\'nas + Fa\'il Musanna'],
                 ['Jama Mo\'nas', 'ذَهَبَتِ الْمُسْلِمَاتُ', 'Feil Wahid Mo\'nas + Fa\'il Jama (ـَاتُ)']
               ]
@@ -298,13 +298,12 @@ window.MODULE_CONTENT[5] = {
 
     36: {
       notes: {
-        summary: "Ilm-us-Sarf vs Nahw, aur Feil Mazi ki mukammal 14-seeghon ki Gardaan (Fa'il bataur Zameer + Golden Note on forms 6–14).",
+        summary: "Feil Mazi ki mukammal 14-seeghon ki Gardaan (Fa'il bataur Zameer + Golden Note on forms 6–14).",
         sections: [
           {
-            title: '1. Hadith, Muta\'alliq in Jumla Feiliyah, aur Sarf vs Nahw',
+            title: '1. Hadith aur Muta\'alliq in Jumla Feiliyah',
             points: [
-              'Hadith (7 log Arsh ke saye mein): رَجُلٌ قَلْبُهُ مُعَلَّقٌ فِي الْمَسَاجِدِ aur شَابٌّ نَشَأَ فِي عِبَادَةِ اللّٰهِ — yahan نَشَأَ Feil hai (iske andar chhupa hua هُوَ Fa\'il hai) aur فِي عِبَادَةِ اللّٰهِ Jumla Feiliyah mein bhi بطورِ مُتَعَلِّق aaya hai!',
-              'Sarf vs Nahw: Lafz ki andarooni shaklein aur gardaan (تَصْرِيف — jaise ذَهَبَ se ذَهَبَا / ذَهَبُوا) seekhne ko عِلْمُ الصَّرْف kehte hain; jabki jumle mein lafzon ke jod aur aakhiri I\'raab ko عِلْمُ النَّحْو kehte hain.'
+              'Hadith (7 log Arsh ke saye mein): رَجُلٌ قَلْبُهُ مُعَلَّقٌ فِي الْمَسَاجِدِ aur شَابٌّ نَشَأَ فِي عِبَادَةِ اللّٰهِ — yahan نَشَأَ Feil hai (iske andar chhupa hua هُوَ Fa\'il hai) aur فِي عِبَادَةِ اللّٰهِ Jumla Feiliyah mein bhi بطورِ مُتَعَلِّق aaya hai!'
             ]
           },
           {
@@ -448,8 +447,7 @@ window.MODULE_CONTENT[5] = {
             points: [
               'مَفْعُول (Maf\'ool): Woh Ism jis par kaam waqe\' ho (Object). Iska CNG kuch bhi ho sakta hai, lekin STATUS HAMESHA MANSOOB hota hai (Mansoob hone ki Wajah #3)!',
               'Urdu Tarjuma Tarteeb: Fa\'il (ne) -> Maf\'ool (ko) -> Muta\'alliq -> Feil! Misaal: خَلَقَ اللّٰهُ الْإِنْسَانَ مِنْ طِينٍ = "Allah ne insaan ko mitti se paida kiya".',
-              'I\'raab Power (Tarteeb Badalne Par Bhi Meaning Pakka): نَصَرَ زَيْدٌ حَامِدًا ("Zaid ne Hamid ki madad ki") vs نَصَرَ زَيْدًا حَامِدٌ ("Hamid ne Zaid ki madad ki") — chahe Maf\'ool pehle likhein ya baad mein, Marfoo\' (pesh) hi Fa\'il aur Mansoob (zabar) hi Maf\'ool rehta hai!',
-              'Ahem Note (اَلْمُتَعَدِّي إِلٰى مَفْعُولَيْنِ): Kuch af\'al ko baat poori karne ke liye DO (2) Maf\'ool chahiye hote hain, aur DONO Mansoob hote hain — maslan جَعَلَ اللّٰهُ الْأَرْضَ فِرَاشًا ("Allah ne zameen ko farsh banaya"), جَعَلَ اللّٰهُ السَّمَاءَ بِنَاءً ("aasman ko chhat banaya"), aur حَسِبَ حَامِدٌ مَحْمُودًا عَالِمًا ("Hamid ne Mahmood ko aalim gumaan kiya").'
+              'I\'raab Power (Tarteeb Badalne Par Bhi Meaning Pakka): نَصَرَ زَيْدٌ حَامِدًا ("Zaid ne Hamid ki madad ki") vs نَصَرَ زَيْدًا حَامِدٌ ("Hamid ne Zaid ki madad ki") — chahe Maf\'ool pehle likhein ya baad mein, Marfoo\' (pesh) hi Fa\'il aur Mansoob (zabar) hi Maf\'ool rehta hai!'
             ],
             table: {
               headers: ['Jumla Feiliyah', 'Feil', 'Fa\'il (Marfoo\')', 'Maf\'ool (Mansoob)', 'Urdu Tarjuma'],
@@ -457,8 +455,7 @@ window.MODULE_CONTENT[5] = {
               rows: [
                 ['نَصَرَ زَيْدٌ حَامِدًا', 'نَصَرَ', 'زَيْدٌ', 'حَامِدًا', 'Zaid ne Hamid ki madad ki'],
                 ['نَصَرَ زَيْدًا حَامِدٌ', 'نَصَرَ', 'حَامِدٌ', 'زَيْدًا', 'Hamid ne Zaid ki madad ki'],
-                ['ظَلَمْنَا أَنْفُسَنَا', 'ظَلَمَ', 'نَا', 'أَنْفُسَنَا', 'Hum ne apni jaanon par zulm kiya'],
-                ['جَعَلَ اللّٰهُ الْأَرْضَ فِرَاشًا', 'جَعَلَ', 'اللّٰهُ', 'اَلْأَرْضَ + فِرَاشًا', 'Allah ne zameen ko farsh banaya']
+                ['ظَلَمْنَا أَنْفُسَنَا', 'ظَلَمَ', 'نَا', 'أَنْفُسَنَا', 'Hum ne apni jaanon par zulm kiya']
               ]
             }
           }
@@ -568,7 +565,7 @@ window.MODULE_CONTENT[5] = {
 
     38: {
       notes: {
-        summary: "Maf'ool 6-form drill (Feil Mo'nas nahi hota!), 14 Attached Mansoob Zamaair on Feil (نَصَرَنِي + Noon-e-Wiqayah), aur نَصَرُوهُ / نَصَرْتُمُوهُ ke 2 Golden Points.",
+        summary: "Maf'ool 6-form drill (Feil Mo'nas nahi hota!), 14 Attached Mansoob Zamaair on Feil (نَصَرَنِي), aur نَصَرُوهُ / نَصَرْتُمُوهُ ke 2 Golden Points.",
         sections: [
           {
             title: '1. Hadith intro aur 6-Form Maf\'ool Drill',
@@ -582,7 +579,7 @@ window.MODULE_CONTENT[5] = {
             title: '2. Feil par 14 Mansoob Zamaair + 2 Golden Points',
             points: [
               'Jab Maf\'ool koi Pronoun ho to woh Feil ke saath 14 Mansoob Zamaair (ـهُ... ـنَا) ki shakl mein jud jata hai: نَصَرَهُ، نَصَرَهُمَا، نَصَرَهُمْ، نَصَرَهَا، نَصَرَهُمَا، نَصَرَهُنَّ، نَصَرَكَ، نَصَرَكُمَا، نَصَرَكُمْ، نَصَرَكِ، نَصَرَكُمَا، نَصَرَكُنَّ، نَصَرَنِي، نَصَرَنَا.',
-              'نُونِ وِقَايَة (Noon-e-Wiqayah): نَصَرَنِي ("Usne meri madad ki") mein ـي se pehle نِ lagta hai kyunki Feil "mizaaj ka tez" hai — woh apne aakhiri letter par Zabar ke bajaye Zer (نَصَرِي ❌) bardasht nahi karta!',
+              'نَصَرَنِي ("Usne meri madad ki") mein ـي se pehle نِ lagta hai kyunki Feil "mizaaj ka tez" hai — woh apne aakhiri letter par Zabar ke bajaye Zer (نَصَرِي ❌) bardasht nahi karta!',
               'Golden Point #1 (#3 + Zameer): نَصَرُوا / ضَرَبُوا ke baad jab Zameer jude to aakhiri silent Alif gir jata hai: ضَرَبُوا حَامِدًا (Alif ke saath), lekin ضَرَبُوهُ (Alif gir gaya!).',
               'Golden Point #2 (#9 + Zameer): نَصَرْتُمْ / ضَرَبْتُمْ ke baad Zameer jodne par تُمْ ke baad ek lambi و (تُمُو) barh jati hai: ضَرَبْتُمُوهُ ("Tum sab ne usko mara")!'
             ],
@@ -709,7 +706,7 @@ window.MODULE_CONTENT[5] = {
             title: '2. 3-Step Analysis Method + Quran/Hadith & Mashq',
             points: [
               'Step 1: Har kalime ko pehchanein (Ism / Feil / Harf). Step 2: Murakkabaat-e-Naaqisa (Izaafi / Tauseefi / Ishaari / Jaari) alag karein. Step 3: Feil + Fa\'il + Maf\'ool + Muta\'alliq tay kar ke tarjuma karein.',
-              'Muta\'alliq Rule: Feil Lazim ho to Muta\'alliq Fa\'il ke baad aata hai (جَلَسَ زَيْدٌ عَلَى الْكُرْسِيِّ), aur Feil Muta\'addi ho to Muta\'alliq Maf\'ool ke baad aata hai (ضَرَبَ أُسَامَةُ إِبْرَاهِيمَ بِالسَّوْطِ — "Usama ne Ibrahim ko kore se mara").',
+              'Muta\'alliq Rule: Feil Lazim ho to Muta\'alliq Fa\'il ke baad aata hai (جَلَسَ زَيْدٌ عَلَى الْكُرْسِيِّ), aur Feil Muta\'addi ho to Muta\'alliq Maf\'ool ke baad aata hai.',
               'Hadith ka Tajziya (Analysis): لَعَنَ اللّٰهُ الْيَهُودَ وَالنَّصَارَى اتَّخَذُوا قُبُورَ أَنْبِيَائِهِمْ مَسَاجِدَ ("Allah ki la\'nat ho Yahood o Nasara par, unhon ne apne anbiya ki qabron ko masjid bana liya") — Yahan قُبُورَ Maf\'ool #1 (Mansoob) + Muzaf, أَنْبِيَائِهِمْ Muzaf Ilaihi (Majroor) + هِمْ, aur مَسَاجِدَ Maf\'ool #2 (Mansoob bina Tanween kyunki Ghair-Munsarif hai!).'
             ],
             table: {
@@ -718,7 +715,6 @@ window.MODULE_CONTENT[5] = {
               rows: [
                 ['قَرَأَ زَيْدٌ سُورَةً مِنَ الْقُرْآنِ', 'قَرَأَ (Feil) · زَيْدٌ (Fa\'il) · سُورَةً (Maf\'ool) · مِنَ الْقُرْآنِ (Muta\'alliq)', 'Zaid ne Quran se ek surah parhi'],
                 ['رَضِيَ اللّٰهُ عَنْهُ', 'رَضِيَ (Feil) · اللّٰهُ (Fa\'il) · عَنْهُ (Muta\'alliq)', 'Allah un se raazi ho (Dua)'],
-                ['ضَرَبَ أُسَامَةُ إِبْرَاهِيمَ بِالسَّوْطِ', 'ضَرَبَ (Feil) · أُسَامَةُ (Fa\'il) · إِبْرَاهِيمَ (Maf\'ool) · بِالسَّوْطِ (Muta\'alliq)', 'Usama ne Ibrahim ko kore se mara'],
                 ['ذَهَبَ إِبْرَاهِيمُ مِنَ الْمَسْجِدِ إِلَى الْبَيْتِ', 'ذَهَبَ (Feil) · إِبْرَاهِيمُ (Fa\'il) · مِنَ الْمَسْجِدِ + إِلَى الْبَيْتِ (2 Muta\'alliq)', 'Ibrahim masjid se ghar ki taraf gaya']
               ]
             }
@@ -830,7 +826,7 @@ window.MODULE_CONTENT[5] = {
               'Golden Point: Murakkab-e-Ishaari, Murakkab-e-Tauseefi, aur Murakkab-e-Izaafi teeno Jumla Feiliyah mein Fa\'il (Marfoo\') aur Maf\'ool (Mansoob) dono ban sakte hain! (Murakkab-e-Jaari sirf Muta\'alliq banta hai).',
               'Misaal 1 (Tauseefi): قَرَأَ إِمَامُ الْمَسْجِدِ خُطْبَةً طَوِيلَةً ("Masjid ke imam ne ek lamba khutba parha" — Izaafi Fa\'il + Tauseefi Maf\'ool) aur ضَرَبَ الْوَلَدُ الطَّوِيلُ الْوَلَدَ الصَّغِيرَ.',
               'Misaal 2 (Ishaari): نَصَرَ هٰذَا الْوَلَدُ هٰذَا الْوَلَدَ ("Is larke ne is larke ki madad ki") — هٰذَا Mabni hai, lekin pehle الْوَلَدُ (Marfoo\') aur doosre الْوَلَدَ (Mansoob) se Fa\'il aur Maf\'ool saaf dikh rahe hain!',
-              'Misaal 3 (Izaafi + Asma-e-Khamsah): فَرِحَ أَخُو حَامِدٍ ("Hamid ka bhai khush hua" — أَخُو Marfoo\' Fa\'il) vs ضَرَبَ زَيْدٌ أَخَا حَامِدٍ ("Zaid ne Hamid ke bhai ko mara" — أَخَا Mansoob Maf\'ool!).'
+              'Misaal 3 (Izaafi): فَرِحَ أَخُو حَامِدٍ ("Hamid ka bhai khush hua" — أَخُو Marfoo\' Fa\'il) vs ضَرَبَ زَيْدٌ أَخَا حَامِدٍ ("Zaid ne Hamid ke bhai ko mara" — أَخَا Mansoob Maf\'ool!).'
             ]
           },
           {

@@ -303,7 +303,7 @@ window.MODULE_CONTENT[4] = {
             title: '2. 14 Mansoob Zamaair (Twins!) aur إِنَّ se أَنَّ Rule',
             points: [
               '14 مَنْصُوب ضَمَائِر likhne mein bilkul 14 مَجْرُور ضَمَائِر (ـهُ، ـهُمَا، ـهُمْ، ـهَا... ـي / ـيَ، ـنَا) ki hum-shakl (twins) hain! Farq sirf jagah ka hai: Majroor zamaair Ism aur Harf-e-Jarr ke saath aati hain; Mansoob zamaair SIRF 2 jagah aati hain: (1) إِنَّ aur uski family ke saath, (2) فِعْل ke saath!',
-              'إِنَّ + يَا (Mutakallim): إِنَّ kabhi Ya ki zer maan leta hai (إِنِّي) aur kabhi Noon-e-Wiqayah beech mein aata hai (إِنَّنِي). Isi tarah إِنَّنَا aur إِنَّا dono Quran mein aaye hain!',
+              'إِنَّ + يَا (Mutakallim): إِنَّ Ya ki zer maan leta hai (إِنِّي). Isi tarah إِنَّنَا aur إِنَّا dono istemal hote hain!',
               'Golden Point (إِنَّ se أَنَّ): Agar إِنَّ jumle ke SHURU mein ho to إِنَّ rehta hai (إِنَّ مُحَمَّدًا رَسُولُ اللّٰهِ); lekin agar jumle ke DARMIYAN mein aa jaye to أَنَّ ban jata hai (أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللّٰهِ) — aur kaam wahi (Mansoob karna) rehta hai!'
             ],
             table: {
@@ -311,8 +311,8 @@ window.MODULE_CONTENT[4] = {
               arabicCols: [0, 2],
               rows: [
                 ['إِنَّ + ـكَ + لَـ', 'إِنَّكَ (Mansoob Zameer)', 'وَإِنَّكَ لَعَلٰى خُلُقٍ عَظِيمٍ'],
-                ['إِنَّ + ـي', 'إِنِّي aur إِنَّنِي (dono sahih)', 'إِنِّي لَكُمْ نَذِيرٌ · إِنَّنِي أَنَا اللّٰهُ'],
-                ['إِنَّ + ـنَا', 'إِنَّنَا aur إِنَّا (dono sahih)', 'إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ'],
+                ['إِنَّ + ـي', 'إِنِّي', 'إِنِّي لَكُمْ نَذِيرٌ'],
+                ['إِنَّ + ـنَا', 'إِنَّنَا aur إِنَّا (dono sahih)', '—'],
                 ['... + إِنَّ', 'أَنَّ (Mid-sentence · Fatah on Hamza)', 'أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللّٰهِ']
               ]
             }
@@ -432,7 +432,7 @@ window.MODULE_CONTENT[4] = {
           {
             title: '1. Jumla Ismiyah ki Nafi: مَا حِجَازِيَّة (Surah Al-Qalam)',
             points: [
-              'Surah Al-Qalam (68:2): مَا أَنْتَ بِنِعْمَةِ رَبِّكَ بِمَجْنُونٍ ... وَإِنَّكَ لَعَلٰى خُلُقٍ عَظِيمٍ — Ahl-e-Hijaz Jumla Ismiyah ko manfi (negative) karne ke liye Harf مَا istemal karte hain, isay مَا حِجَازِيَّة kehte hain.',
+              'Surah Al-Qalam: مَا أَنْتَ بِنِعْمَةِ رَبِّكَ بِمَجْنُونٍ ... وَإِنَّكَ لَعَلٰى خُلُقٍ عَظِيمٍ — Ahl-e-Hijaz Jumla Ismiyah ko manfi (negative) karne ke liye Harf مَا istemal karte hain, isay مَا حِجَازِيَّة kehte hain.',
               'Amal (Effect): مَا حِجَازِيَّة Mubtada ko apna Ism ("مَا کا اِسْم") banati hai jo MARFOO\' rehta hai, aur Khabar ko apni Khabar ("مَا حِجَازِيَّة کی خَبَر") banati hai jo MANSOOB ho jati hai.',
               'Mansoob hone ki Wajah #2: Khabar of مَا حِجَازِيَّة! (Wajah #1: إِنَّ / أَنَّ aur uski behnon ka Ism). Quranic misaalein: مَا أَنْتَ مَجْنُونًا ("Aap majnoon nahi hain") aur Surah Yusuf mein مَا هٰذَا بَشَرًا ("Yeh koi bashar nahi hai").'
             ]
@@ -747,7 +747,7 @@ window.MODULE_CONTENT[4] = {
                 ['كَيْفَ', 'Kaise? (How)', 'كَيْفَ أَنْتَ؟ · كَيْفَ حَالُكَ؟', 'Jawab: أَنَا بِخَيْرٍ'],
                 ['أَيْنَ', 'Kahan? (Where)', 'أَيْنَ أَنْتَ؟ · أَيْنَ الْمَفَرُّ؟', 'Jawab: jagah / makan'],
                 ['مَتٰى · أَيَّانَ', 'Kab? (When)', 'مَتٰى نَصْرُ اللّٰهِ؟ · أَيَّانَ يَوْمُ الْقِيَامَةِ؟', 'Waqt poochne ke liye'],
-                ['أَنّٰى', 'Kahan se?', 'أَنّٰى لَكِ هٰذَا؟', 'Surah Aal-e-Imran (3:37)'],
+                ['أَنّٰى', 'Kahan se?', 'أَنّٰى لَكِ هٰذَا؟', '—'],
                 ['كَمْ', 'Kitne / Kitna?', 'كَمْ لَبِثْتَ؟', '"Tu kitna arsa raha?"'],
                 ['أَيُّ / أَيَّ / أَيِّ', 'Kaun sa? (Which)', 'أَيُّ كِتَابٍ هٰذَا؟', 'Vahid Mu\'rab + hamesha Muzaf']
               ]
@@ -756,7 +756,7 @@ window.MODULE_CONTENT[4] = {
           {
             title: '3. أَيُّ (9va Ism-e-Istifham) ke 2 Khaas Rules',
             points: [
-              'Khaas Rule #1 (Mu\'rab): Baqi 8 Asma-e-Istifham ki tarah أَيُّ Mabni nahi hai — yeh Zayd ki tarah teeno halaton mein badalta hai: أَيُّ (Marfoo\'), أَيَّ (Mansoob), أَيِّ (Majroor — jaise بِأَيِّ ذَنْبٍ).',
+              'Khaas Rule #1 (Mu\'rab): Baqi 8 Asma-e-Istifham ki tarah أَيُّ Mabni nahi hai — yeh Zayd ki tarah teeno halaton mein badalta hai: أَيُّ (Marfoo\'), أَيَّ (Mansoob), أَيِّ (Majroor).',
               'Khaas Rule #2 (Hamesha Muzaf): أَيُّ hamesha MUZAF ban kar aata hai (na Tanween, na ال), isliye iske baad wala Ism hamesha Muzaf Ilaihi (Majroor) hota hai: أَيُّ كِتَابٍ هٰذَا؟ ("Yeh kaun si kitaab hai?").'
             ]
           }
