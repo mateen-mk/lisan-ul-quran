@@ -785,7 +785,7 @@
                     : '') +
                 '</div>' +
                 '<div class="ra-exp">' + expBlock + '</div>' +
-                '<div class="ra-foot"><button type="button" class="link-btn" data-open-notes="' + (r.lessonNum || config.lessonNumber || '') + '" data-notes-tag="' + esc(r.item.tag) + '">Open in Notes</button></div>' +
+                '<div class="ra-foot"><button type="button" class="link-btn" data-open-notes="' + (r.lessonNum || config.lessonNumber || '') + '" data-notes-tag="' + esc(r.item.tag) + '">Open in Notes</button><span class="ra-qid">' + esc(r.item.id) + '</span></div>' +
               '</div>';
           }
 

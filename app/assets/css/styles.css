@@ -2612,6 +2612,16 @@ body {
 
 .ra-foot {
   font-size: var(--fs-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.ra-qid {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 .res-mobile-bar {
